@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جزئیات مینی‌دوره | طوطی نی نی</title>
+  <meta name="description" content="جزئیات مینی‌دوره رایگان آکادمی طوطی نی نی">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🦜</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tooti-theme');
+        if (!t) t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-tablet.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-mobile.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-gallery.css?v=20261217q">
+  <link rel="stylesheet" href="css/course-detail.css?v=20261217q">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="cd-page" id="main">
+    <div class="cd-wrap" id="cdRoot">
+      <p class="cd-loading">در حال بارگذاری مینی‌دوره…</p>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="گالری تصاویر" hidden>
+    <div class="lb-panel">
+      <button class="lb-close" id="lbClose" type="button" aria-label="بستن گالری">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+      <div class="lb-zoomwrap" id="lbZoomWrap">
+        <img id="lbImg" src="" alt="تصویر گالری">
+        <video id="lbVideo" controls playsinline preload="metadata" hidden></video>
+      </div>
+      <div class="lb-toolbar">
+      <div class="lb-controls" dir="ltr">
+        <button class="lb-zoom-btn" id="lbZoomOut" type="button">−</button>
+        <input type="range" class="lb-range" id="lbZoomRange" min="1" max="3" step="0.1" value="1">
+        <button class="lb-zoom-btn" id="lbZoomIn" type="button">+</button>
+      </div>
+      <div class="lb-pager" dir="ltr">
+        <button class="lb-txtnav" id="lbPrev" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          قبل
+        </button>
+        <span class="lb-counter" id="lbCounter">۱ / ۱</span>
+        <button class="lb-txtnav" id="lbNext" type="button">
+          بعد
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      </div>
+      <div class="lb-thumbs" id="lbThumbs"></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <div id="site-chat"></div>
+  
+  <script src="js/layout.js?v=20261217q"></script>
+  <script src="js/main.js?v=20261217q"></script>
+  <script src="js/mini-course-detail.js?v=20261217q"></script>
+</body>
+</html>

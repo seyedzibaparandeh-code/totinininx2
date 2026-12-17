@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سبد خرید | طوطی نی نی</title>
+  <meta name="description" content="مشاهده سبد خرید، کد تخفیف و ادامه سفارش در طوطی نی نی.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🦜</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tooti-theme');
+        if (!t) t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-tablet.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-mobile.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-gallery.css?v=20261217q">
+  <link rel="stylesheet" href="css/cart.css?v=20261217q">
+</head>
+<body class="page-cart">
+  <div id="site-header"></div>
+
+  <main class="ck-page" id="main">
+    <div class="ck-wrap">
+      <div class="ck-layout">
+        <div class="ck-col">
+      <div class="ck-stepbar">
+        <button type="button" class="ck-prev" id="ckPrev">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+          <span id="ckPrevTxt">بازگشت به فروشگاه</span>
+        </button>
+        <ol class="ck-steps" aria-label="مراحل خرید">
+          <li class="ck-step is-on" data-pane="cart">
+            <span class="ck-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
+            سبد خرید
+          </li>
+          <li class="ck-step" data-pane="info">
+            <span class="ck-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            اطلاعات کاربر
+          </li>
+          <li class="ck-step" data-pane="pay">
+            <span class="ck-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+            پرداخت
+          </li>
+        </ol>
+        <button type="button" class="ck-next" id="ckNext">مرحله بعد</button>
+      </div>
+        <section class="ck-main" aria-label="سبد و اطلاعات">
+
+          <div class="ck-pane is-on" id="pane-cart" role="tabpanel">
+            <div class="ck-empty" id="ckEmpty" hidden>
+              <strong>سبد خرید خالی است</strong>
+              <p>هنوز کالایی انتخاب نکرده‌اید.</p>
+              <a href="shop.html">رفتن به فروشگاه</a>
+            </div>
+            <div class="ck-list" id="ckList" role="list"></div>
+          </div>
+
+          <div class="ck-pane" id="pane-info" role="tabpanel" hidden>
+            <div class="ck-form" id="ckInfoForm">
+              <label data-req="ckName">نام و نام خانوادگی
+                <input type="text" id="ckName" name="name" autocomplete="name">
+                <i class="ck-err">★ پر کردن این قسمت اجباری هست</i>
+              </label>
+              <label data-req="ckPhone">شماره موبایل
+                <input type="tel" id="ckPhone" name="phone" inputmode="tel" autocomplete="tel">
+                <i class="ck-err">★ پر کردن این قسمت اجباری هست</i>
+              </label>
+              <label data-req="ckProv">استان
+                <select id="ckProv" name="province"><option value="">انتخاب استان</option></select>
+                <i class="ck-err">★ پر کردن این قسمت اجباری هست</i>
+              </label>
+              <label data-req="ckCity">شهر
+                <select id="ckCity" name="city" disabled><option value="">ابتدا استان را انتخاب کنید</option></select>
+                <i class="ck-err">★ پر کردن این قسمت اجباری هست</i>
+              </label>
+              <label data-req="ckPostal">کد پستی
+                <input type="text" id="ckPostal" name="postal" inputmode="numeric" maxlength="10">
+                <i class="ck-err">★ پر کردن این قسمت اجباری هست</i>
+              </label>
+              <label data-req="ckStreet">آدرس
+                <input type="text" id="ckStreet" name="street" autocomplete="street-address">
+                <i class="ck-err">★ پر کردن این قسمت اجباری هست</i>
+              </label>
+            </div>
+            <div class="ck-ship-section" id="ckShipSection">
+              <div class="ck-ship-row-head">
+                <span class="ck-ship-lbl">نوع ارسال:</span>
+                <div class="ck-ship-boxes" id="ckShipBoxes" role="radiogroup" aria-label="انتخاب نوع ارسال"></div>
+              </div>
+              <div class="ck-ship-note" id="ckShipNote" hidden></div>
+              <p class="ck-ship-free-info" id="ckShipFreeInfo">★ ارسال <b class="ck-free-word">رایگان</b> برای خرید بالای <span dir="ltr">7,000,000</span> تومان</p>
+              <p class="ck-ship-err" id="ckShipErr" hidden>لطفاً یکی از روش‌های ارسال را انتخاب کنید</p>
+            </div>
+          </div>
+
+          <div class="ck-pane" id="pane-pay" role="tabpanel" hidden>
+            <div class="ck-payhead">
+              <div class="ck-payhead-r">
+                <span class="ck-shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span>
+                <div>
+                  <h2>روش پرداخت</h2>
+                  <p>درگاه یا روش پرداخت مناسب خود را انتخاب کنید</p>
+                </div>
+              </div>
+              <div class="ck-paytabs" role="radiogroup" aria-label="روش پرداخت">
+                <label class="ck-way">
+                  <input type="radio" name="ckPayWay" id="ckWayCard" value="card">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg>
+                  کارت به کارت
+                </label>
+                <label class="ck-way is-on">
+                  <input type="radio" name="ckPayWay" id="ckWayOnline" value="online" checked>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 11h4"/></svg>
+                  پرداخت آنلاین
+                </label>
+              </div>
+            </div>
+            <div class="ck-online" id="ckOnlineBox">
+              <p class="ck-gate-hint">درگاه پرداخت نقدی یا اقساطی خود را انتخاب کنید:</p>
+              <div class="ck-inst-grid" id="ckInstGrid">
+                <label class="ck-gate is-on" id="ckGateBankLabel">
+                  <input type="radio" name="ckGate" id="ckGateBank" value="bank" checked>
+                  <span class="ck-gate-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10h18M5 6h14v12H5z"/></svg></span>
+                  <span>
+                    <strong>درگاه بانکی</strong>
+                    <small>پرداخت نقدی با تمام کارت‌های شتاب</small>
+                  </span>
+                  <i class="ck-radio"></i>
+                </label>
+              </div>
+              <div class="ck-inst-note" id="ckInstSummary" hidden></div>
+              <div class="ck-inst-min-msg" id="ckInstMinMsg" hidden>حداقل خرید برای استفاده از خدمات قسطی <span dir="ltr">1,500,000</span> تومان است.</div>
+            </div>
+            <div class="ck-cardbox" id="ckCardBox" hidden>
+              <article class="ck-bank" aria-label="اطلاعات کارت">
+                <div class="ck-bank-top">
+                  <span class="ck-chip" aria-hidden="true"></span>
+                  <span class="ck-bank-way">کارت به کارت</span>
+                </div>
+                <strong class="ck-bank-no" id="ckCardNo">۶۰۳۷  ۹۹۷۵  ۸۸۱۲  ۳۳۴۴</strong>
+                <div class="ck-bank-foot">
+                  <em>سید روح‌الله حسینی</em>
+                  <button type="button" class="ck-copy" id="ckCopyCard">کپی شماره</button>
+                </div>
+              </article>
+              <div class="ck-pay-tools">
+                <label class="ck-upload">
+                  <input type="file" id="ckReceipt" accept="image/*">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M24 32V14"/><path d="M16 20l8-8 8 8"/><rect x="8" y="34" width="32" height="6" rx="2"/></svg>
+                  <b>آپلود عکس فیش</b>
+                  <small id="ckReceiptName">JPG یا PNG</small>
+                </label>
+                <div class="ck-date-wrap">
+                  <button type="button" class="ck-date-btn" id="ckPayDateBtn">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="12" width="32" height="28" rx="4"/><path d="M16 8v8M32 8v8M8 22h32"/></svg>
+                    <b>تاریخ پرداخت</b>
+                    <input type="text" id="ckPayDate" readonly placeholder="انتخاب تاریخ شمسی">
+                  </button>
+                  <div class="ck-cal" id="ckCal" hidden></div>
+                </div>
+              </div>
+            </div>
+            <div class="ck-confirm">
+              <label class="ck-note-lab">
+                <span class="ck-note-title">اضافه کردن توضیحات <span class="ck-opt">(اختیاری)</span></span>
+                <textarea id="ckPayNote" rows="3" placeholder="اگر توضیحی درباره پرداخت یا سفارش دارید اینجا بنویسید"></textarea>
+              </label>
+              <label class="ck-rules">
+                <input type="checkbox" id="ckRules" checked>
+                <span>با خرید این دوره‌ها، <b>قوانین و مقررات</b> سایت را مطالعه کرده و می‌پذیرم.</span>
+              </label>
+            </div>
+          </div>
+        </section>
+        </div>
+
+        <aside class="ck-side" aria-label="خلاصه سفارش">
+          <div class="ck-box">
+            <div class="ck-box-row">
+              <span>شماره سفارش</span>
+              <strong id="ckOrderNo">—</strong>
+            </div>
+            <div class="ck-coupon">
+              <span>کد تخفیف ؟</span>
+              <div class="ck-coupon-row">
+                <input type="text" id="ckCoupon" placeholder="کد را وارد کنید" autocomplete="off">
+                <button type="button" id="ckCouponBtn">اعمال کردن</button>
+              </div>
+              <small id="ckCouponMsg" hidden></small>
+            </div>
+            <div class="ck-wallet-box" id="ckWalletBox" hidden>
+              <label class="ck-wallet-tog">
+                <input type="checkbox" id="ckUseWallet">
+                <span>استفاده از موجودی کیف پول</span>
+              </label>
+              <small id="ckWalletBal">موجودی: ۰ تومان</small>
+            </div>
+            <div class="ck-box-row">
+              <span>مبلغ فاکتور</span>
+              <strong id="ckGross">۰ تومان</strong>
+            </div>
+            <div class="ck-box-row ck-save-row" id="ckSaveRow" hidden>
+              <span>سود شما</span>
+              <strong id="ckSave">۰ تومان</strong>
+            </div>
+            <div class="ck-box-row ck-wallet-row" id="ckWalletRow" hidden>
+              <span>کسر از کیف پول</span>
+              <strong id="ckWalletOff">۰ تومان</strong>
+            </div>
+            <div class="ck-box-row ck-ship-inv" id="ckShipRow" hidden>
+              <span>هزینه ارسال</span>
+              <div class="ck-ship-inv-val">
+                <strong id="ckShipAmt">انتخاب نشده</strong>
+                <button type="button" class="ck-ship-change" id="ckShipChange">تغییر</button>
+              </div>
+            </div>
+            <div class="ck-box-row" id="ckInstRow" hidden>
+              <span id="ckInstFeeLbl">افزایش اقساطی</span>
+              <strong id="ckInstFee">۰ تومان</strong>
+            </div>
+            <div class="ck-box-row ck-final">
+              <span>مبلغ نهایی</span>
+              <strong id="ckFinal">۰ تومان</strong>
+            </div>
+            <button type="button" class="ck-pay" id="ckPay">پرداخت و سفارش</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div class="ck-sticky-bar" id="ckStickyBar">
+      <div class="ck-sticky-price">
+        <span>مبلغ نهایی</span>
+        <strong id="ckStickyFinal">۰ تومان</strong>
+      </div>
+      <button type="button" class="ck-sticky-btn" id="ckStickyBtn">پرداخت و سفارش</button>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="site-chat"></div>
+  
+  <script src="js/layout.js?v=20261217q"></script>
+  <script src="js/main.js?v=20261217q"></script>
+  <script src="js/cart.js?v=20261217q"></script>
+</body>
+</html>

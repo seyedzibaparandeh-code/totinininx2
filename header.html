@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طوطی نی نی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tooti-theme');
+        if (!t) t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-tablet.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-mobile.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-gallery.css?v=20261217q">
+</head>
+<body>
+<!-- ===================== نوار تخفیف ===================== -->
+  <div class="promo-bar" id="promoBar">
+    <div class="container promo-inner">
+      <p class="promo-text">🎉 جشنواره تابستونه! <strong>۱۵٪ تخفیف</strong> کل فروشگاه با کد:</p>
+      <span class="promo-code" id="promoCode">TOOTI15</span>
+      <button class="promo-copy" id="promoCopy" type="button" aria-label="کپی کد تخفیف">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        کپی کد
+      </button>
+      <div class="promo-timer" id="promoTimer" role="timer" aria-label="زمان باقی‌مانده تخفیف">
+        <span class="t-box"><b id="tDays">۰۱</b><small>روز</small></span>
+        <span class="t-sep">:</span>
+        <span class="t-box"><b id="tHours">۱۲</b><small>ساعت</small></span>
+        <span class="t-sep">:</span>
+        <span class="t-box"><b id="tMins">۳۴</b><small>دقیقه</small></span>
+        <span class="t-sep">:</span>
+        <span class="t-box"><b id="tSecs">۵۶</b><small>ثانیه</small></span>
+      </div>
+      <button class="promo-close" id="promoClose" type="button" aria-label="بستن نوار تخفیف">✕</button>
+    </div>
+  </div>
+
+  <!-- لینک پرش به محتوا (دسترس‌پذیری) -->
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+  <!-- ===================== هدر ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- دکمه همبرگری (سمت راست کنار لوگو در موبایل و تبلت) -->
+      <button class="icon-btn burger" id="burgerBtn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <!-- لوگو -->
+      <a href="#home" class="brand" aria-label="طوطی نی نی — صفحه اصلی">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <defs>
+              <linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3E8B63"/>
+                <stop offset="1" stop-color="#2D6A4F"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="30" fill="url(#lgBg)"/>
+            <ellipse cx="32" cy="57" rx="13" ry="7" fill="#1F4D38"/>
+            <path d="M22 17 L25 7 L28 15 Z" fill="#F6C453"/>
+            <path d="M28 15 L32 4 L36 15 Z" fill="#F6C453"/>
+            <path d="M36 15 L39 7 L42 17 Z" fill="#F6C453"/>
+            <circle cx="32" cy="34" r="19" fill="#F5F0E1"/>
+            <circle cx="22" cy="38" r="5.5" fill="#E8823C"/>
+            <circle cx="42" cy="38" r="5.5" fill="#E8823C"/>
+            <circle cx="22" cy="36" r="2.7" fill="#2C2118"/>
+            <circle cx="42" cy="36" r="2.7" fill="#2C2118"/>
+            <circle cx="23" cy="35" r="1" fill="#fff"/>
+            <circle cx="43" cy="35" r="1" fill="#fff"/>
+            <path d="M28 43 Q32 40 36 43 Q32 51 28 43 Z" fill="#9A9386"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          طوطی نی نی
+          <small>دنیای پرنده‌ها</small>
+        </span>
+      </a>
+
+      <!-- ناوبری اصلی -->
+      <nav class="main-nav" aria-label="ناوبری اصلی">
+        <ul>
+          <li><a href="#home" class="nav-link"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>صفحه اصلی</a></li>
+          <li class="nav-item nav-mega">
+            <a href="course.html" class="nav-link"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>دوره‌ها
+              <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="mega-menu mega-courses">
+              <div class="mega-grid">
+                <a href="course-detail.html?id=tooti-home" class="mega-item">
+                  <img src="assets/images/hero.jpg" alt="" width="72" height="72">
+                  <span>
+                    <strong>نگهداری حرفه‌ای طوطی</strong>
+                    <small>۱۲ جلسه · ۶ ساعت</small>
+                  </span>
+                </a>
+                <a href="course-detail.html?id=talk" class="mega-item">
+                  <img src="assets/images/cat-parrots.jpg" alt="" width="72" height="72">
+                  <span>
+                    <strong>آموزش سخن‌گویی طوطی</strong>
+                    <small>۸ جلسه · ۴ ساعت</small>
+                  </span>
+                </a>
+                <a href="course-detail.html?id=pheasant-pro" class="mega-item">
+                  <img src="assets/images/cat-poultry.jpg" alt="" width="72" height="72">
+                  <span>
+                    <strong>پرورش قرقاول از صفر تا صد</strong>
+                    <small>۱۶ جلسه · ۹ ساعت</small>
+                  </span>
+                </a>
+                <a href="course-detail.html?id=peacock" class="mega-item">
+                  <img src="assets/images/course-peacock.jpg" alt="" width="72" height="72">
+                  <span>
+                    <strong>پرورش و نگهداری طاووس</strong>
+                    <small>۱۰ جلسه · ۵ ساعت</small>
+                  </span>
+                </a>
+                <a href="course-detail.html?id=canary-pro" class="mega-item">
+                  <img src="assets/images/course-canary.jpg" alt="" width="72" height="72">
+                  <span>
+                    <strong>پرورش حرفه‌ای قناری</strong>
+                    <small>۹ جلسه · ۴ ساعت</small>
+                  </span>
+                </a>
+                <a href="course-detail.html?id=duck" class="mega-item">
+                  <img src="assets/images/course-duck.jpg" alt="" width="72" height="72">
+                  <span>
+                    <strong>پرورش اردک و غاز خانگی</strong>
+                    <small>۱۲ جلسه · ۷ ساعت</small>
+                  </span>
+                </a>
+                <a href="course-detail.html?id=orouse" class="mega-item">
+                  <img src="assets/images/hero.jpg" alt="" width="72" height="72">
+                  <span>
+                    <strong>اهلی کردن عروس هلندی</strong>
+                    <small>۷ جلسه · ۳ ساعت</small>
+                  </span>
+                </a>
+                <a href="course-detail.html?id=feed-sci" class="mega-item">
+                  <img src="assets/images/prod-millet.jpg" alt="" width="72" height="72">
+                  <span>
+                    <strong>تغذیه علمی پرندگان</strong>
+                    <small>۶ جلسه · ۳ ساعت</small>
+                  </span>
+                </a>
+              </div>
+              <a href="course.html" class="mega-all">مشاهده همه دوره‌ها ←</a>
+            </div>
+          </li>
+          <li class="nav-item nav-mega">
+            <a href="shop.html" class="nav-link"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>فروشگاه
+              <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="mega-menu mega-shop">
+              <div class="mega-cols">
+                <div class="mega-col">
+                  <h3>
+                    <span class="mega-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-3.2 7-7 7-11.2A7 7 0 0 0 5 10.8C5 15 8 18.8 12 22z"/><path d="M12 10.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg>
+                    </span>
+                    غذا
+                  </h3>
+                  <a href="#shop" class="mega-item">
+                    <img src="assets/images/prod-pellet.jpg" alt="" width="72" height="72">
+                    <span>
+                      <strong>غذای کامل طوطی (پلت)</strong>
+                      <small>۱۸۵٬۰۰۰ تومان</small>
+                    </span>
+                  </a>
+                  <a href="#shop" class="mega-item">
+                    <img src="assets/images/prod-millet.jpg" alt="" width="72" height="72">
+                    <span>
+                      <strong>ارزن مخصوص عروس هلندی</strong>
+                      <small>۹۵٬۰۰۰ تومان</small>
+                    </span>
+                  </a>
+                  <a href="#shop" class="mega-item">
+                    <img src="assets/images/prod-pellet.jpg" alt="" width="72" height="72">
+                    <span>
+                      <strong>مخلوط دانه طوطی‌سانان</strong>
+                      <small>۱۲۰٬۰۰۰ تومان</small>
+                    </span>
+                  </a>
+                  <a href="shop.html?cat=food" class="mega-more">مشاهده بیشتر ←</a>
+                </div>
+                <div class="mega-col">
+                  <h3>
+                    <span class="mega-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v6M9 11h6"/></svg>
+                    </span>
+                    مکمل غذایی
+                  </h3>
+                  <a href="#shop" class="mega-item">
+                    <img src="assets/images/prod-vitamin.jpg" alt="" width="72" height="72">
+                    <span>
+                      <strong>مولتی‌ویتامین پرندگان</strong>
+                      <small>۱۴۵٬۰۰۰ تومان</small>
+                    </span>
+                  </a>
+                  <a href="#shop" class="mega-item">
+                    <img src="assets/images/prod-vitamin.jpg" alt="" width="72" height="72">
+                    <span>
+                      <strong>شربت کلسیم و ویتامین D</strong>
+                      <small>۹۸٬۰۰۰ تومان</small>
+                    </span>
+                  </a>
+                  <a href="#shop" class="mega-item">
+                    <img src="assets/images/prod-vitamin.jpg" alt="" width="72" height="72">
+                    <span>
+                      <strong>اسپری ضدکنه و شپشک</strong>
+                      <small>۱۱۲٬۰۰۰ تومان</small>
+                    </span>
+                  </a>
+                  <a href="shop.html?cat=med" class="mega-more">مشاهده بیشتر ←</a>
+                </div>
+                <div class="mega-col">
+                  <h3>
+                    <span class="mega-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+                    </span>
+                    اسباب‌بازی
+                  </h3>
+                  <a href="#shop" class="mega-item">
+                    <img src="assets/images/prod-toy.jpg" alt="" width="72" height="72">
+                    <span>
+                      <strong>اسباب‌بازی چوبی جویدنی</strong>
+                      <small>۱۲۰٬۰۰۰ تومان</small>
+                    </span>
+                  </a>
+                  <a href="#shop" class="mega-item">
+                    <img src="assets/images/prod-toy.jpg" alt="" width="72" height="72">
+                    <span>
+                      <strong>تاب و نردبان رنگی</strong>
+                      <small>۸۹٬۰۰۰ تومان</small>
+                    </span>
+                  </a>
+                  <a href="#shop" class="mega-item">
+                    <img src="assets/images/prod-toy.jpg" alt="" width="72" height="72">
+                    <span>
+                      <strong>آینه و زنگوله امن</strong>
+                      <small>۶۵٬۰۰۰ تومان</small>
+                    </span>
+                  </a>
+                  <a href="shop.html?cat=toy" class="mega-more">مشاهده بیشتر ←</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item nav-mega">
+            <a href="articles.html" class="nav-link"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>آموزش رایگان
+              <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="mega-menu mega-learn">
+              <div class="mega-learn-layout">
+                <div class="mega-col mega-mini">
+                  <h3>
+                    <span class="mega-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5-10-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>
+                    </span>
+                    مینی‌دوره‌ها
+                    <em class="free-tag">رایگان</em>
+                  </h3>
+                  <a href="mini-course-detail.html?id=mini-start" class="mega-item">
+                    <img src="assets/images/hero.jpg" alt="" width="72" height="72">
+                    <span>
+                      <strong>شروع نگهداری طوطی</strong>
+                      <small>۴ جلسه · رایگان</small>
+                    </span>
+                  </a>
+                  <a href="mini-course-detail.html?id=mini-canary-feed" class="mega-item">
+                    <img src="assets/images/course-canary.jpg" alt="" width="72" height="72">
+                    <span>
+                      <strong>تغذیه قناری در ۳۰ دقیقه</strong>
+                      <small>۳ جلسه · رایگان</small>
+                    </span>
+                  </a>
+                  <a href="mini-course-detail.html?id=mini-cage" class="mega-item">
+                    <img src="assets/images/art-cage.jpg" alt="" width="72" height="72">
+                    <span>
+                      <strong>بهداشت قفس قدم‌به‌قدم</strong>
+                      <small>۲ جلسه · رایگان</small>
+                    </span>
+                  </a>
+                  <a href="articles.html?kind=mini" class="mega-more">مشاهده بیشتر ←</a>
+                </div>
+                <div class="mega-col mega-arts">
+                  <h3>
+                    <span class="mega-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </span>
+                    مقالات
+                  </h3>
+                  <div class="mega-arts-grid">
+                    <a href="#articles" class="mega-item">
+                      <img src="assets/images/cat-parrots.jpg" alt="" width="72" height="72">
+                      <span>
+                        <strong>راهنمای خرید اولین طوطی</strong>
+                        <small>راهنمای خرید</small>
+                      </span>
+                    </a>
+                    <a href="#articles" class="mega-item">
+                      <img src="assets/images/art-pheasant.jpg" alt="" width="72" height="72">
+                      <span>
+                        <strong>نگهداری قرقاول در خانه</strong>
+                        <small>نگهداری</small>
+                      </span>
+                    </a>
+                    <a href="#articles" class="mega-item">
+                      <img src="assets/images/prod-millet.jpg" alt="" width="72" height="72">
+                      <span>
+                        <strong>۱۰ اشتباه تغذیه پرندگان</strong>
+                        <small>تغذیه</small>
+                      </span>
+                    </a>
+                    <a href="#articles" class="mega-item">
+                      <img src="assets/images/art-canary.jpg" alt="" width="72" height="72">
+                      <span>
+                        <strong>قناری آواز نمی‌خونه؟</strong>
+                        <small>قناری</small>
+                      </span>
+                    </a>
+                    <a href="#articles" class="mega-item">
+                      <img src="assets/images/hero.jpg" alt="" width="72" height="72">
+                      <span>
+                        <strong>اهلی کردن عروس هلندی</strong>
+                        <small>تربیت پرنده</small>
+                      </span>
+                    </a>
+                    <a href="#articles" class="mega-item">
+                      <img src="assets/images/art-cage.jpg" alt="" width="72" height="72">
+                      <span>
+                        <strong>چک‌لیست تمیز کردن قفس</strong>
+                        <small>بهداشت</small>
+                      </span>
+                    </a>
+                  </div>
+                  <a href="articles.html?kind=article" class="mega-more">مشاهده بیشتر ←</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li><a href="contact.html" class="nav-link"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>تماس با ما</a></li>
+          <li><a href="about.html" class="nav-link"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>درباره ما</a></li>
+        </ul>
+      </nav>
+
+      <!-- اکشن‌های هدر -->
+      <div class="header-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="جستجو" aria-expanded="false" aria-controls="searchPanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <button class="icon-btn" id="themeBtn" aria-label="تغییر حالت روشن و تاریک">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+
+        <div class="cart-wrap" id="cartWrap">
+          <button class="icon-btn cart-btn" id="cartBtn" aria-label="سبد خرید" aria-expanded="false" aria-controls="cartDrop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="cart-count" id="cartCount" hidden>0</span>
+          </button>
+        </div>
+
+        <div class="hdr-user" id="hdrUser">
+          <a href="#" class="btn btn-primary header-cta" id="loginBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            ورود / ثبت‌نام
+          </a>
+          <div class="hdr-user-in" id="hdrUserIn" hidden>
+            <button type="button" class="hdr-user-btn" id="hdrUserBtn" aria-haspopup="true" aria-expanded="false">
+              <span class="hdr-user-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              <span class="hdr-user-name" id="hdrUserName">کاربر</span>
+              <span class="hdr-nbadge js-notif-count" hidden>0</span>
+              <svg class="hdr-user-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="hdr-user-drop" id="hdrUserDrop">
+              <div class="hdr-user-menu" role="menu">
+                <a href="account.html#orders" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>سفارش‌ها</a>
+                <a href="account.html#courses" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>پنل من</a>
+                <a href="account.html#notifs" role="menuitem" class="hdr-notif-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>اعلان‌ها<span class="hdr-nbadge js-notif-count" hidden>0</span></a>
+                <a href="account.html#saved" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>علاقه‌مندی‌ها</a>
+                <button type="button" class="hdr-out" id="hdrLogout" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>خروج</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- پنل جستجو -->
+    <div class="search-panel" id="searchPanel" hidden>
+      <div class="container">
+        <form class="search-form" id="searchForm">
+          <input type="search" id="searchInput" placeholder="دنبال چی می‌گردی؟ مثلاً «غذای عروس هلندی»…" aria-label="عبارت جستجو" autocomplete="off">
+          <button type="submit" class="btn btn-primary">جستجو</button>
+        </form>
+        <div class="search-tags">
+          <span>پرطرفدارها:</span>
+          <button type="button" data-q="غذای طوطی">غذای طوطی</button>
+          <button type="button" data-q="آموزش سخن‌گویی">آموزش سخن‌گویی</button>
+          <button type="button" data-q="قفس">قفس</button>
+          <button type="button" data-q="نگهداری قرقاول">نگهداری قرقاول</button>
+        </div>
+        <div class="header-live" id="headerSearchLive" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- کشوی سبد، خارج از هدر تا backdrop-filter ارتفاع آن را محدود نکند. -->
+  <div class="cart-layer" id="cartLayer" aria-hidden="true" inert>
+    <div class="cart-scrim" id="cartScrim" aria-hidden="true"></div>
+    <aside class="cart-drawer" id="cartDrop" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" tabindex="-1">
+      <div class="cart-drawer-head">
+        <p><span id="cartDrawerTitle">شما این محصولات را انتخاب کرده‌اید</span><b id="cartPickN">۰</b></p>
+        <button type="button" class="cart-drawer-x" id="cartDrawerClose" aria-label="بستن سبد خرید">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="cart-drawer-body" id="cartDrawerBody">
+        <div class="cart-drop-list" id="cartDropList" role="list" aria-label="کالاهای سبد خرید"></div>
+        <div class="cart-drop-empty" id="cartDropEmpty" hidden>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 13h7l6 29h28l5-21H18"/><circle cx="26" cy="51" r="3"/><circle cx="46" cy="51" r="3"/><path d="M29 12h16M37 4v16"/></svg>
+          <strong>سبد خرید شما خالی است</strong>
+          <p>محصول موردنظرتان را به سبد اضافه کنید.</p>
+          <button type="button" id="cartEmptyContinue">ادامه خرید</button>
+        </div>
+      </div>
+      <div class="cart-drop-foot" id="cartDropFoot" hidden>
+        <div class="cart-drop-summary">
+          <div class="cart-sum-row"><span>قیمت کالاها</span><strong id="cartDropGross">۰ تومان</strong></div>
+          <div class="cart-drop-save" id="cartDropSave" hidden></div>
+          <div class="cart-sum-row cart-sum-special"><span>مبلغ پرداخت برای شما</span><strong id="cartDropTotal" aria-live="polite" aria-atomic="true">۰ تومان</strong></div>
+        </div>
+        <div class="cart-drop-actions">
+          <a class="cart-btn-continue" id="cartContinue" href="cart.html">مشاهده سبد خرید</a>
+          <button type="button" class="cart-btn-checkout" id="cartCheckout">تسویه حساب</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+
+  <!-- ===================== منوی موبایل ===================== -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="mobile-menu" id="mobileMenu" aria-label="منوی موبایل" hidden>
+    <div class="mobile-menu-head">
+      <span class="brand-text">طوطی نی نی <small>دنیای پرنده‌ها</small></span>
+      <button class="icon-btn" id="drawerClose" aria-label="بستن منو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="ناوبری موبایل">
+      <div class="mobile-acc-menu" id="mobileAccMenu" hidden></div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="nav-link active"><span class="mnav-lbl"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>صفحه اصلی</span></a></li>
+        <li class="mobile-has-sub">
+          <a href="course.html" class="nav-link"><span class="mnav-lbl"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>دوره‌ها</span><span class="mobile-chev" aria-hidden="true">▾</span></a>
+          <div class="mobile-sub">
+            <a href="course.html" class="mobile-sub-all">همه دوره‌ها ←</a>
+            <a href="course-detail.html?id=tooti-home">نگهداری حرفه‌ای طوطی</a>
+            <a href="course-detail.html?id=talk">آموزش سخن‌گویی طوطی</a>
+            <a href="course-detail.html?id=pheasant-pro">پرورش قرقاول از صفر تا صد</a>
+            <a href="course-detail.html?id=peacock">پرورش و نگهداری طاووس</a>
+            <a href="course-detail.html?id=canary-pro">پرورش حرفه‌ای قناری</a>
+            <a href="course-detail.html?id=duck">پرورش اردک و غاز خانگی</a>
+            <a href="course-detail.html?id=orouse">اهلی کردن عروس هلندی</a>
+            <a href="course-detail.html?id=feed-sci">تغذیه علمی پرندگان</a>
+          </div>
+        </li>
+        <li class="mobile-has-sub">
+          <a href="shop.html" class="nav-link"><span class="mnav-lbl"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>فروشگاه</span><span class="mobile-chev" aria-hidden="true">▾</span></a>
+          <div class="mobile-sub">
+            <a href="shop.html" class="mobile-sub-all">همه محصولات فروشگاه ←</a>
+            <a href="shop.html?cat=food">غذا</a>
+            <a href="shop.html?cat=med">مکمل غذایی</a>
+            <a href="shop.html?cat=toy">اسباب‌بازی</a>
+            <a href="shop.html?cat=gear">قفس و لوازم</a>
+          </div>
+        </li>
+        <li class="mobile-has-sub">
+          <a href="articles.html" class="nav-link"><span class="mnav-lbl"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>آموزش رایگان</span><span class="mobile-chev" aria-hidden="true">▾</span></a>
+          <div class="mobile-sub">
+            <a href="articles.html" class="mobile-sub-all">همه آموزش‌های رایگان ←</a>
+            <a href="articles.html?kind=mini">مینی‌دوره‌ها</a>
+            <a href="articles.html?kind=article">مقالات</a>
+          </div>
+        </li>
+        <li>
+          <a href="cart.html" class="nav-link mnav-cart-link">
+            <span class="mnav-lbl">
+              <span class="mnav-cart-ico">
+                <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="mm-cart-badge" id="mmCartCount" hidden>0</span>
+              </span>
+              سبد خرید
+            </span>
+          </a>
+        </li>
+        <li><a href="contact.html" class="nav-link"><span class="mnav-lbl"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>تماس با ما</span></a></li>
+        <li><a href="about.html" class="nav-link"><span class="mnav-lbl"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>درباره ما</span></a></li>
+      </ul>
+    </nav>
+    <a href="#" class="btn btn-primary mobile-menu-cta" id="loginBtnMobile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      ورود / ثبت‌نام
+    </a>
+    <a href="account.html" class="btn btn-primary mobile-menu-cta" id="loginBtnMobileIn" hidden>پنل من</a>
+    <p class="mobile-menu-note">🦜 بیش از ۱۲۰ مقاله و آموزش رایگان</p>
+  </aside>
+</body>
+</html>

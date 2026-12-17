@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طوطی نی نی | آموزش، نگهداری و فروشگاه پرندگان</title>
+  <meta name="description" content="طوطی نی نی — مرجع آموزش و نگهداری پرندگان: مقالات و آموزش‌های رایگان، دوره‌های تخصصی و فروشگاه غذای طوطی، ماکیان و پرندگان آبزی.">
+
+  <!-- سئو و اشتراک‌گذاری -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="طوطی نی نی | دنیای پرنده‌ها؛ آموزش، نگهداری و خرید">
+  <meta property="og:description" content="مقالات رایگان، دوره‌های تخصصی و فروشگاه کامل برای طوطی‌سانان، ماکیان و پرندگان آبزی.">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF6EE">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12201A">
+
+  <!-- آیکون سایت -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🦜</text></svg>">
+
+  <!-- فونت وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- داده‌های ساختاریافته -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "طوطی نی نی",
+    "description": "مرجع آموزش، نگهداری و فروشگاه پرندگان؛ مقالات رایگان، دوره‌های تخصصی و محصولات پرندگان خانگی.",
+    "url": "https://tootinini.ir"
+  }
+  </script>
+
+  <!-- انتخاب تم اولیه قبل از رندر (جلوگیری از فلش رنگ) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tooti-theme');
+        if (!t) t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css?v=20261217s">
+  <link rel="stylesheet" href="css/responsive-tablet.css?v=20261217s">
+  <link rel="stylesheet" href="css/responsive-mobile.css?v=20261217s">
+  <link rel="stylesheet" href="css/responsive-gallery.css?v=20261217s">
+  <link rel="stylesheet" href="css/shop.css?v=20261217s">
+</head>
+
+<body>
+
+  <div id="site-header"></div>
+
+<main id="main">
+
+    <!-- ===================== بخش قهرمان (Hero) ===================== -->
+    <section class="hero" id="home" aria-label="جستجو در طوطی نی نی">
+      <div class="container hero-inner">
+
+        <span class="kicker reveal">🦜 طوطی نی نی؛ مرجع آموزش و فروشگاه پرنده‌ها</span>
+
+        <h1 class="reveal" style="--d:.05s">سلام! امروز برای پرنده‌ات دنبال چی می‌گردی؟</h1>
+
+        <p class="hero-desc reveal" style="--d:.1s">اسم پرنده، دوره یا محصولت رو بنویس تا برات پیداش کنیم 😉</p>
+
+        <form class="hero-search reveal" id="heroSearch" role="search" style="--d:.15s">
+          <svg class="hero-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="heroSearchInput" placeholder="مثلاً: غذای عروس هلندی، قفس، سخن‌گویی…" aria-label="جستجو در سایت">
+          <button type="submit" class="btn btn-accent hero-search-btn">جستجو کن</button>
+        </form>
+
+        <!-- نتایج جستجو -->
+        <div class="search-results" id="searchResults" aria-live="polite" hidden></div>
+
+        <div class="hero-tags reveal" style="--d:.2s">
+          <span>پیشنهاد ما:</span>
+          <button type="button" data-query="غذای طوطی">غذای طوطی</button>
+          <button type="button" data-query="آموزش سخن‌گویی">آموزش سخن‌گویی</button>
+          <button type="button" data-query="قفس">قفس</button>
+          <button type="button" data-query="نگهداری قرقاول">نگهداری قرقاول</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== دسته‌بندی پرنده‌ها ===================== -->
+    <section class="categories section-cats" id="categories" aria-label="دسته‌بندی پرنده‌ها">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">دسترسی سریع</span>
+          <h2>دنبال چی می‌گردی؟</h2>
+        </div>
+
+        <div class="cat-carousel reveal" id="catCarousel">
+
+          <button class="cat-arrow cat-arrow-prev" id="catPrev" type="button" aria-label="دسترسی‌های قبلی" aria-controls="catStrip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <div class="cat-grid cat-rail" id="catStrip" role="group" aria-label="دسته‌بندی موضوعی" tabindex="0">
+
+          <button class="cat-tile" data-cat="غذا" data-goto="#shop">
+            <img src="assets/images/prod-pellet.jpg" alt="غذا" width="800" height="800" loading="lazy">
+            <span class="cat-shade" aria-hidden="true"></span>
+            <span class="cat-label">غذا</span>
+          </button>
+
+          <button class="cat-tile" data-cat="مکمل غذایی" data-goto="#shop">
+            <img src="assets/images/prod-vitamin.jpg" alt="مکمل غذایی" width="800" height="800" loading="lazy">
+            <span class="cat-shade" aria-hidden="true"></span>
+            <span class="cat-label">مکمل غذایی</span>
+          </button>
+
+          <button class="cat-tile" data-cat="اسباب‌بازی" data-goto="#shop">
+            <img src="assets/images/prod-toy.jpg" alt="اسباب‌بازی" width="800" height="800" loading="lazy">
+            <span class="cat-shade" aria-hidden="true"></span>
+            <span class="cat-label">اسباب‌بازی</span>
+          </button>
+
+          <button class="cat-tile" data-cat="آموزش" data-goto="#courses">
+            <img src="assets/images/hero.jpg" alt="آموزش" width="1200" height="654" loading="lazy">
+            <span class="cat-shade" aria-hidden="true"></span>
+            <span class="cat-label">آموزش</span>
+          </button>
+
+          <button class="cat-tile" data-cat="لوازم" data-goto="#shop">
+            <img src="assets/images/prod-cage.jpg" alt="لوازم" width="800" height="800" loading="lazy">
+            <span class="cat-shade" aria-hidden="true"></span>
+            <span class="cat-label">لوازم</span>
+          </button>
+
+          <button class="cat-tile" data-cat="فروش پرنده" data-goto="#shop">
+            <img src="assets/images/cat-parrots.jpg" alt="فروش پرنده" width="900" height="490" loading="lazy">
+            <span class="cat-shade" aria-hidden="true"></span>
+            <span class="cat-label">فروش پرنده</span>
+          </button>
+
+          <button class="cat-tile" data-cat="قناری" data-goto="#shop">
+            <img src="assets/images/cat-canary.jpg" alt="قناری" width="900" height="490" loading="lazy">
+            <span class="cat-shade" aria-hidden="true"></span>
+            <span class="cat-label">قناری</span>
+          </button>
+
+          <button class="cat-tile" data-cat="کبوتر" data-goto="#shop">
+            <img src="assets/images/cat-dove.jpg" alt="کبوتر" width="900" height="490" loading="lazy">
+            <span class="cat-shade" aria-hidden="true"></span>
+            <span class="cat-label">کبوتر</span>
+          </button>
+
+          </div>
+
+          <button class="cat-arrow cat-arrow-next" id="catNext" type="button" aria-label="دسترسی‌های بعدی" aria-controls="catStrip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== پک‌های تخفیف ویژه ===================== -->
+    <section class="deals" id="deals" aria-label="تخفیف‌های ویژه پک‌ها">
+      <div class="container">
+        <div class="deals-intro reveal">
+          <h2><span class="deals-bar" aria-hidden="true"></span>شگفت‌انگیز طوطی نی نی</h2>
+          <p>با خرید پک می‌تونید تو هزینه‌هاتون صرفه‌جویی کنید و خرید به‌صرفه‌تری داشته باشید.</p>
+        </div>
+      </div>
+      <div class="deals-box reveal">
+          <div class="deals-side">
+            <h2>تخفیف‌های ویژه</h2>
+            <div class="deals-timer" id="dealsTimer" role="timer" aria-label="زمان باقی‌مانده تخفیف">
+              <span class="d-box"><b id="dHours">۱۲</b><small>ساعت</small></span>
+              <span class="d-sep">:</span>
+              <span class="d-box"><b id="dMins">۰۰</b><small>دقیقه</small></span>
+              <span class="d-sep">:</span>
+              <span class="d-box"><b id="dSecs">۰۰</b><small>ثانیه</small></span>
+            </div>
+          </div>
+
+          <div class="carousel deals-carousel">
+            <button class="car-arrow car-prev" id="packPrev" type="button" aria-label="پک‌های قبلی" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <div class="product-grid pack-grid" id="packTrack" tabindex="0">
+
+              <article class="product-card card pack-card" data-name="پک شروع عروس هلندی">
+                <a href="#shop" class="thumb">
+                  <img src="assets/images/prod-millet.jpg" alt="پک شروع عروس هلندی" width="800" height="800" loading="lazy">
+                  <span class="discount-badge">٪۳۲</span>
+                </a>
+                <div class="product-body">
+                  <h3><a href="#shop">پک شروع عروس هلندی</a></h3>
+                  <div class="price-row">
+                    <span class="price">۲۸۹٬۰۰۰ <small>تومان</small></span>
+                    <del>۴۲۵٬۰۰۰</del>
+                  </div>
+                  <button class="btn btn-primary btn-block add-to-cart" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    افزودن به سبد
+                  </button>
+                </div>
+              </article>
+
+              <article class="product-card card pack-card" data-name="پک تغذیه کامل طوطی">
+                <a href="#shop" class="thumb">
+                  <img src="assets/images/prod-pellet.jpg" alt="پک تغذیه کامل طوطی" width="800" height="800" loading="lazy">
+                  <span class="discount-badge">٪۲۸</span>
+                </a>
+                <div class="product-body">
+                  <h3><a href="#shop">پک تغذیه کامل طوطی</a></h3>
+                  <div class="price-row">
+                    <span class="price">۳۴۹٬۰۰۰ <small>تومان</small></span>
+                    <del>۴۸۵٬۰۰۰</del>
+                  </div>
+                  <button class="btn btn-primary btn-block add-to-cart" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    افزودن به سبد
+                  </button>
+                </div>
+              </article>
+
+              <article class="product-card card pack-card" data-name="پک بهداشت و دارو">
+                <a href="#shop" class="thumb">
+                  <img src="assets/images/prod-vitamin.jpg" alt="پک بهداشت و دارو" width="800" height="800" loading="lazy">
+                  <span class="discount-badge">٪۲۵</span>
+                </a>
+                <div class="product-body">
+                  <h3><a href="#shop">پک بهداشت و دارو</a></h3>
+                  <div class="price-row">
+                    <span class="price">۲۶۵٬۰۰۰ <small>تومان</small></span>
+                    <del>۳۵۵٬۰۰۰</del>
+                  </div>
+                  <button class="btn btn-primary btn-block add-to-cart" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    افزودن به سبد
+                  </button>
+                </div>
+              </article>
+
+              <article class="product-card card pack-card" data-name="پک قفس و تجهیزات">
+                <a href="#shop" class="thumb">
+                  <img src="assets/images/prod-cage.jpg" alt="پک قفس و تجهیزات" width="800" height="800" loading="lazy">
+                  <span class="discount-badge">٪۱۸</span>
+                </a>
+                <div class="product-body">
+                  <h3><a href="#shop">پک قفس و تجهیزات</a></h3>
+                  <div class="price-row">
+                    <span class="price">۱٬۳۹۰٬۰۰۰ <small>تومان</small></span>
+                    <del>۱٬۶۹۰٬۰۰۰</del>
+                  </div>
+                  <button class="btn btn-primary btn-block add-to-cart" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    افزودن به سبد
+                  </button>
+                </div>
+              </article>
+
+              <article class="product-card card pack-card" data-name="پک سرگرمی طوطی">
+                <a href="#shop" class="thumb">
+                  <img src="assets/images/prod-toy.jpg" alt="پک سرگرمی طوطی" width="800" height="800" loading="lazy">
+                  <span class="discount-badge">٪۳۰</span>
+                </a>
+                <div class="product-body">
+                  <h3><a href="#shop">پک سرگرمی طوطی</a></h3>
+                  <div class="price-row">
+                    <span class="price">۲۴۹٬۰۰۰ <small>تومان</small></span>
+                    <del>۳۵۵٬۰۰۰</del>
+                  </div>
+                  <button class="btn btn-primary btn-block add-to-cart" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    افزودن به سبد
+                  </button>
+                </div>
+              </article>
+
+              <article class="product-card card pack-card" data-name="پک قناری آوازخوان">
+                <a href="#shop" class="thumb">
+                  <img src="assets/images/course-canary.jpg" alt="پک قناری آوازخوان" width="900" height="490" loading="lazy">
+                  <span class="discount-badge">٪۲۲</span>
+                </a>
+                <div class="product-body">
+                  <h3><a href="#shop">پک قناری آوازخوان</a></h3>
+                  <div class="price-row">
+                    <span class="price">۱۹۹٬۰۰۰ <small>تومان</small></span>
+                    <del>۲۵۵٬۰۰۰</del>
+                  </div>
+                  <button class="btn btn-primary btn-block add-to-cart" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    افزودن به سبد
+                  </button>
+                </div>
+              </article>
+
+              <article class="product-card card pack-card" data-name="پک نگهداری حرفه‌ای">
+                <a href="#courses" class="thumb">
+                  <img src="assets/images/hero.jpg" alt="پک نگهداری حرفه‌ای" width="1200" height="654" loading="lazy">
+                  <span class="discount-badge">٪۳۵</span>
+                </a>
+                <div class="product-body">
+                  <h3><a href="#courses">پک نگهداری حرفه‌ای</a></h3>
+                  <div class="price-row">
+                    <span class="price">۹۹۰٬۰۰۰ <small>تومان</small></span>
+                    <del>۱٬۵۲۰٬۰۰۰</del>
+                  </div>
+                  <button class="btn btn-primary btn-block add-to-cart" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    افزودن به سبد
+                  </button>
+                </div>
+              </article>
+
+              <article class="product-card card pack-card" data-name="پک آبخوری و دانخوری">
+                <a href="#shop" class="thumb">
+                  <img src="assets/images/prod-waterer.jpg" alt="پک آبخوری و دانخوری" width="800" height="800" loading="lazy">
+                  <span class="discount-badge">٪۲۰</span>
+                </a>
+                <div class="product-body">
+                  <h3><a href="#shop">پک آبخوری و دانخوری</a></h3>
+                  <div class="price-row">
+                    <span class="price">۱۴۵٬۰۰۰ <small>تومان</small></span>
+                    <del>۱۸۰٬۰۰۰</del>
+                  </div>
+                  <button class="btn btn-primary btn-block add-to-cart" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    افزودن به سبد
+                  </button>
+                </div>
+              </article>
+
+            </div>
+
+            <button class="car-arrow car-next" id="packNext" type="button" aria-label="پک‌های بعدی">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+          </div>
+        </div>
+    </section>
+
+    <!-- ===================== مقالات رایگان ===================== -->
+    <section class="articles section section-alt section-tight-top" id="articles" aria-label="مقالات و آموزش‌های رایگان">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2><span class="sec-title-ico" data-sec-ico="articles" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="sec-title-txt">جدیدترین مقاله‌ها و آموزش‌های رایگان</span></h2>
+          <p>بدون ثبت‌نام و کاملاً رایگان؛ هر هفته یک مقاله کاربردی جدید برای پرنده‌دارها منتشر می‌شود.</p>
+        </div>
+
+        <div class="carousel reveal" style="--d:.05s">
+          <button class="car-arrow car-prev" id="artPrev" type="button" aria-label="مقالات قبلی" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <div class="article-grid" id="artTrack" tabindex="0">
+          <article class="article-card card reveal" style="--d:.05s">
+            <a href="#" class="thumb">
+              <img src="assets/images/cat-parrots.jpg" alt="طوطی روی شاخه" width="900" height="490" loading="lazy">
+              <span class="free-badge">رایگان</span>
+            </a>
+            <div class="article-body">
+              <h3><a href="article.html?slug=kharid-tooti">راهنمای کامل خرید اولین طوطی؛ کدام نژاد مناسب توست؟</a></h3>
+              <div class="article-meta">
+                <span class="chip">راهنمای خرید</span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  ۱۲ مرداد ۱۴۰۵
+                </span>
+              </div>
+              <a href="article.html?slug=kharid-tooti" class="read-more">ادامه مطلب ←</a>
+            </div>
+          </article>
+
+          <article class="article-card card reveal" style="--d:.1s">
+            <a href="#" class="thumb">
+              <img src="assets/images/prod-millet.jpg" alt="کاسه ارزن مخصوص پرنده" width="800" height="800" loading="lazy">
+              <span class="free-badge">رایگان</span>
+            </a>
+            <div class="article-body">
+              <h3><a href="article.html?slug=taghzie-eshtebah">۱۰ اشتباه رایج در تغذیه پرندگان خانگی که باید بدانی</a></h3>
+              <div class="article-meta">
+                <span class="chip">تغذیه</span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  ۵ مرداد ۱۴۰۵
+                </span>
+              </div>
+              <a href="article.html?slug=taghzie-eshtebah" class="read-more">ادامه مطلب ←</a>
+            </div>
+          </article>
+
+          <article class="article-card card reveal" style="--d:.15s">
+            <a href="#" class="thumb">
+              <img src="assets/images/hero.jpg" alt="عروس هلندی خانگی" width="1200" height="654" loading="lazy">
+              <span class="free-badge">رایگان</span>
+            </a>
+            <div class="article-body">
+              <h3><a href="article.html?slug=ahli-orouse">چطور عروس هلندی را اهلی و رام کنیم؟ قدم به قدم</a></h3>
+              <div class="article-meta">
+                <span class="chip">تربیت پرنده</span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  ۲۸ تیر ۱۴۰۵
+                </span>
+              </div>
+              <a href="article.html?slug=ahli-orouse" class="read-more">ادامه مطلب ←</a>
+            </div>
+          </article>
+
+          <article class="article-card card reveal" style="--d:.2s">
+            <a href="#" class="thumb">
+              <img src="assets/images/art-pheasant.jpg" alt="قرقاول کنار دانخوری" width="900" height="490" loading="lazy">
+              <span class="free-badge">رایگان</span>
+            </a>
+            <div class="article-body">
+              <h3><a href="article.html?slug=negahdari-ghargavol">راهنمای کامل نگهداری قرقاول در خانه و باغ</a></h3>
+              <div class="article-meta">
+                <span class="chip">نگهداری</span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  ۲۱ تیر ۱۴۰۵
+                </span>
+              </div>
+              <a href="article.html?slug=negahdari-ghargavol" class="read-more">ادامه مطلب ←</a>
+            </div>
+          </article>
+
+          <article class="article-card card reveal" style="--d:.25s">
+            <a href="#" class="thumb">
+              <img src="assets/images/art-canary.jpg" alt="قناری در حال خوردن سبزی" width="900" height="490" loading="lazy">
+              <span class="free-badge">رایگان</span>
+            </a>
+            <div class="article-body">
+              <h3><a href="article.html?slug=canary-avaz">قناری خونت آواز نمی‌خونه؟ این ۷ ترفند رو امتحان کن</a></h3>
+              <div class="article-meta">
+                <span class="chip">قناری</span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  ۱۴ تیر ۱۴۰۵
+                </span>
+              </div>
+              <a href="article.html?slug=canary-avaz" class="read-more">ادامه مطلب ←</a>
+            </div>
+          </article>
+
+          <article class="article-card card reveal" style="--d:.3s">
+            <a href="#" class="thumb">
+              <img src="assets/images/art-cage.jpg" alt="تمیز کردن قفس پرنده" width="900" height="490" loading="lazy">
+              <span class="free-badge">رایگان</span>
+            </a>
+            <div class="article-body">
+              <h3><a href="article.html?slug=ghafas-tamiz">چک‌لیست تمیز کردن قفس پرنده؛ چند وقت یک‌بار؟</a></h3>
+              <div class="article-meta">
+                <span class="chip">بهداشت</span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  ۷ تیر ۱۴۰۵
+                </span>
+              </div>
+              <a href="article.html?slug=ghafas-tamiz" class="read-more">ادامه مطلب ←</a>
+            </div>
+          </article>
+          </div>
+
+          <button class="car-arrow car-next" id="artNext" type="button" aria-label="مقالات بعدی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+
+        <div class="section-cta reveal">
+          <a href="articles.html" class="btn btn-outline">مشاهده همه مقالات ←</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== دوره‌های آموزشی ===================== -->
+    <section class="courses section" id="courses" aria-label="دوره‌های آموزشی">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2><span class="sec-title-ico" data-sec-ico="courses" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><span class="sec-title-txt">حرفه‌ای شو؛ با دوره‌های تخصصی</span></h2>
+          <p>دوره‌های آنلاین با پشتیبانی مدرس و دسترسی مادام‌العمر — از نگهداری طوطی تا پرورش قرقاول.</p>
+        </div>
+
+        <div class="carousel reveal" style="--d:.05s">
+          <button class="car-arrow car-prev" id="coursePrev" type="button" aria-label="دوره‌های قبلی" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <div class="course-grid" id="courseTrack" tabindex="0">
+          <article class="course-card card reveal" style="--d:.05s">
+            <a href="#" class="thumb">
+              <img src="assets/images/hero.jpg" alt="دوره نگهداری حرفه‌ای طوطی" width="1200" height="654" loading="lazy">
+              <span class="discount-badge">٪۲۶ تخفیف</span>
+            </a>
+            <div class="course-body">
+              <h3><a href="#">نگهداری حرفه‌ای طوطی در خانه</a></h3>
+              <div class="course-meta">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  ۱۲ جلسه
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  ۶ ساعت
+                </span>
+              </div>
+              <div class="course-rating">
+                <span class="stars sm">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                </span>
+                <span><strong>۴٫۹</strong> (۲۴۰ دانشجو)</span>
+              </div>
+              <div class="price-row">
+                  <span class="price">۸۹۰٬۰۰۰ <small>تومان</small></span>
+                  <del>۱٬۲۰۰٬۰۰۰</del>
+                </div>
+              <a href="#" class="btn btn-primary btn-block">مشاهده دوره</a>
+            </div>
+          </article>
+
+          <article class="course-card card reveal" style="--d:.1s">
+            <a href="#" class="thumb">
+              <img src="assets/images/cat-parrots.jpg" alt="دوره آموزش سخن‌گویی طوطی" width="900" height="490" loading="lazy">
+              <span class="discount-badge">٪۲۷ تخفیف</span>
+            </a>
+            <div class="course-body">
+              <h3><a href="#">آموزش سخن‌گویی طوطی</a></h3>
+              <div class="course-meta">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  ۸ جلسه
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  ۴ ساعت
+                </span>
+              </div>
+              <div class="course-rating">
+                <span class="stars sm">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                </span>
+                <span><strong>۴٫۸</strong> (۱۸۰ دانشجو)</span>
+              </div>
+              <div class="price-row">
+                  <span class="price">۶۹۰٬۰۰۰ <small>تومان</small></span>
+                  <del>۹۵۰٬۰۰۰</del>
+                </div>
+              <a href="#" class="btn btn-primary btn-block">مشاهده دوره</a>
+            </div>
+          </article>
+
+          <article class="course-card card reveal" style="--d:.15s">
+            <a href="#" class="thumb">
+              <img src="assets/images/cat-poultry.jpg" alt="دوره پرورش قرقاول" width="900" height="490" loading="lazy">
+              <span class="discount-badge">٪۲۲ تخفیف</span>
+            </a>
+            <div class="course-body">
+              <h3><a href="#">پرورش قرقاول از صفر تا صد</a></h3>
+              <div class="course-meta">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  ۱۶ جلسه
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  ۹ ساعت
+                </span>
+              </div>
+              <div class="course-rating">
+                <span class="stars sm">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                </span>
+                <span><strong>۵٫۰</strong> (۹۶ دانشجو)</span>
+              </div>
+              <div class="price-row">
+                  <span class="price">۱٬۴۹۰٬۰۰۰ <small>تومان</small></span>
+                  <del>۱٬۹۰۰٬۰۰۰</del>
+                </div>
+              <a href="#" class="btn btn-primary btn-block">مشاهده دوره</a>
+            </div>
+          </article>
+
+          <article class="course-card card reveal" style="--d:.2s">
+            <a href="#" class="thumb">
+              <img src="assets/images/course-peacock.jpg" alt="دوره پرورش و نگهداری طاووس" width="900" height="490" loading="lazy">
+              <span class="discount-badge">٪۲۷ تخفیف</span>
+            </a>
+            <div class="course-body">
+              <h3><a href="#">پرورش و نگهداری طاووس</a></h3>
+              <div class="course-meta">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  ۱۰ جلسه
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  ۵ ساعت
+                </span>
+              </div>
+              <div class="course-rating">
+                <span class="stars sm">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                </span>
+                <span><strong>۴٫۷</strong> (۵۴ دانشجو)</span>
+              </div>
+              <div class="price-row">
+                  <span class="price">۹۹۰٬۰۰۰ <small>تومان</small></span>
+                  <del>۱٬۳۵۰٬۰۰۰</del>
+                </div>
+              <a href="#" class="btn btn-primary btn-block">مشاهده دوره</a>
+            </div>
+          </article>
+
+          <article class="course-card card reveal" style="--d:.25s">
+            <a href="#" class="thumb">
+              <img src="assets/images/course-canary.jpg" alt="دوره پرورش حرفه‌ای قناری" width="900" height="490" loading="lazy">
+              <span class="discount-badge">٪۱۹ تخفیف</span>
+            </a>
+            <div class="course-body">
+              <h3><a href="#">پرورش حرفه‌ای قناری</a></h3>
+              <div class="course-meta">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  ۹ جلسه
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  ۴ ساعت
+                </span>
+              </div>
+              <div class="course-rating">
+                <span class="stars sm">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                </span>
+                <span><strong>۴٫۸</strong> (۱۲۸ دانشجو)</span>
+              </div>
+              <div class="price-row">
+                  <span class="price">۷۹۰٬۰۰۰ <small>تومان</small></span>
+                  <del>۹۸۰٬۰۰۰</del>
+                </div>
+              <a href="#" class="btn btn-primary btn-block">مشاهده دوره</a>
+            </div>
+          </article>
+
+          <article class="course-card card reveal" style="--d:.3s">
+            <a href="#" class="thumb">
+              <img src="assets/images/course-duck.jpg" alt="دوره پرورش اردک و غاز خانگی" width="900" height="490" loading="lazy">
+              <span class="discount-badge">٪۲۳ تخفیف</span>
+            </a>
+            <div class="course-body">
+              <h3><a href="#">پرورش اردک و غاز خانگی</a></h3>
+              <div class="course-meta">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  ۱۲ جلسه
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  ۷ ساعت
+                </span>
+              </div>
+              <div class="course-rating">
+                <span class="stars sm">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                </span>
+                <span><strong>۴٫۶</strong> (۷۲ دانشجو)</span>
+              </div>
+              <div class="price-row">
+                  <span class="price">۸۹۰٬۰۰۰ <small>تومان</small></span>
+                  <del>۱٬۱۵۰٬۰۰۰</del>
+                </div>
+              <a href="#" class="btn btn-primary btn-block">مشاهده دوره</a>
+            </div>
+          </article>
+          </div>
+
+          <button class="car-arrow car-next" id="courseNext" type="button" aria-label="دوره‌های بعدی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== فروشگاه ===================== -->
+    <section class="shop section section-alt" id="shop" aria-label="فروشگاه و محصولات پرفروش">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2><span class="sec-title-ico" data-sec-ico="shop" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span class="sec-title-txt">محصولات پرفروش پرنده‌دارها</span></h2>
+          <p>غذا، اسباب‌بازی، قفس و مکمل‌های اصل و باکیفیت — با ضمانت اصالت و ارسال سریع.</p>
+        </div>
+
+        <div class="carousel reveal" style="--d:.05s">
+          <button class="car-arrow car-prev" id="prodPrev" type="button" aria-label="محصولات قبلی" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <div class="product-grid" id="prodTrack" tabindex="0">
+          <article class="product-card card reveal" style="--d:.05s" data-name="غذای کامل طوطی (پلت)">
+            <a href="#" class="thumb">
+              <img src="assets/images/prod-pellet.jpg" alt="غذای کامل طوطی (پلت)" width="800" height="800" loading="lazy">
+              <span class="discount-badge">٪۱۶</span>
+              <button class="heart-btn" aria-label="افزودن به علاقه‌مندی‌ها">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </a>
+            <div class="product-body">
+              <span class="product-cat">غذای پرنده</span>
+              <h3><a href="#">غذای کامل طوطی (پلت)</a></h3>
+              <div class="product-rating">
+                <span class="stars sm">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                </span>
+                <span>۴٫۸ (۳۱۲)</span>
+              </div>
+              <div class="price-row">
+                <span class="price">۱۸۵٬۰۰۰ <small>تومان</small></span>
+                <del>۲۲۰٬۰۰۰</del>
+              </div>
+              <button class="btn btn-primary btn-block add-to-cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                افزودن به سبد
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card card reveal" style="--d:.1s" data-name="ارزن مخصوص عروس هلندی">
+            <a href="#" class="thumb">
+              <img src="assets/images/prod-millet.jpg" alt="ارزن مخصوص عروس هلندی" width="800" height="800" loading="lazy">
+              <button class="heart-btn" aria-label="افزودن به علاقه‌مندی‌ها">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </a>
+            <div class="product-body">
+              <span class="product-cat">غذای پرنده</span>
+              <h3><a href="#">ارزن مخصوص عروس هلندی</a></h3>
+              <div class="product-rating">
+                <span class="stars sm">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                </span>
+                <span>۴٫۷ (۱۴۵)</span>
+              </div>
+              <div class="price-row">
+                <span class="price">۹۵٬۰۰۰ <small>تومان</small></span>
+              </div>
+              <button class="btn btn-primary btn-block add-to-cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                افزودن به سبد
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card card reveal" style="--d:.15s" data-name="اسباب‌بازی چوبی جویدنی">
+            <a href="#" class="thumb">
+              <img src="assets/images/prod-toy.jpg" alt="اسباب‌بازی چوبی جویدنی پرنده" width="800" height="800" loading="lazy">
+              <span class="discount-badge">٪۲۰</span>
+              <button class="heart-btn" aria-label="افزودن به علاقه‌مندی‌ها">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </a>
+            <div class="product-body">
+              <span class="product-cat">اسباب‌بازی</span>
+              <h3><a href="#">اسباب‌بازی چوبی جویدنی</a></h3>
+              <div class="product-rating">
+                <span class="stars sm">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                </span>
+                <span>۴٫۹ (۹۸)</span>
+              </div>
+              <div class="price-row">
+                <span class="price">۱۲۰٬۰۰۰ <small>تومان</small></span>
+                <del>۱۵۰٬۰۰۰</del>
+              </div>
+              <button class="btn btn-primary btn-block add-to-cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                افزودن به سبد
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card card reveal" style="--d:.05s" data-name="قفس متوسط با تجهیزات کامل">
+            <a href="#" class="thumb">
+              <img src="assets/images/prod-cage.jpg" alt="قفس پرنده با تجهیزات کامل" width="800" height="800" loading="lazy">
+              <span class="discount-badge">٪۱۴</span>
+              <button class="heart-btn" aria-label="افزودن به علاقه‌مندی‌ها">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </a>
+            <div class="product-body">
+              <span class="product-cat">قفس و لوازم</span>
+              <h3><a href="#">قفس متوسط با تجهیزات کامل</a></h3>
+              <div class="product-rating">
+                <span class="stars sm">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                </span>
+                <span>۴٫۶ (۶۷)</span>
+              </div>
+              <div class="price-row">
+                <span class="price">۱٬۲۵۰٬۰۰۰ <small>تومان</small></span>
+                <del>۱٬۴۵۰٬۰۰۰</del>
+              </div>
+              <button class="btn btn-primary btn-block add-to-cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                افزودن به سبد
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card card reveal" style="--d:.1s" data-name="مولتی‌ویتامین پرندگان">
+            <a href="#" class="thumb">
+              <img src="assets/images/prod-vitamin.jpg" alt="مولتی‌ویتامین پرندگان" width="800" height="800" loading="lazy">
+              <span class="discount-badge">٪۱۹</span>
+              <button class="heart-btn" aria-label="افزودن به علاقه‌مندی‌ها">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </a>
+            <div class="product-body">
+              <span class="product-cat">مکمل و بهداشت</span>
+              <h3><a href="#">مولتی‌ویتامین پرندگان</a></h3>
+              <div class="product-rating">
+                <span class="stars sm">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                </span>
+                <span>۴٫۸ (۲۰۳)</span>
+              </div>
+              <div class="price-row">
+                <span class="price">۱۴۵٬۰۰۰ <small>تومان</small></span>
+                <del>۱۸۰٬۰۰۰</del>
+              </div>
+              <button class="btn btn-primary btn-block add-to-cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                افزودن به سبد
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card card reveal" style="--d:.15s" data-name="ظرف آبخوری اتوماتیک">
+            <a href="#" class="thumb">
+              <img src="assets/images/prod-waterer.jpg" alt="ظرف آبخوری اتوماتیک پرنده" width="800" height="800" loading="lazy">
+              <button class="heart-btn" aria-label="افزودن به علاقه‌مندی‌ها">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </a>
+            <div class="product-body">
+              <span class="product-cat">قفس و لوازم</span>
+              <h3><a href="#">ظرف آبخوری اتوماتیک</a></h3>
+              <div class="product-rating">
+                <span class="stars sm">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>
+                </span>
+                <span>۴٫۵ (۸۹)</span>
+              </div>
+              <div class="price-row">
+                <span class="price">۶۵٬۰۰۰ <small>تومان</small></span>
+              </div>
+              <button class="btn btn-primary btn-block add-to-cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                افزودن به سبد
+              </button>
+            </div>
+          </article>
+          </div>
+
+          <button class="car-arrow car-next" id="prodNext" type="button" aria-label="محصولات بعدی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+
+        <div class="section-cta reveal">
+          <a href="shop.html" class="btn btn-primary btn-lg">مشاهده همه محصولات</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== چرا طوطی نی نی ===================== -->
+    <section class="features section" id="about" aria-label="چرا طوطی نی نی">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2><span class="sec-title-ico" data-sec-ico="about" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="sec-title-txt">چرا طوطی نی نی؟</span></h2>
+          <p>ما باور داریم هر پرنده‌ای شایسته بهترین زندگی است؛ برای همین آموزش، محصول و پشتیبانی را یک‌جا کنار هم آوردیم.</p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card reveal" style="--d:.05s">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </span>
+            <h3>ارسال سریع و مطمئن</h3>
+            <p>سفارش‌ها حداکثر تا ۴۸ ساعت کاری ارسال می‌شوند؛ تهران تحویل ۲۴ ساعته.</p>
+          </div>
+
+          <div class="feature-card reveal" style="--d:.1s">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </span>
+            <h3>ضمانت اصالت کالا</h3>
+            <p>همه محصولات دارای ضمانت اصالت و کیفیت هستند؛ خیالتان راحت باشد.</p>
+          </div>
+
+          <div class="feature-card reveal" style="--d:.15s">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            </span>
+            <h3>مشاوره رایگان</h3>
+            <p>کارشناسان ما قبل و بعد از خرید، برای انتخاب و نگهداری کنار شما هستند.</p>
+          </div>
+
+          <div class="feature-card reveal" style="--d:.2s">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </span>
+            <h3>پرداخت امن</h3>
+            <p>درگاه پرداخت مطمئن با پشتیبانی از همه کارت‌های عضو شتاب.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== نظرات شما عزیزان ===================== -->
+    <section class="gallery-sec section section-alt" id="gallerySec" aria-label="نظرات شما عزیزان">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2><span class="sec-title-ico" data-sec-ico="gallerySec" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="sec-title-txt">نظرات شما عزیزان</span></h2>
+          <p>نتیجه گرفتن شما اعتبار ماست؛ نظرات و رضایت مشتریان و هنرجوهای خوب طوطی نی نی</p>
+        </div>
+
+        <div class="carousel reveal" style="--d:.05s">
+          <button class="car-arrow car-prev" id="galPrev" type="button" aria-label="تصاویر قبلی" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <div class="gallery-strip" id="galStrip" tabindex="0">
+            <button class="gallery-item" data-index="0" aria-label="باز کردن تصویر ۱ در گالری">
+              <img src="assets/images/gal-1.jpg" alt="تصویر نظرات مشتریان ۱" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="1" aria-label="باز کردن تصویر ۲ در گالری">
+              <img src="assets/images/gal-2.jpg" alt="تصویر نظرات مشتریان ۲" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="2" aria-label="باز کردن تصویر ۳ در گالری">
+              <img src="assets/images/gal-3.jpg" alt="تصویر نظرات مشتریان ۳" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="3" aria-label="باز کردن تصویر ۴ در گالری">
+              <img src="assets/images/gal-4.jpg" alt="تصویر نظرات مشتریان ۴" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="4" aria-label="باز کردن تصویر ۵ در گالری">
+              <img src="assets/images/gal-5.jpg" alt="تصویر نظرات مشتریان ۵" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="5" aria-label="باز کردن تصویر ۶ در گالری">
+              <img src="assets/images/gal-1.jpg" alt="تصویر نظرات مشتریان ۶" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="6" aria-label="باز کردن تصویر ۷ در گالری">
+              <img src="assets/images/gal-2.jpg" alt="تصویر نظرات مشتریان ۷" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="7" aria-label="باز کردن تصویر ۸ در گالری">
+              <img src="assets/images/gal-3.jpg" alt="تصویر نظرات مشتریان ۸" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="8" aria-label="باز کردن تصویر ۹ در گالری">
+              <img src="assets/images/gal-4.jpg" alt="تصویر نظرات مشتریان ۹" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="9" aria-label="باز کردن تصویر ۱۰ در گالری">
+              <img src="assets/images/gal-5.jpg" alt="تصویر نظرات مشتریان ۱۰" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="10" aria-label="باز کردن تصویر ۱۱ در گالری">
+              <img src="assets/images/gal-1.jpg" alt="تصویر نظرات مشتریان ۱۱" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="11" aria-label="باز کردن تصویر ۱۲ در گالری">
+              <img src="assets/images/gal-2.jpg" alt="تصویر نظرات مشتریان ۱۲" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="12" aria-label="باز کردن تصویر ۱۳ در گالری">
+              <img src="assets/images/gal-3.jpg" alt="تصویر نظرات مشتریان ۱۳" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="13" aria-label="باز کردن تصویر ۱۴ در گالری">
+              <img src="assets/images/gal-4.jpg" alt="تصویر نظرات مشتریان ۱۴" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="14" aria-label="باز کردن تصویر ۱۵ در گالری">
+              <img src="assets/images/gal-5.jpg" alt="تصویر نظرات مشتریان ۱۵" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="15" aria-label="باز کردن تصویر ۱۶ در گالری">
+              <img src="assets/images/gal-1.jpg" alt="تصویر نظرات مشتریان ۱۶" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="16" aria-label="باز کردن تصویر ۱۷ در گالری">
+              <img src="assets/images/gal-2.jpg" alt="تصویر نظرات مشتریان ۱۷" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="17" aria-label="باز کردن تصویر ۱۸ در گالری">
+              <img src="assets/images/gal-3.jpg" alt="تصویر نظرات مشتریان ۱۸" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="18" aria-label="باز کردن تصویر ۱۹ در گالری">
+              <img src="assets/images/gal-4.jpg" alt="تصویر نظرات مشتریان ۱۹" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" data-index="19" aria-label="باز کردن تصویر ۲۰ در گالری">
+              <img src="assets/images/gal-5.jpg" alt="تصویر نظرات مشتریان ۲۰" width="640" height="800" loading="lazy" decoding="async">
+            </button>
+          </div>
+
+          <button class="car-arrow car-next" id="galNext" type="button" aria-label="تصاویر بعدی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+<!-- ===================== سؤالات متداول ===================== -->
+    <section class="faq section" id="faq" aria-label="سؤالات متداول">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <h2><span class="sec-title-ico" data-sec-ico="faq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span class="sec-title-txt">سؤالی داری؟ اینجا جوابش هست</span></h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item card">
+            <button class="faq-q" aria-expanded="false" aria-controls="faqA1" id="faqQ1">
+              <span>آیا مقالات و آموزش‌ها واقعاً رایگان هستند؟</span>
+              <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1">
+              <div class="faq-a-inner">
+                <p>بله! همه مقاله‌ها و آموزش‌های پایه سایت کاملاً رایگان هستند و بدون نیاز به ثبت‌نام در دسترس همه قرار دارند. هر هفته هم یک مقاله جدید منتشر می‌شود.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item card">
+            <button class="faq-q" aria-expanded="false" aria-controls="faqA2" id="faqQ2">
+              <span>سفارش‌ها چند روزه ارسال می‌شوند؟</span>
+              <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2">
+              <div class="faq-a-inner">
+                <p>سفارش‌های تهران معمولاً تا ۲۴ ساعت و سفارش‌های شهرستان تا ۴۸ تا ۷۲ ساعت کاری ارسال می‌شوند. کد پیگیری هم بلافاصله بعد از ارسال برایتان پیامک می‌شود.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item card">
+            <button class="faq-q" aria-expanded="false" aria-controls="faqA3" id="faqQ3">
+              <span>آیا برای پرنده‌های خاص مشاوره هم دارید؟</span>
+              <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3">
+              <div class="faq-a-inner">
+                <p>بله، مشاوره رایگان از طریق چت و تماس تلفنی در دسترس است. کارشناسان ما در زمینه طوطی‌سانان، ماکیان و پرندگان آبزی پاسخگوی سؤالات شما هستند.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item card">
+            <button class="faq-q" aria-expanded="false" aria-controls="faqA4" id="faqQ4">
+              <span>دوره‌ها آنلاین هستند یا حضوری؟</span>
+              <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" id="faqA4" role="region" aria-labelledby="faqQ4">
+              <div class="faq-a-inner">
+                <p>همه دوره‌ها آنلاین و ویدیویی هستند؛ بعد از خرید، دسترسی مادام‌العمر دارید و می‌توانید از پشتیبانی و جلسه پرسش‌وپاسخ مدرس استفاده کنید.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item card">
+            <button class="faq-q" aria-expanded="false" aria-controls="faqA5" id="faqQ5">
+              <span>امکان مرجوعی محصول وجود دارد؟</span>
+              <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5">
+              <div class="faq-a-inner">
+                <p>بله، تا ۷ روز بعد از دریافت سفارش، در صورت سالم بودن بسته‌بندی و استفاده نشدن از محصول، امکان مرجوعی وجود دارد.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ارتباط با ما ===================== -->
+    <section class="socials" id="socials" aria-label="ارتباط با ما">
+      <div class="container">
+        <div class="socials-box reveal">
+          <div class="socials-intro">
+            <h2>با طوطی نی نی در ارتباط باش</h2>
+            <p>کانال و پیج رسمی؛ آموزش، تخفیف و اخبار پرنده‌ها همین‌جا منتشر می‌شود.</p>
+          </div>
+          <div class="social-cards">
+            <a class="social-card insta" href="https://instagram.com/tootinini" target="_blank" rel="noopener">
+              <span class="sc-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </span>
+              <strong>پیج اینستاگرام</strong>
+              <span class="sc-handle">@tootinini</span>
+              <small>آموزش روزانه و پشت‌صحنه فروشگاه</small>
+            </a>
+            <a class="social-card tg" href="https://t.me/tootinini" target="_blank" rel="noopener">
+              <span class="sc-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </span>
+              <strong>کانال تلگرام</strong>
+              <span class="sc-handle">t.me/tootinini</span>
+              <small>مقاله رایگان و خبر تخفیف‌ها</small>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="site-chat"></div>
+
+<!-- ===================== گالری (پاپ‌آپ) ===================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="گالری تصاویر" hidden>
+    <div class="lb-panel">
+      <button class="lb-close" id="lbClose" type="button" aria-label="بستن گالری">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+      <div class="lb-zoomwrap" id="lbZoomWrap">
+        <img id="lbImg" src="" alt="تصویر گالری">
+        <video id="lbVideo" controls playsinline preload="metadata" hidden></video>
+      </div>
+      <div class="lb-toolbar">
+      <div class="lb-controls" dir="ltr">
+        <button class="lb-zoom-btn" id="lbZoomOut" type="button">−</button>
+        <input type="range" class="lb-range" id="lbZoomRange" min="1" max="3" step="0.1" value="1">
+        <button class="lb-zoom-btn" id="lbZoomIn" type="button">+</button>
+      </div>
+      <div class="lb-pager" dir="ltr">
+        <button class="lb-txtnav" id="lbPrev" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          قبل
+        </button>
+        <span class="lb-counter" id="lbCounter">۱ / ۱</span>
+        <button class="lb-txtnav" id="lbNext" type="button">
+          بعد
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      </div>
+      <div class="lb-thumbs" id="lbThumbs"></div>
+    </div>
+  </div>
+
+  <div class="pd-overlay" id="pdModal" hidden>
+    <div class="pd-panel" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+      <button type="button" class="pd-close" id="pdClose" aria-label="بستن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="pd-grid" id="pdBody"></div>
+    </div>
+  </div>
+
+  <script src="js/layout.js?v=20261217s"></script>
+  <script src="js/main.js?v=20261217s"></script>
+</body>
+</html>

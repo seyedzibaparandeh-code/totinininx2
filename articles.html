@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آموزش‌های کاربردی و مینی‌دوره‌ها | طوطی نی‌نی</title>
+  <meta name="description" content="آموزش‌های جامع، مقالات تخصصی و مینی‌دوره‌های کوتاه پرورش و نگهداری پرندگان خانگی">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🦜</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tooti-theme');
+        if (!t) t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-tablet.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-mobile.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-gallery.css?v=20261217q">
+  <link rel="stylesheet" href="css/articles.css?v=20261217q">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="hub-page" id="main">
+    
+    <!-- Hero Section -->
+    <section class="hub-hero">
+      <div class="hub-hero-mesh"></div>
+      <div class="hub-hero-glow glow-1"></div>
+      <div class="hub-hero-glow glow-2"></div>
+      
+      <div class="hub-container hub-hero-container">
+        <div class="hub-hero-content">
+          <nav class="hub-crumb" aria-label="مسیر صفحه">
+            <a href="index.html">خانه</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <span class="current">آموزش‌ها و مقالات</span>
+          </nav>
+          
+          <div class="hub-kicker-badge">
+            <span class="sparkle">✨</span>
+            <span>دانشنامه جامع و آکادمی تخصصی طوطی نی‌نی</span>
+          </div>
+          
+          <h1 class="hub-hero-title">آموزش‌های کاربردی و <span class="gradient-text">مینی‌دوره‌ها</span></h1>
+          <p class="hub-hero-sub">
+            راهنمای علمی و تجربی برای پرورش، سلامت، رفتارشناسی و تغذیه اصولی انواع نژادهای پرنده.
+          </p>
+
+          <div class="hub-hero-search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="hubSearch" placeholder="جستجو در مقالات، مینی‌دوره‌ها، نژادها و موضوعات..." autocomplete="off">
+            <button type="button" id="btnSearch" class="btn-search">جستجو</button>
+          </div>
+        </div>
+
+        <div class="hub-hero-visual">
+          <div class="hero-visual-card">
+            <div class="hub-banner-track" id="hubBannerTrack">
+              <div class="hub-banner-slide is-on"><img src="assets/images/hero.jpg" alt="آموزش تخصصی پرندگان" loading="eager"></div>
+              <div class="hub-banner-slide"><img src="assets/images/cat-parrots.jpg" alt=""></div>
+              <div class="hub-banner-slide"><img src="assets/images/prod-vitamin.jpg" alt=""></div>
+            </div>
+            <div class="hero-floating-badge badge-top">
+              <span class="icon-wrap">🎓</span>
+              <div class="badge-text">
+                <strong>آموزش‌های رایگان</strong>
+                <small>مبتدی تا پیشرفته</small>
+              </div>
+            </div>
+            <div class="hero-floating-badge badge-bottom">
+              <span class="pulse-ring"></span>
+              <span>بیش از ۱۰۰+ ساعت آموزش ویدیویی</span>
+            </div>
+          </div>
+          <div class="hub-banner-ctrls">
+            <button type="button" class="hub-banner-btn" id="hubBanPrev" aria-label="قبلی">❮</button>
+            <button type="button" class="hub-banner-btn" id="hubBanNext" aria-label="بعدی">❯</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Body Section -->
+    <section class="hub-body">
+      <div class="hub-container">
+        
+        <!-- فیلترها و دراپ‌داون‌ها -->
+        <div class="hub-filter-bar">
+          <div class="hub-mob-filter-head"><span class="hub-sec-bar" aria-hidden="true"></span>فیلترها</div>
+          <div class="hub-tabs" role="tablist">
+            <button type="button" class="hub-tab is-on" data-kind="all" role="tab" aria-selected="true">همه آموزش‌ها</button>
+            <button type="button" class="hub-tab" data-kind="article" role="tab" aria-selected="false">مقالات تخصصی</button>
+            <button type="button" class="hub-tab" data-kind="mini" role="tab" aria-selected="false">مینی‌دوره‌ها</button>
+          </div>
+
+          <div class="hub-dropdowns-group">
+            <div class="hub-select-wrapper hub-kind-select-wrap">
+              <div class="custom-select">
+                <select id="hubMobKind" aria-label="نوع محتوا">
+                  <option value="all">نوع محتوا</option>
+                  <option value="article">مقالات تخصصی</option>
+                  <option value="mini">مینی‌دوره‌ها</option>
+                </select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+
+            <div class="hub-select-wrapper">
+              <label for="birdTypeSelect" class="filter-lbl">نوع<span class="hub-lbl-extra"> پرنده</span>:</label>
+              <div class="custom-select">
+                <select id="birdTypeSelect">
+                  <option value="all">دسته‌بندی</option>
+                  <option value="parrot">طوطی‌سانان</option>
+                  <option value="canary">قناری و فینچ</option>
+                  <option value="poultry">مرغ و خروس</option>
+                  <option value="waterfowl">پرندگان آبزی</option>
+                  <option value="pheasant">قرقاول و زینتی</option>
+                </select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+
+            <div class="hub-select-wrapper hub-breed-wrap">
+              <label for="birdBreedSelect" class="filter-lbl">نژاد:</label>
+              <div class="custom-select">
+                <select id="birdBreedSelect">
+                  <option value="all">همه نژادها</option>
+                </select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+
+            <div class="hub-select-wrapper">
+              <label for="hubSort" class="filter-lbl">مرتب‌سازی:</label>
+              <div class="custom-select">
+                <select id="hubSort">
+                  <option value="newest">مرتب‌سازی</option>
+                  <option value="popular">محبوب‌ترین‌ها</option>
+                  <option value="oldest">قدیمی‌ترین‌ها</option>
+                  <option value="saved">ذخیره‌شده‌ها</option>
+                </select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- فیلتر چیپست موضوعات -->
+        <div class="hub-topics-filter">
+          <span class="topics-title"><span class="hub-sec-bar" aria-hidden="true"></span>موضوعات آموزشی</span>
+          <div class="hub-chips" id="hubTopicChips" role="group"></div>
+        </div>
+
+        <!-- لی‌آوت دو ستونه تراز شده -->
+        <div class="hub-layout-wrapper">
+          
+          <!-- ستون راست: گرید مقالات اصلی -->
+          <div class="hub-main-column">
+            <div class="hub-grid" id="hubGrid"></div>
+            
+            <div class="hub-empty" id="hubEmpty" hidden>
+              <div class="empty-icon">🦜</div>
+              <h3>مطلبی یافت نشد!</h3>
+              <p>متأسفانه مطلبی با ترکیب فیلترهای انتخابی شما وجود ندارد. فیلترها را تغییر دهید.</p>
+            </div>
+
+            <div class="hub-pagination tooti-pager" id="hubPagination"></div>
+          </div>
+
+          <!-- ستون چپ: سایدبار با ۴ مطلب در هر بخش -->
+          <aside class="hub-sidebar">
+            <div class="sidebar-box">
+              <div class="sidebar-header">
+                <span class="sidebar-icon" id="hubFeatIco">🔥</span>
+                <h3 id="hubFeatTitle">پیشنهادی سایت</h3>
+              </div>
+              <div class="sidebar-list" id="hubFeaturedList"></div>
+            </div>
+
+            <div class="sidebar-box">
+              <div class="sidebar-header">
+                <span class="sidebar-icon" id="hubPopIco">⭐</span>
+                <h3 id="hubPopTitle">محبوب‌ترین آموزش‌ها</h3>
+              </div>
+              <div class="sidebar-list" id="hubPopularList"></div>
+            </div>
+          </aside>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="site-chat"></div>
+
+  <script src="js/layout.js?v=20261217q"></script>
+  <script src="js/main.js?v=20261217q"></script>
+  <script src="js/pager.js?v=20261217q"></script>
+  <script src="js/articles.js?v=20261217q"></script></script>
+</body>
+</html>

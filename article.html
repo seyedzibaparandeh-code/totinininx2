@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مقاله | طوطی نی نی</title>
+  <meta name="description" content="آموزش و مقالات رایگان طوطی نی نی.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🦜</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tooti-theme');
+        if (!t) t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-tablet.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-mobile.css?v=20261217q">
+  <link rel="stylesheet" href="css/responsive-gallery.css?v=20261217q">
+  <link rel="stylesheet" href="css/article.css?v=20261217q">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="article-page" id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="مسیر صفحه">
+        <a href="index.html">خانه</a>
+        <span aria-hidden="true">/</span>
+        <a href="articles.html">آموزش رایگان</a>
+      </nav>
+
+      <div class="article-layout">
+        <article class="article-main">
+          <header class="article-head">
+            <h1 id="articleTitle"></h1>
+            <div class="article-head-meta">
+              <span class="meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span id="articleDate"></span>
+              </span>
+              <span class="meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>مهندس حسینی</span>
+              </span>
+              <div class="article-tools">
+                <button type="button" class="art-tool" id="artSaveBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  ذخیره کردن
+                </button>
+                <button type="button" class="art-tool" id="artShareBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  ارسال برای دوستان
+                </button>
+              </div>
+            </div>
+          </header>
+          <figure class="article-hero">
+            <img id="articleImg" src="assets/images/cat-parrots.jpg" alt="">
+          </figure>
+          <div class="article-content" id="articleBody"></div>
+
+          <div class="art-inline-photos">
+            <figure class="art-photo-single">
+              <img src="assets/images/course-peacock.jpg" alt="طوطی در طبیعت">
+            </figure>
+            <div class="art-photo-pair">
+              <figure><img src="assets/images/gal-4.jpg" alt="پرنده ۱"></figure>
+              <figure><img src="assets/images/art-canary.jpg" alt="پرنده ۲"></figure>
+            </div>
+          </div>
+
+          <section class="art-gallery" aria-label="گالری مقاله">
+            <h2>گالری تصاویر</h2>
+            <div class="ag-wrap">
+              <button class="ag-arrow ag-prev" id="agPrev" type="button" aria-label="قبلی">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <div class="ag-track" id="agTrack">
+                <button class="ag-item" type="button" data-i="0"><img src="assets/images/gal-1.jpg" alt="گالری ۱"></button>
+                <button class="ag-item" type="button" data-i="1"><img src="assets/images/hero.jpg" alt="گالری ۲"></button>
+                <button class="ag-item" type="button" data-i="2"><img src="assets/images/gal-2.jpg" alt="گالری ۳"></button>
+                <button class="ag-item" type="button" data-i="3"><img src="assets/images/cat-parrots.jpg" alt="گالری ۴"></button>
+                <button class="ag-item" type="button" data-i="4"><img src="assets/images/gal-3.jpg" alt="گالری ۵"></button>
+                <button class="ag-item" type="button" data-i="5"><img src="assets/images/art-cage.jpg" alt="گالری ۶"></button>
+              </div>
+              <button class="ag-arrow ag-next" id="agNext" type="button" aria-label="بعدی">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="art-voice" aria-label="پیام صوتی">
+            <h2>پیام صوتی</h2>
+            <div class="voice-note" id="voiceNote">
+              <button class="voice-play" id="voicePlayBtn" type="button" aria-label="پخش پیام صوتی">
+                <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+              </button>
+              <div class="voice-wave" id="voiceWaveWrap" aria-hidden="true">
+                <div class="voice-wave-track" id="voiceWave"></div>
+                <div class="voice-wave-played" id="voicePlayed">
+                  <div class="voice-wave-track" id="voicePlayedInner"></div>
+                </div>
+              </div>
+              <span class="voice-time" id="voiceTime">۰:۰۰</span>
+            </div>
+            <audio id="voiceAudio" src="assets/audio/sample-voice.wav" preload="metadata"></audio>
+          </section>
+
+          <section class="art-video" aria-label="ویدیو">
+            <h2>ویدیو</h2>
+            <div class="video-frame" id="videoFrame">
+              <video id="artVideo" src="assets/video/sample.mp4" poster="assets/images/hero.jpg" playsinline preload="metadata"></video>
+              <button class="video-play" id="videoPlay" type="button" aria-label="پخش ویدیو">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="art-suggest" aria-label="پیشنهادی">
+            <div class="suggest-line"><span>پیشنهادی</span></div>
+            <div class="suggest-grid" id="suggestGrid"></div>
+          </section>
+        </article>
+
+        <aside class="article-aside" aria-label="مطالب کناری">
+          <div class="aside-card">
+            <h2>مرتبط‌ها</h2>
+            <div id="relatedList"></div>
+          </div>
+          <div class="aside-card">
+            <h2>آخرین مطالب</h2>
+            <div id="latestList"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="ag-lightbox" id="agLightbox" hidden>
+    <div class="ag-panel" role="dialog" aria-modal="true" aria-label="گالری">
+      <button class="ag-lb-close" id="agClose" type="button" aria-label="بستن">✕</button>
+      <div class="ag-zoomwrap" id="agZoomWrap">
+        <div class="ag-pan" id="agPan">
+          <img id="agLbImg" src="" alt="">
+        </div>
+      </div>
+      <div class="ag-toolbar">
+      <div class="ag-zoom-controls" dir="ltr">
+        <button type="button" id="agZoomOut">−</button>
+        <input type="range" id="agZoomRange" min="1" max="3" step="0.05" value="1">
+        <button type="button" id="agZoomIn">+</button>
+      </div>
+      <div class="ag-pager" dir="ltr">
+        <button class="ag-txtnav" id="agLbPrev" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+          قبل
+        </button>
+        <button class="ag-txtnav" id="agLbNext" type="button">
+          بعد
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      </div>
+      <div class="ag-thumbs" id="agThumbs"></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <div id="site-chat"></div>
+
+  <script src="js/layout.js?v=20261217q"></script>
+  <script src="js/main.js?v=20261217q"></script>
+  <script src="js/article.js?v=20261217q"></script>
+</body>
+</html>

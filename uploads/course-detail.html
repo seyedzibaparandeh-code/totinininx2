@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جزئیات دوره | طوطی نی نی</title>
+  <meta name="description" content="جزئیات دوره آموزشی آکادمی طوطی نی نی">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🦜</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tooti-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/course-detail.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="cd-page" id="main">
+    <div class="cd-wrap" id="cdRoot">
+      <p class="cd-loading">در حال بارگذاری دوره…</p>
+    </div>
+  </main>
+
+  <div id="cdLightbox" class="cd-lightbox" aria-hidden="true">
+    <button class="cd-lightbox-close" id="cdLightboxClose">&times;</button>
+    <img id="cdLightboxImg" src="" alt="نمایش تصویر">
+  </div>
+
+  <div id="site-footer"></div>
+  <div id="site-chat"></div>
+  <div id="toast" class="tooti-toast"></div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/course-detail.js"></script>
+</body>
+</html>

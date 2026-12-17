@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فروشگاه | طوطی نی نی</title>
+  <meta name="description" content="غذا، دارو، اسباب‌بازی، قفس و پک‌های ویژه پرندگان در فروشگاه طوطی نی نی.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🦜</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tooti-theme');
+        if (!t) t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261217s">
+  <link rel="stylesheet" href="css/responsive-tablet.css?v=20261217s">
+  <link rel="stylesheet" href="css/responsive-mobile.css?v=20261217s">
+  <link rel="stylesheet" href="css/responsive-gallery.css?v=20261217s">
+  <link rel="stylesheet" href="css/shop.css?v=20261217s">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="sh-page" id="main">
+    <div class="sh-glow sh-glow-a" aria-hidden="true"></div>
+    <div class="sh-glow sh-glow-b" aria-hidden="true"></div>
+
+    <div class="sh-wrap">
+      <section class="sh-slider" id="shSlider" aria-label="اسلایدر فروشگاه">
+        <div class="sh-slide is-active" data-i="0">
+          <img src="assets/images/hero.jpg" alt="">
+          <div class="sh-slide-shade"></div>
+          <div class="sh-slide-copy">
+            <span class="sh-pill">پیشنهاد شگفت‌انگیز هفته</span>
+            <h1>تغذیه اصولی؛ راز شادابی طوطی‌ها</h1>
+            <p>تخفیف ویژه انواع سرلاک‌های پریمیوم وارداتی و پلت‌های ارگانیک با تاریخ انقضای معتبر.</p>
+            <a class="sh-slide-cta" href="shop.html?cat=food">مشاهده خوراک و مکمل‌ها ←</a>
+          </div>
+        </div>
+        <div class="sh-slide" data-i="1">
+          <img src="assets/images/prod-toy.jpg" alt="">
+          <div class="sh-slide-shade"></div>
+          <div class="sh-slide-copy">
+            <span class="sh-pill">سرگرمی امن</span>
+            <h1>اسباب‌بازی جویدنی و غنی‌سازی محیط</h1>
+            <p>کاهش کسالت و پرکنی با تاب، نردبان و جعبه جستجوی غذا.</p>
+            <a class="sh-slide-cta" href="shop.html?cat=toy">مشاهده اسباب‌بازی‌ها ←</a>
+          </div>
+        </div>
+        <div class="sh-slide" data-i="2">
+          <img src="assets/images/prod-vitamin.jpg" alt="">
+          <div class="sh-slide-shade"></div>
+          <div class="sh-slide-copy">
+            <span class="sh-pill">بهداشت و درمان</span>
+            <h1>مکمل غذایی اصل با ضمانت</h1>
+            <p>ویتامین، کلسیم و اسپری ضدکنه برای روزهای حساس پرنده.</p>
+            <a class="sh-slide-cta" href="shop.html?cat=med">مشاهده مکمل غذایی ←</a>
+          </div>
+        </div>
+        <button type="button" class="sh-nav sh-prev" id="shPrev" aria-label="اسلاید قبلی">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button type="button" class="sh-nav sh-next" id="shNext" aria-label="اسلاید بعدی">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="sh-dots" id="shDots" role="tablist" aria-label="اسلایدها"></div>
+      </section>
+
+      <div class="sh-cats-row">
+        <span class="sh-cats-label">دسته‌بندی‌ها:</span>
+        <div class="sh-cats" id="shCats" role="tablist" aria-label="دسته‌بندی"></div>
+      </div>
+
+      <div class="sh-layout">
+        <aside class="sh-side">
+          <div class="sh-search-top">
+            <label class="sh-side-search">
+              <input type="search" id="shSearch" placeholder="جستجوی محصول، نام یا برند..." autocomplete="off">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </label>
+          </div>
+          <div class="sh-filter-card">
+            <div class="sh-filter-head">
+              <h3>فیلترهای پیشرفته</h3>
+              <button type="button" id="shReset" class="sh-reset">پاک کردن</button>
+            </div>
+
+            <div class="sh-fg">
+              <span class="sh-ft">وضعیت موجودی</span>
+              <label class="sh-toggle">
+                <input type="checkbox" id="shStock">
+                <span class="sh-toggle-ui"></span>
+                <span>فقط کالاهای موجود در انبار</span>
+              </label>
+            </div>
+
+            <div class="sh-fg">
+              <span class="sh-ft">پرنده</span>
+              <select id="shBird" class="sh-select"></select>
+            </div>
+
+            <div class="sh-fg">
+              <span class="sh-ft">فقط تخفیف‌دار</span>
+              <label class="sh-toggle">
+                <input type="checkbox" id="shSale">
+                <span class="sh-toggle-ui"></span>
+                <span>نمایش کالاهای حراج</span>
+              </label>
+            </div>
+
+            <div class="sh-fg">
+              <span class="sh-ft">حداکثر قیمت: <strong id="shPriceLabel">۲٬۰۰۰٬۰۰۰ تومان</strong></span>
+              <input type="range" id="shPrice" min="50000" max="3000000" step="50000" value="3000000">
+              <div class="sh-range-ends"><span>۵۰ هزار</span><span>۳ میلیون</span></div>
+            </div>
+
+            <div class="sh-help">
+              <strong>مشاوره تلفنی خرید</strong>
+              <p>نمی‌دانی چه مکملی مناسب پرنده‌ات است؟</p>
+              <a href="contact.html">ارتباط با کارشناسان ←</a>
+            </div>
+          </div>
+        </aside>
+
+        <section class="sh-main">
+          <div class="sh-bar">
+            <p class="sh-count" id="shCount">نمایش ۰ کالا</p>
+            <label class="sh-sel">
+              <span>مرتب‌سازی</span>
+              <select id="shSort">
+                <option value="newest">جدیدترین‌ها</option>
+                <option value="popular">محبوب‌ترین</option>
+                <option value="cheap">ارزان‌ترین</option>
+                <option value="pricey">گران‌ترین</option>
+                <option value="sale">بیشترین تخفیف</option>
+              </select>
+            </label>
+          </div>
+          <div class="sh-grid" id="shGrid"></div>
+          <div class="sh-empty" id="shEmpty" hidden>
+            <strong>محصولی پیدا نشد</strong>
+            <p>فیلتر یا جستجو را عوض کن.</p>
+          </div>
+          <div class="tooti-pager" id="shPager"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="pd-overlay" id="pdModal" hidden>
+    <div class="pd-panel" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+      <button type="button" class="pd-close" id="pdClose" aria-label="بستن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="pd-grid" id="pdBody"></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <div id="site-chat"></div>
+
+  <script src="js/layout.js?v=20261217s"></script>
+  <script src="js/main.js?v=20261217s"></script>
+  <script src="js/pager.js?v=20261217s"></script>
+  <script src="js/shop.js?v=20261217s"></script>
+</body>
+</html>
