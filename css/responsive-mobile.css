@@ -1120,6 +1120,30 @@
   }
 
   /* Discount Popup, Corner & Promo Bar Mobile Polish */
+  .tn-hdr-banner.is-image,
+  .tn-hdr-banner-img {
+    height: auto !important;
+    max-height: 42px !important;
+    object-fit: contain !important;
+  }
+
+  .tn-hdr-banner.is-color,
+  .tn-hdr-banner-txt {
+    min-height: 40px !important;
+    padding: 6px 36px !important;
+    font-size: .74rem !important;
+    gap: 6px !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .tn-hdr-banner-close {
+    left: 8px !important;
+    width: 22px !important;
+    height: 22px !important;
+    font-size: 11px !important;
+  }
+
   .promo-bar {
     padding: 6px 10px !important;
   }

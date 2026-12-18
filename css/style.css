@@ -847,14 +847,14 @@ input { font-family: inherit; }
   height: 21px;
   padding: 0 5px;
   border-radius: 999px;
-  background: var(--orange);
+  background: #ef4444;
   color: #fff;
   font-size: .72rem;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(232, 130, 60, .45);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, .45);
 }
 .cart-count.pop { animation: cartPop .35s ease; }
 
@@ -1463,6 +1463,13 @@ body.cart-drawer-open { overflow: hidden; }
   padding-inline: 26px;
   min-height: 50px;
   font-size: .98rem;
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  color: #fff;
+  border: 0;
+  box-shadow: 0 6px 18px rgba(239, 68, 68, .28);
+}
+.hero-search-btn:hover {
+  background: linear-gradient(135deg, #ef4444, #f97316);
 }
 
 /* نتایج جستجو */
@@ -1832,13 +1839,13 @@ body.cart-drawer-open { overflow: hidden; }
   position: absolute;
   top: 14px;
   inset-inline-start: 14px;
-  background: var(--orange);
+  background: linear-gradient(135deg, #ef4444, #f97316);
   color: #fff;
   font-size: .78rem;
   font-weight: 800;
   padding: 5px 13px;
   border-radius: 999px;
-  box-shadow: 0 4px 12px rgba(232, 130, 60, .4);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, .32);
 }
 
 .article-body { padding: 16px 18px 18px; }
@@ -1891,13 +1898,13 @@ body.cart-drawer-open { overflow: hidden; }
   position: absolute;
   top: 6px;
   inset-inline-start: 6px;
-  background: #C45A1C;
+  background: linear-gradient(135deg, #ef4444, #f97316);
   color: #fff;
   font-size: .72rem;
   font-weight: 800;
   padding: 3px 9px;
   border-radius: 999px;
-  box-shadow: 0 4px 12px rgba(196, 90, 28, .4);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, .32);
 }
 
 .course-body { padding: 20px 22px 24px; }
@@ -3576,6 +3583,71 @@ body.cart-drawer-open { overflow: hidden; }
   cursor: pointer;
   padding: 6px 14px;
   text-shadow: 0 2px 8px rgba(0, 0, 0, .45);
+}
+.tn-hdr-banner {
+  position: relative;
+  width: 100%;
+  z-index: 95;
+  overflow: hidden;
+}
+.tn-hdr-banner-link {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+.tn-hdr-banner.is-image {
+  height: auto;
+  max-height: 60px;
+}
+.tn-hdr-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+.tn-hdr-banner.is-color {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+}
+.tn-hdr-banner-txt {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: .92rem;
+  font-weight: 800;
+  text-align: center;
+}
+.tn-hdr-banner-btn {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .22);
+  font-size: .8rem;
+  white-space: nowrap;
+}
+.tn-hdr-banner-close {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, .52);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
 }
 
 /* افکت انفجار ذرات هنگام دریافت هدیه کیف پول */

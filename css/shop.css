@@ -501,8 +501,8 @@
   padding: 3px 9px;
   border-radius: 999px;
 }
-.sh-badge.sale { background: var(--c-orange); }
-[data-theme="dark"] .sh-badge.sale { background: #c05e1b; color: #fff; }
+.sh-badge.sale { background: linear-gradient(135deg, #ef4444, #f97316); box-shadow: 0 4px 12px rgba(239, 68, 68, .32); }
+[data-theme="dark"] .sh-badge.sale { background: linear-gradient(135deg, #ef4444, #f97316); color: #fff; }
 .sh-badge.out { background: #6b7280; }
 .sh-heart {
   position: absolute;
@@ -890,7 +890,7 @@
   align-items: center;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #C45A1C;
+  background: linear-gradient(135deg, #ef4444, #f97316);
   color: #fff;
   font-size: .78rem;
   font-weight: 800;

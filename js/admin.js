@@ -6545,6 +6545,47 @@
 
   const DISC_KEY = 'tooti-discounts';
   const BPOP_KEY = 'tooti-banner-popups';
+  const HBAN_KEY = 'tooti-header-banners';
+  function defaultHeaderBanner() {
+    return {
+      id: 'hb_' + Date.now(),
+      active: true,
+      title: 'بنر هدر جدید',
+      mode: 'image',
+      img: '',
+      link: 'shop.html',
+      closable: true,
+      closeMode: 'cooldown24',
+      bgType: 'gradient',
+      color1: '#ef4444',
+      color2: '#f97316',
+      gradAngle: 135,
+      textColor: '#ffffff',
+      text: '🎉 ارسال رایگان و تخفیف ویژه امروز در طوطی نی نی!',
+      btnText: 'مشاهده',
+      pages: ['all']
+    };
+  }
+  function loadHeaderBanners() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(HBAN_KEY) || 'null');
+      if (Array.isArray(arr)) return arr;
+      const legacy = JSON.parse(localStorage.getItem('tooti-header-banner') || 'null');
+      if (legacy && typeof legacy === 'object') {
+        const migrated = [Object.assign(defaultHeaderBanner(), legacy)];
+        localStorage.setItem(HBAN_KEY, JSON.stringify(migrated));
+        return migrated;
+      }
+    } catch (e) {}
+    return [];
+  }
+  function saveHeaderBanners(arr) {
+    try {
+      localStorage.setItem(HBAN_KEY, JSON.stringify(arr));
+      localStorage.removeItem('tooti-hban-closed');
+      return true;
+    } catch (e) { return false; }
+  }
   function loadBannerPopups() {
     try {
       const arr = JSON.parse(localStorage.getItem(BPOP_KEY) || '[]');
@@ -6910,6 +6951,265 @@
       return;
     }
 
+    if (state.discTab === 'headerBanner') {
+      const hbList = loadHeaderBanners();
+      if (state.hbEditIdx != null) {
+        const hbIdx = state.hbEditIdx;
+        const HB = hbIdx === -1 ? defaultHeaderBanner() : JSON.parse(JSON.stringify(hbList[hbIdx]));
+        const hbPages = Array.isArray(HB.pages) ? HB.pages : ['all'];
+        let hbPrevMode = 'desktop';
+
+        function renderHbPreview() {
+          const isMob = hbPrevMode === 'mobile';
+          const frameW = isMob ? '320px' : '100%';
+          const barH = isMob ? '42px' : '60px';
+          const bgStyle = HB.bgType === 'solid'
+            ? (HB.color1 || '#ef4444')
+            : 'linear-gradient(' + (HB.gradAngle != null ? HB.gradAngle : 135) + 'deg, ' + (HB.color1 || '#ef4444') + ', ' + (HB.color2 || '#f97316') + ')';
+          let inner = '';
+          if (HB.mode === 'image') {
+            inner = HB.img
+              ? '<img src="' + esc(HB.img) + '" alt="" style="display:block;width:100%;height:auto;max-height:' + barH + ';object-fit:contain;margin:0 auto">'
+              : '<div style="width:100%;height:' + barH + ';background:#e5e7eb;color:#475569;display:grid;place-items:center;font-size:' + (isMob ? '11.5px' : '13px') + ';font-weight:700">تصویر بنر هدر را آپلود کنید (' + (isMob ? 'موبایل' : 'ارتفاع ۶۰px دسکتاپ') + ')</div>';
+          } else {
+            inner = '<div style="width:100%;min-height:' + barH + ';padding:' + (isMob ? '6px 36px' : '8px 44px') + ';background:' + bgStyle + ';color:' + esc(HB.textColor || '#ffffff') + ';display:flex;align-items:center;justify-content:center;gap:' + (isMob ? '6px' : '12px') + ';text-align:center;font-size:' + (isMob ? '11.5px' : '14px') + ';font-weight:800;box-sizing:border-box">' +
+              '<span>' + esc(HB.text || '') + '</span>' +
+              (HB.btnText ? '<span style="padding:' + (isMob ? '2px 8px' : '4px 12px') + ';border-radius:999px;background:rgba(255,255,255,.22);font-size:' + (isMob ? '10.5px' : '12px') + ';white-space:nowrap">' + esc(HB.btnText) + '</span>' : '') +
+            '</div>';
+          }
+          return '<div style="width:' + frameW + ';margin:0 auto;border-radius:' + (isMob ? '22px' : '14px') + ';overflow:hidden;border:' + (isMob ? '6px solid #1e293b' : '1px solid var(--border)') + ';background:#faf6ee">' +
+            '<div style="position:relative;width:100%">' +
+              inner +
+              (HB.closeMode !== 'fixed' && HB.closable !== false ? '<span style="position:absolute;top:50%;left:' + (isMob ? '8px' : '14px') + ';transform:translateY(-50%);width:' + (isMob ? '20px' : '24px') + ';height:' + (isMob ? '20px' : '24px') + ';border-radius:50%;background:rgba(15,23,42,.55);color:#fff;display:grid;place-items:center;font-size:' + (isMob ? '11px' : '12px') + ';font-weight:800">✕</span>' : '') +
+            '</div>' +
+            '<div style="padding:' + (isMob ? '10px 12px' : '12px 20px') + ';background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between">' +
+              '<div style="height:18px;width:90px;background:#2d6a4f;border-radius:6px"></div>' +
+              '<div style="display:flex;gap:8px"><div style="height:14px;width:44px;background:#cbd5e1;border-radius:6px"></div><div style="height:14px;width:44px;background:#cbd5e1;border-radius:6px"></div></div>' +
+            '</div>' +
+            '<div style="height:' + (isMob ? '70px' : '90px') + ';padding:14px;display:grid;place-items:center;color:#64748b;font-size:12px">محتوای سایت زیر هدر</div>' +
+          '</div>';
+        }
+
+        el.stage.innerHTML = '<div class="section-toolbar">' +
+          '<button type="button" class="btn-ghost" id="hbBack">← بازگشت به لیست بنرهای هدر</button>' +
+          '<button type="button" class="btn-primary" id="hbSave">ذخیره بنر هدر</button></div>' +
+          '<div class="up-card" style="margin-bottom:14px">' +
+            '<div class="modal-grid-2">' +
+              '<div class="field"><label>عنوان بنر (فقط برای پنل مدیریت)</label><input class="form-control" id="hbTitle" value="' + esc(HB.title || '') + '"></div>' +
+              '<div class="field"><label>وضعیت نمایش</label><label class="bulk-all" style="margin-top:6px"><input type="checkbox" id="hbActive"' + (HB.active !== false ? ' checked' : '') + '> بنر هدر فعال باشد</label></div>' +
+              '<div class="field"><label>نوع بنر هدر</label><select class="form-control" id="hbMode">' +
+                '<option value="image"' + (HB.mode !== 'color' ? ' selected' : '') + '>آپلود تصویر بنر (تمام‌عرض، بدون برش)</option>' +
+                '<option value="color"' + (HB.mode === 'color' ? ' selected' : '') + '>رنگ / گرادینت + متن دلخواه</option>' +
+              '</select></div>' +
+              '<div class="field"><label>لینک کلیک روی بنر (اختیاری)</label><input class="form-control" dir="ltr" id="hbLink" value="' + esc(HB.link || '') + '" placeholder="https://... یا shop.html"></div>' +
+            '</div>' +
+            '<div class="field"><label>حالت نمایش و بستن بنر</label><select class="form-control" id="hbCloseMode">' +
+              '<option value="cooldown24"' + ((HB.closeMode || (HB.closable === false ? 'fixed' : 'cooldown24')) === 'cooldown24' ? ' selected' : '') + '>قابل بستن — پس از بستن تا ۲۴ ساعت نمایش نده</option>' +
+              '<option value="fixed"' + ((HB.closeMode || (HB.closable === false ? 'fixed' : 'cooldown24')) === 'fixed' ? ' selected' : '') + '>ثابت — بدون دکمه بستن (اجازه بستن ندهد)</option>' +
+            '</select></div>' +
+            '<div id="hbImgBox"' + (HB.mode === 'color' ? ' hidden' : '') + ' style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)">' +
+              '<div class="field"><label>آپلود تصویر بنر هدر (عرض کل صفحه، بدون برش)</label>' +
+                '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+                  '<label class="btn-ghost q-file" style="margin:0">انتخاب تصویر بنر<input type="file" id="hbFile" accept="image/*,.svg" hidden></label>' +
+                  '<button type="button" class="btn-ghost" id="hbRm" style="color:#c1121f"' + (!HB.img ? ' hidden' : '') + '>حذف تصویر</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div id="hbColBox"' + (HB.mode !== 'color' ? ' hidden' : '') + ' style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)">' +
+              '<div class="modal-grid-2">' +
+                '<div class="field"><label>متن بنر هدر</label><input class="form-control" id="hbText" value="' + esc(HB.text || '') + '"></div>' +
+                '<div class="field"><label>متن دکمه کوتاه (اختیاری)</label><input class="form-control" id="hbBtnText" value="' + esc(HB.btnText || '') + '" placeholder="مثلاً مشاهده"></div>' +
+                '<div class="field"><label>نوع پس‌زمینه</label><select class="form-control" id="hbBgType">' +
+                  '<option value="gradient"' + (HB.bgType !== 'solid' ? ' selected' : '') + '>گرادینت دو رنگ</option>' +
+                  '<option value="solid"' + (HB.bgType === 'solid' ? ' selected' : '') + '>تک‌رنگ ساده</option>' +
+                '</select></div>' +
+                '<div class="field"><label>زاویه گرادینت (درجه)</label><input class="form-control" type="number" min="0" max="360" id="hbAngle" value="' + esc(String(HB.gradAngle != null ? HB.gradAngle : 135)) + '"></div>' +
+              '</div>' +
+              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">' +
+                '<label style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1px solid var(--border);border-radius:10px"><span>رنگ اول</span><input type="color" id="hbCol1" value="' + esc(HB.color1 || '#ef4444') + '"></label>' +
+                '<label id="hbCol2Wrap"' + (HB.bgType === 'solid' ? ' hidden' : '') + ' style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1px solid var(--border);border-radius:10px"><span>رنگ دوم</span><input type="color" id="hbCol2" value="' + esc(HB.color2 || '#f97316') + '"></label>' +
+                '<label style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1px solid var(--border);border-radius:10px"><span>رنگ متن</span><input type="color" id="hbTxtCol" value="' + esc(HB.textColor || '#ffffff') + '"></label>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="up-card" style="margin-bottom:14px">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">' +
+              '<h3 class="ld-h" style="margin:0">پیش‌نمایش زنده بنر بالای هدر</h3>' +
+              '<div class="act-group">' +
+                '<button type="button" class="btn-primary" id="hbPrevDesk">دسکتاپ (۶۰px)</button>' +
+                '<button type="button" class="btn-ghost" id="hbPrevMob">موبایل</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="hbPreviewStage">' + renderHbPreview() + '</div>' +
+          '</div>' +
+          '<div class="up-card">' +
+            '<h3 class="ld-h" style="margin:0 0 10px">صفحات هدف (در کدام صفحات نمایش داده شود؟)</h3>' +
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px">' +
+              TARGET_PAGES.map(function (pg) {
+                return '<label class="bulk-all" style="padding:8px 10px;border:1px solid var(--border);border-radius:10px">' +
+                  '<input type="checkbox" data-hb-pg="' + pg.id + '"' + (hbPages.indexOf(pg.id) !== -1 ? ' checked' : '') + '> ' + esc(pg.label) +
+                '</label>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+
+        function refreshHbPreview() {
+          const st = document.getElementById('hbPreviewStage');
+          if (st) st.innerHTML = renderHbPreview();
+        }
+        document.getElementById('hbBack').addEventListener('click', function () { state.hbEditIdx = null; renderDiscounts(); });
+        document.getElementById('hbPrevDesk').addEventListener('click', function () {
+          hbPrevMode = 'desktop';
+          this.className = 'btn-primary';
+          document.getElementById('hbPrevMob').className = 'btn-ghost';
+          refreshHbPreview();
+        });
+        document.getElementById('hbPrevMob').addEventListener('click', function () {
+          hbPrevMode = 'mobile';
+          this.className = 'btn-primary';
+          document.getElementById('hbPrevDesk').className = 'btn-ghost';
+          refreshHbPreview();
+        });
+        document.getElementById('hbMode').addEventListener('change', function () {
+          HB.mode = this.value;
+          document.getElementById('hbImgBox').hidden = HB.mode === 'color';
+          document.getElementById('hbColBox').hidden = HB.mode !== 'color';
+          refreshHbPreview();
+        });
+        document.getElementById('hbCloseMode').addEventListener('change', function () {
+          HB.closeMode = this.value;
+          HB.closable = this.value !== 'fixed';
+          refreshHbPreview();
+        });
+        document.getElementById('hbFile').addEventListener('change', function (e) {
+          const f = e.target.files && e.target.files[0]; if (!f) return;
+          readFileAsUrl(f, function (src) {
+            HB.img = src;
+            document.getElementById('hbRm').hidden = false;
+            refreshHbPreview();
+          });
+        });
+        document.getElementById('hbRm').addEventListener('click', function () {
+          HB.img = '';
+          this.hidden = true;
+          refreshHbPreview();
+        });
+        document.getElementById('hbBgType').addEventListener('change', function () {
+          HB.bgType = this.value;
+          document.getElementById('hbCol2Wrap').hidden = HB.bgType === 'solid';
+          refreshHbPreview();
+        });
+        ['hbText', 'hbBtnText', 'hbAngle', 'hbCol1', 'hbCol2', 'hbTxtCol'].forEach(function (id) {
+          const inp = document.getElementById(id);
+          if (!inp) return;
+          inp.addEventListener('input', function () {
+            HB.text = document.getElementById('hbText').value;
+            HB.btnText = document.getElementById('hbBtnText').value;
+            HB.gradAngle = Number(document.getElementById('hbAngle').value) || 135;
+            HB.color1 = document.getElementById('hbCol1').value;
+            HB.color2 = document.getElementById('hbCol2').value;
+            HB.textColor = document.getElementById('hbTxtCol').value;
+            refreshHbPreview();
+          });
+        });
+        document.getElementById('hbSave').addEventListener('click', function () {
+          const selPages = [];
+          el.stage.querySelectorAll('[data-hb-pg]:checked').forEach(function (cb) { selPages.push(cb.getAttribute('data-hb-pg')); });
+          if (!selPages.length) selPages.push('all');
+          const next = {
+            id: HB.id,
+            title: document.getElementById('hbTitle').value.trim() || 'بنر هدر',
+            active: document.getElementById('hbActive').checked,
+            closeMode: document.getElementById('hbCloseMode').value,
+            closable: document.getElementById('hbCloseMode').value !== 'fixed',
+            mode: document.getElementById('hbMode').value,
+            img: HB.img || '',
+            link: (document.getElementById('hbLink').value || '').trim(),
+            text: document.getElementById('hbText').value,
+            btnText: document.getElementById('hbBtnText').value.trim(),
+            bgType: document.getElementById('hbBgType').value,
+            gradAngle: Number(document.getElementById('hbAngle').value) || 135,
+            color1: document.getElementById('hbCol1').value,
+            color2: document.getElementById('hbCol2').value,
+            textColor: document.getElementById('hbTxtCol').value,
+            pages: selPages
+          };
+          if (next.active && next.mode === 'image' && !next.img) {
+            showToast('لطفاً تصویر بنر هدر را آپلود کنید');
+            return;
+          }
+          if (hbIdx === -1) hbList.unshift(next);
+          else hbList[hbIdx] = next;
+          saveHeaderBanners(hbList);
+          state.hbEditIdx = null;
+          showToast('بنر هدر ذخیره شد');
+          renderDiscounts();
+        });
+        return;
+      }
+
+      const hbCards = hbList.map(function (b, i) {
+        const pLabels = (b.pages || ['all']).map(function (pid) {
+          const found = TARGET_PAGES.find(function (x) { return x.id === pid; });
+          return found ? found.label : pid;
+        }).join('، ');
+        const bgPreview = b.bgType === 'solid'
+          ? (b.color1 || '#ef4444')
+          : 'linear-gradient(' + (b.gradAngle != null ? b.gradAngle : 135) + 'deg,' + (b.color1 || '#ef4444') + ',' + (b.color2 || '#f97316') + ')';
+        const thumb = (b.mode === 'image' && b.img)
+          ? '<img src="' + esc(b.img) + '" alt="" style="width:84px;height:40px;object-fit:contain;border-radius:8px;border:1px solid var(--border);background:#f8fafc">'
+          : '<span style="width:84px;height:40px;border-radius:8px;background:' + bgPreview + ';display:grid;place-items:center;color:' + esc(b.textColor || '#fff') + ';font-size:11px;font-weight:800">متنی</span>';
+        return '<div class="up-card" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">' +
+          '<div style="display:flex;align-items:center;gap:12px">' + thumb +
+            '<div>' +
+              '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">' +
+                '<strong>' + esc(b.title || 'بنر هدر') + '</strong>' +
+                '<span class="count-badge" style="' + (b.active !== false ? 'background:#e3f0e6;color:#1b7a54' : 'background:#fee2e2;color:#b91c1c') + '">' + (b.active !== false ? 'فعال' : 'غیرفعال') + '</span>' +
+              '</div>' +
+              '<div style="font-size:12.5px;color:var(--text-muted)">صفحات: ' + esc(pLabels) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="act-group">' +
+            '<button type="button" class="btn-ghost" data-hb-tog="' + i + '">' + (b.active !== false ? 'غیرفعال' : 'فعال') + '</button>' +
+            '<button type="button" class="btn-ghost" data-hb-edit="' + i + '">ویرایش</button>' +
+            '<button type="button" class="act-btn is-del" data-hb-del="' + i + '">×</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      el.stage.innerHTML = '<div class="section-toolbar">' +
+        '<div class="act-group">' +
+          '<button type="button" class="btn-ghost" id="dcTabCodes">کدهای تخفیف و هدایا</button>' +
+          '<button type="button" class="btn-ghost" id="dcTabBanners">بنر پاپ‌آپی</button>' +
+          '<button type="button" class="btn-primary" id="dcTabHeaderBanner">بنر هدر</button>' +
+        '</div>' +
+        '<button type="button" class="btn-primary" id="hbAdd">' + ICONS.plus + ' افزودن بنر هدر</button></div>' +
+        (hbCards || '<div class="placeholder-box"><h2>بنر هدری ثبت نشده است</h2><p>با دکمه «افزودن بنر هدر» می‌توانید برای صفحات مختلف بنرهای جداگانه تنظیم کنید.</p></div>');
+
+      document.getElementById('dcTabCodes').addEventListener('click', function () { state.discTab = 'codes'; state.hbEditIdx = null; renderDiscounts(); });
+      document.getElementById('dcTabBanners').addEventListener('click', function () { state.discTab = 'banners'; state.hbEditIdx = null; renderDiscounts(); });
+      document.getElementById('hbAdd').addEventListener('click', function () { state.hbEditIdx = -1; renderDiscounts(); });
+      el.stage.querySelectorAll('[data-hb-edit]').forEach(function (b) {
+        b.addEventListener('click', function () { state.hbEditIdx = Number(b.getAttribute('data-hb-edit')); renderDiscounts(); });
+      });
+      el.stage.querySelectorAll('[data-hb-tog]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const idx = Number(b.getAttribute('data-hb-tog'));
+          hbList[idx].active = hbList[idx].active === false;
+          saveHeaderBanners(hbList);
+          renderDiscounts();
+        });
+      });
+      el.stage.querySelectorAll('[data-hb-del]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          hbList.splice(Number(b.getAttribute('data-hb-del')), 1);
+          saveHeaderBanners(hbList);
+          renderDiscounts();
+        });
+      });
+      return;
+    }
+
     if (state.discTab === 'banners') {
       const bList = loadBannerPopups();
       if (state.bpopEditIdx != null) {
@@ -7098,11 +7398,13 @@
         '<div class="act-group">' +
           '<button type="button" class="btn-ghost" id="dcTabCodes">کدهای تخفیف و هدایا</button>' +
           '<button type="button" class="btn-primary" id="dcTabBanners">بنر پاپ‌آپی</button>' +
+          '<button type="button" class="btn-ghost" id="dcTabHeaderBanner">بنر هدر</button>' +
         '</div>' +
         '<button type="button" class="btn-primary" id="bpAdd">' + ICONS.plus + ' بنر پاپ‌آپی جدید</button></div>' +
         (bCards || '<div class="placeholder-box"><h2>بنر پاپ‌آپی ثبت نشده است</h2><p>با دکمه «بنر پاپ‌آپی جدید» بنر دلخواه خود را اضافه کنید.</p></div>');
 
       document.getElementById('dcTabCodes').addEventListener('click', function () { state.discTab = 'codes'; state.bpopEditIdx = null; renderDiscounts(); });
+      document.getElementById('dcTabHeaderBanner').addEventListener('click', function () { state.discTab = 'headerBanner'; state.bpopEditIdx = null; renderDiscounts(); });
       document.getElementById('bpAdd').addEventListener('click', function () { state.bpopEditIdx = -1; renderDiscounts(); });
       el.stage.querySelectorAll('[data-bp-edit]').forEach(function (b) {
         b.addEventListener('click', function () { state.bpopEditIdx = Number(b.getAttribute('data-bp-edit')); renderDiscounts(); });
@@ -7155,11 +7457,13 @@
       '<div class="act-group">' +
         '<button type="button" class="btn-primary" id="dcTabCodes">کدهای تخفیف و هدایا</button>' +
         '<button type="button" class="btn-ghost" id="dcTabBanners">بنر پاپ‌آپی</button>' +
+        '<button type="button" class="btn-ghost" id="dcTabHeaderBanner">بنر هدر</button>' +
       '</div>' +
       '<button type="button" class="btn-primary" id="dcAdd">' + ICONS.plus + ' کد تخفیف / هدیه جدید</button></div>' +
       (cards || '<div class="placeholder-box"><h2>کد تخفیفی ثبت نشده است</h2></div>');
 
     document.getElementById('dcTabBanners').addEventListener('click', function () { state.discTab = 'banners'; state.bpopEditIdx = null; renderDiscounts(); });
+    document.getElementById('dcTabHeaderBanner').addEventListener('click', function () { state.discTab = 'headerBanner'; state.bpopEditIdx = null; renderDiscounts(); });
 
     document.getElementById('dcAdd').addEventListener('click', function () { state.discEditIdx = -1; renderDiscounts(); });
     el.stage.querySelectorAll('[data-dc-edit]').forEach(function (b) {

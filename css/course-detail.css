@@ -675,13 +675,13 @@
   align-items: center;
   padding: 5px 10px;
   border-radius: 999px;
-  background: #E8823C;
+  background: linear-gradient(135deg, #ef4444, #f97316);
   color: #fff;
   font-size: .78rem;
   font-weight: 800;
   direction: rtl;
   unicode-bidi: isolate;
-  box-shadow: 0 6px 16px rgba(232, 130, 60, .35);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, .3);
   pointer-events: none;
 }
 

@@ -519,6 +519,10 @@
     box-sizing: border-box !important;
   }
 
+  .sh-badge.sale .sh-off-word {
+    display: none !important;
+  }
+
   /* Product Detail Modal: sticky price/discount/CTA at bottom, scrollable description above */
   .pd-kicker {
     display: none !important;
@@ -891,6 +895,23 @@
   }
 
   /* Discount Popup, Corner Widget & Top Promo Bar (Mobile & Tablet <= 1024px) */
+  .tn-hdr-banner.is-image,
+  .tn-hdr-banner-img {
+    height: auto !important;
+    max-height: 46px !important;
+    object-fit: contain !important;
+  }
+
+  .tn-hdr-banner.is-color,
+  .tn-hdr-banner-txt {
+    min-height: 44px !important;
+    padding: 6px 38px !important;
+    font-size: .8rem !important;
+    gap: 8px !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
   .tn-gift-overlay {
     position: fixed !important;
     inset: 0 !important;

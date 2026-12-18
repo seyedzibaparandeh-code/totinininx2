@@ -307,7 +307,7 @@
           '<!-- باکس خرید دوره -->' +
           '<div class="cd-buy">' +
             '<div class="cd-buy-thumb">' +
-              (saveAmount > 0 ? '<span class="cd-off">٪' + fa(Math.round(saveAmount / oldPrice * 100)) + ' تخفیف</span>' : '') +
+              (saveAmount > 0 ? '<span class="cd-off">' + fa(Math.round(saveAmount / oldPrice * 100)) + '٪ تخفیف</span>' : '') +
               '<img src="' + course.img + '" alt="' + course.name + '">' +
             '</div>' +
 

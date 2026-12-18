@@ -209,7 +209,9 @@
     var delay = animOn ? ((index % 12) * 0.04) : 0;
     var inCart = qtyOf(p.name);
     var badge = off ? '<span class="sh-badge out">ناموجود</span>'
-      : (p.badge ? '<span class="sh-badge' + (sale ? ' sale' : '') + '">' + p.badge + '</span>' : '');
+      : (sale
+          ? '<span class="sh-badge sale">' + fa(Math.round((p.old - p.price) / p.old * 100)) + '٪<span class="sh-off-word"> تخفیف</span></span>'
+          : (p.badge ? '<span class="sh-badge">' + p.badge + '</span>' : ''));
     var priceHtml = rng
       ? (rng.min !== rng.max
           ? ('<strong class="sh-range">از ' + faMoneyNum(rng.min) + ' - ' + faMoneyNum(rng.max) + ' تومان</strong>')
@@ -419,7 +421,7 @@
         '<div class="pd-sticky-bar">' +
           '<div class="pd-deal">' +
             '<div class="pd-price-col">' +
-              (sale ? '<span class="pd-off">٪' + fa(Math.round((p.old - p.price) / p.old * 100)) + ' تخفیف</span>' : '') +
+              (sale ? '<span class="pd-off">' + fa(Math.round((p.old - p.price) / p.old * 100)) + '٪ تخفیف</span>' : '') +
               '<div class="pd-price"><strong>' + money(eff.price) + '</strong>' + (sale ? '<del>' + money(p.old) + '</del>' : '') + '</div>' +
             '</div>' +
           '</div>' +

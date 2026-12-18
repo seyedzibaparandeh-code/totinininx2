@@ -536,7 +536,7 @@
       save += Math.max(0, old - it.price) * it.qty;
       html += '<div class="ac-item-big">' +
         '<a class="ac-thumb-wrap" href="' + it.href + '">' +
-          (off ? '<span class="ac-off-badge">٪' + fa(off) + '</span>' : '') +
+          (off ? '<span class="ac-off-badge">' + fa(off) + '٪</span>' : '') +
           '<img src="' + it.img + '" alt="' + it.name + '">' +
         '</a>' +
         '<div><h3><a href="' + it.href + '">' + esc(it.name) + '</a></h3><p class="qty">تعداد ' + fa(it.qty) + (it.license ? ' · <span dir="ltr">لایسنس: ' + esc(it.license) + '</span>' : '') + '</p></div>' +

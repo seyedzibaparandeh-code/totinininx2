@@ -531,11 +531,71 @@ function tootiStart() {
       ov.addEventListener('click', (e) => { if (e.target === ov || e.target.classList.contains('tn-banner-wrap')) close(false); });
     }
 
+    function loadHeaderBanners() {
+      try {
+        const arr = JSON.parse(localStorage.getItem('tooti-header-banners') || 'null');
+        if (Array.isArray(arr)) return arr;
+        const legacy = JSON.parse(localStorage.getItem('tooti-header-banner') || 'null');
+        if (legacy && typeof legacy === 'object') return [legacy];
+      } catch (e) {}
+      return [];
+    }
+
+    function applyHeaderBanner() {
+      const existing = document.getElementById('tnHeaderBanner');
+      const hbList = loadHeaderBanners();
+      const HB = hbList.find((b) => {
+        if (!b || b.active === false || !matchesPage(b) || (b.mode !== 'color' && !b.img)) return false;
+        const cMode = b.closeMode || (b.closable === false ? 'fixed' : 'cooldown24');
+        if (cMode !== 'fixed' && isSeenRecently('hban_' + (b.id || '0'))) return false;
+        return true;
+      });
+      if (!HB) {
+        if (existing) existing.remove();
+        return;
+      }
+      if (existing) return;
+      const isFixed = (HB.closeMode || (HB.closable === false ? 'fixed' : 'cooldown24')) === 'fixed';
+      const bar = document.createElement('div');
+      bar.className = 'tn-hdr-banner' + (HB.mode === 'color' ? ' is-color' : ' is-image');
+      bar.id = 'tnHeaderBanner';
+      let inner = '';
+      if (HB.mode === 'color') {
+        const bg = HB.bgType === 'solid'
+          ? (HB.color1 || '#ef4444')
+          : 'linear-gradient(' + (HB.gradAngle != null ? HB.gradAngle : 135) + 'deg, ' + (HB.color1 || '#ef4444') + ', ' + (HB.color2 || '#f97316') + ')';
+        bar.style.background = bg;
+        bar.style.color = HB.textColor || '#ffffff';
+        inner = '<div class="tn-hdr-banner-txt">' +
+          '<span>' + String(HB.text || '').replace(/</g, '&lt;') + '</span>' +
+          (HB.btnText ? '<span class="tn-hdr-banner-btn">' + String(HB.btnText).replace(/</g, '&lt;') + '</span>' : '') +
+        '</div>';
+      } else {
+        inner = '<img class="tn-hdr-banner-img" src="' + String(HB.img).replace(/"/g, '') + '" alt="">';
+      }
+      const wrapped = HB.link
+        ? '<a class="tn-hdr-banner-link" href="' + String(HB.link).replace(/"/g, '') + '">' + inner + '</a>'
+        : '<div class="tn-hdr-banner-link">' + inner + '</div>';
+      bar.innerHTML = wrapped + (!isFixed ? '<button type="button" class="tn-hdr-banner-close" aria-label="بستن بنر">✕</button>' : '');
+      const anchor = document.getElementById('promoBar') || document.getElementById('siteHeader') || document.body.firstChild;
+      document.body.insertBefore(bar, anchor);
+      const clsBtn = bar.querySelector('.tn-hdr-banner-close');
+      if (clsBtn) {
+        clsBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          markSeen('hban_' + (HB.id || '0'));
+          bar.remove();
+        });
+      }
+    }
+
     let popTimer = null;
     let corTimer = null;
     let bPopTimer = null;
     function runDiscounts() {
       const list = loadDiscList();
+      applyHeaderBanner();
       applyTopBar(list);
       const popCamp = list.find((c) => c.active !== false && c.modes && c.modes.popup && matchesPage(c) && (c.showFreq === 'always' || !isSeenRecently('pop_' + c.id)));
       const corCamp = list.find((c) => c.active !== false && c.modes && c.modes.corner && matchesPage(c) && (c.showFreq === 'always' || !isSeenRecently('cor_' + c.id)));
@@ -979,7 +1039,7 @@ function tootiStart() {
             const off = p.old > p.price && p.old ? Math.round((p.old - p.price) / p.old * 100) : 0;
             return '<article class="product-card card pack-card" data-id="' + (p.id || '') + '" data-name="' + (p.name || '') + '">' +
               '<a href="#" class="thumb"><img src="' + (p.img || '') + '" alt="">' +
-              (off ? '<span class="discount-badge">٪' + money(off) + '</span>' : '') + '</a>' +
+              (off ? '<span class="discount-badge">' + money(off) + '٪</span>' : '') + '</a>' +
               '<div class="product-body"><h3><a href="#">' + (p.name || '') + '</a></h3>' +
               '<div class="price-row"><span class="price">' + money(p.price) + ' <small>تومان</small></span>' +
               (p.old > p.price ? '<del>' + money(p.old) + '</del>' : '') + '</div>' +
@@ -1153,7 +1213,7 @@ function tootiStart() {
           const name = c.title || c.name || '';
           return '<article class="course-card card reveal" style="--d:' + (0.05 * (i + 1)) + 's" data-id="' + (c.id || '') + '">' +
             '<a href="#" class="thumb"><img src="' + (c.img || '') + '" alt="">' +
-            (off ? '<span class="discount-badge">٪' + money(off) + ' تخفیف</span>' : '') + '</a>' +
+            (off ? '<span class="discount-badge">' + money(off) + '٪ تخفیف</span>' : '') + '</a>' +
             '<div class="course-body"><h3><a href="#">' + name + '</a></h3>' +
             '<div class="course-meta"><span>' + (c.lessons || '—') + ' جلسه</span></div>' +
             '<div class="price-row"><span class="price">' + money(c.price || 0) + ' <small>تومان</small></span>' +
@@ -2552,7 +2612,7 @@ function tootiStart() {
           '<div class="pd-sticky-bar">' +
             '<div class="pd-deal">' +
               '<div class="pd-price-col">' +
-                (sale ? '<span class="pd-off">٪' + fa(Math.round((p.old - p.price) / p.old * 100)) + ' تخفیف</span>' : '') +
+                (sale ? '<span class="pd-off">' + fa(Math.round((p.old - p.price) / p.old * 100)) + '٪ تخفیف</span>' : '') +
                 '<div class="pd-price"><strong>' + moneyFa(eff.price) + '</strong>' + (sale ? '<del>' + moneyFa(p.old) + '</del>' : '') + '</div>' +
               '</div>' +
             '</div>' +
