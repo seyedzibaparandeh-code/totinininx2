@@ -112,7 +112,7 @@
 
   var sug = document.getElementById('suggestGrid');
   if (sug) {
-    sug.innerHTML = related.slice(0, 3).map(function (s) {
+    sug.innerHTML = related.slice(0, 4).map(function (s) {
       var a = ARTICLES[s];
       return '<a class="suggest-card" href="article.html?slug=' + s + '"><img src="' + a.img + '" alt=""><span>' + a.title + '</span></a>';
     }).join('');
@@ -199,8 +199,10 @@
       lb.hidden = false;
       document.body.style.overflow = 'hidden';
       go(idx);
+      if (window.tnBack) window.tnBack.push('articleLightbox', function () { close(true); });
     }
-    function close() {
+    function close(fromBack) {
+      if (fromBack !== true && window.tnBack) window.tnBack.pop('articleLightbox');
       lb.hidden = true;
       document.body.style.overflow = '';
       setZoom(1);

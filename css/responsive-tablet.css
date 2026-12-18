@@ -387,11 +387,17 @@
   }
 
   /* App-style Uniform Product Cards on Tablet & Mobile (<= 1024px) */
+  .product-grid,
+  .pack-grid {
+    align-items: stretch !important;
+  }
+
   .sh-card,
   .product-card {
     display: flex !important;
     flex-direction: column !important;
-    height: 100% !important;
+    height: auto !important;
+    align-self: stretch !important;
   }
 
   .sh-card .thumb,
@@ -420,9 +426,10 @@
 
   .sh-card h3,
   .product-card h3 {
-    font-size: .82rem !important;
+    font-size: .8rem !important;
     line-height: 1.4 !important;
     min-height: 2.8em !important;
+    max-height: 2.8em !important;
     margin: 0 !important;
     display: -webkit-box !important;
     -webkit-line-clamp: 2;
@@ -432,14 +439,15 @@
 
   .sh-card .sh-price,
   .product-card .price-row {
-    margin-top: auto !important;
-    min-height: 40px !important;
+    margin-top: 4px !important;
+    margin-bottom: 8px !important;
+    min-height: 36px !important;
     width: 100%;
     display: flex !important;
     flex-direction: column !important;
     direction: rtl !important;
     align-items: flex-end !important;
-    justify-content: flex-end !important;
+    justify-content: flex-start !important;
     gap: 2px !important;
     text-align: left !important;
   }
@@ -457,24 +465,40 @@
   }
 
   .sh-card .sh-actions {
-    margin-top: 6px !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
     width: 100%;
     display: flex !important;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 6px;
+  }
+
+  .product-card .add-to-cart {
+    margin-top: 0 !important;
   }
 
   .sh-card .sh-add,
   .product-card .add-to-cart {
     width: 100% !important;
+    height: 38px !important;
     min-height: 38px !important;
-    padding: 7px 8px !important;
+    padding: 0 8px !important;
     font-size: .8rem !important;
     font-weight: 800 !important;
     border-radius: 10px !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
+  }
+
+  .sh-card .sh-qty {
+    width: 100% !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 3px 4px !important;
+    border-radius: 10px !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
   }
 
   /* Product Detail Modal: sticky price/discount/CTA at bottom, scrollable description above */
@@ -819,6 +843,10 @@
 
   /* Discount Popup, Corner Widget & Top Promo Bar (Mobile & Tablet <= 1024px) */
   .tn-gift-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    display: grid !important;
+    place-items: center !important;
     z-index: 99998 !important;
     padding: 16px !important;
   }

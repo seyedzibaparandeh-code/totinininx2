@@ -358,12 +358,15 @@
 
   .deals-box .product-card h3 {
     font-size: .76rem !important;
-    min-height: 2.7em !important;
+    line-height: 1.4 !important;
+    min-height: 2.8em !important;
+    max-height: 2.8em !important;
   }
 
   .deals-box .product-card .price-row {
-    min-height: 36px !important;
-    margin: auto 0 2px !important;
+    min-height: 34px !important;
+    margin: 4px 0 6px !important;
+    justify-content: flex-start !important;
   }
 
   .deals-box .product-card .price {
@@ -519,11 +522,14 @@
 
   .sh-card h3 {
     font-size: .77rem !important;
-    min-height: 2.7em !important;
+    line-height: 1.4 !important;
+    min-height: 2.8em !important;
+    max-height: 2.8em !important;
   }
 
   .sh-card .sh-price {
-    min-height: 36px !important;
+    min-height: 34px !important;
+    justify-content: flex-start !important;
   }
 
   .sh-card .sh-price strong {

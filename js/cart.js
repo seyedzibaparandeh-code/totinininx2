@@ -304,9 +304,25 @@
     if (box) box.hidden = true;
   }
 
-  function setPane(name) {
+  function setPane(name, fromBack) {
     var order = ['cart', 'info', 'pay'];
     var idx = order.indexOf(name);
+    if (fromBack !== true && window.tnBack) {
+      if (name === 'cart') {
+        window.tnBack.pop('cart-step-3');
+        window.tnBack.pop('cart-step-2');
+      } else if (name === 'info') {
+        window.tnBack.pop('cart-step-3');
+        if (!window.tnBack.has('cart-step-2')) {
+          window.tnBack.push('cart-step-2', function () { setPane('cart', true); });
+        }
+      } else if (name === 'pay') {
+        if (!window.tnBack.has('cart-step-2')) {
+          window.tnBack.push('cart-step-2', function () { setPane('cart', true); });
+        }
+        window.tnBack.push('cart-step-3', function () { setPane('info', true); });
+      }
+    }
     document.querySelectorAll('.ck-step').forEach(function (t) {
       var i = order.indexOf(t.dataset.pane);
       t.classList.toggle('is-on', t.dataset.pane === name);

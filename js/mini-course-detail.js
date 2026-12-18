@@ -232,8 +232,6 @@
               '</div>' +
             '</div>' +
 
-            (saveAmount > 0 ? '<div class="cd-save">سود شما از این خرید: ' + money(saveAmount) + '</div>' : '') +
-            
             '<button type="button" class="cd-buy-btn cd-buy-btn-vip" id="cdAdd">' +
               svgGradCap() + '<span>ثبت‌نام رایگان</span>' +
             '</button>' +
@@ -424,8 +422,10 @@
       lightbox.hidden = false;
       document.body.style.overflow = 'hidden';
       requestAnimationFrame(function () { lightbox.classList.add('open'); });
+      if (window.tnBack) window.tnBack.push('miniCourseLightbox', function () { closeLightbox(true); });
     }
-    function closeLightbox() {
+    function closeLightbox(fromBack) {
+      if (fromBack !== true && window.tnBack) window.tnBack.pop('miniCourseLightbox');
       lightbox.classList.remove('open');
       document.body.style.overflow = '';
       setTimeout(function () { lightbox.hidden = true; }, 250);

@@ -1889,13 +1889,13 @@ body.cart-drawer-open { overflow: hidden; }
 
 .discount-badge {
   position: absolute;
-  top: 14px;
-  inset-inline-start: 14px;
+  top: 6px;
+  inset-inline-start: 6px;
   background: #C45A1C;
   color: #fff;
-  font-size: .76rem;
+  font-size: .72rem;
   font-weight: 800;
-  padding: 5px 12px;
+  padding: 3px 9px;
   border-radius: 999px;
   box-shadow: 0 4px 12px rgba(196, 90, 28, .4);
 }
@@ -3392,6 +3392,7 @@ body.cart-drawer-open { overflow: hidden; }
   width: min(440px, 100%);
   padding: 32px 26px 26px;
   border-radius: 26px;
+  background: var(--gift-bg, #12261D);
   background: color-mix(in srgb, var(--gift-bg, #12261D) 84%, transparent);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
@@ -3484,6 +3485,7 @@ body.cart-drawer-open { overflow: hidden; }
   width: min(300px, calc(100vw - 32px));
   padding: 16px 16px 14px;
   border-radius: 20px;
+  background: var(--gift-bg, #12261D);
   background: color-mix(in srgb, var(--gift-bg, #12261D) 88%, transparent);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);

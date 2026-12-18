@@ -110,10 +110,10 @@
       'assets/images/cat-parrots.jpg'
     ].filter(function (src, i, arr) { return arr.indexOf(src) === i; });
 
-    var related = data.courses.filter(function (x) { return x.id !== course.id && x.cat === course.cat; }).slice(0, 3);
-    if (related.length < 3) {
+    var related = data.courses.filter(function (x) { return x.id !== course.id && x.cat === course.cat; }).slice(0, 4);
+    if (related.length < 4) {
       data.courses.forEach(function (x) {
-        if (related.length >= 3 || x.id === course.id) return;
+        if (related.length >= 4 || x.id === course.id) return;
         if (related.indexOf(x) === -1) related.push(x);
       });
     }
@@ -286,7 +286,6 @@
             '<div class="cd-buy-thumb">' +
               (saveAmount > 0 ? '<span class="cd-off">٪' + fa(Math.round(saveAmount / oldPrice * 100)) + ' تخفیف</span>' : '') +
               '<img src="' + course.img + '" alt="' + course.name + '">' +
-              '<div class="cd-play-badge">' + svgPlay() + ' پیش‌نمایش دوره</div>' +
             '</div>' +
 
             '<div class="cd-price-block">' +
@@ -297,8 +296,6 @@
               '</div>' +
             '</div>' +
 
-            (saveAmount > 0 ? '<div class="cd-save">سود شما از این خرید: ' + money(saveAmount) + '</div>' : '') +
-            
             '<button type="button" class="cd-buy-btn cd-buy-btn-vip" id="cdAdd">' +
               svgGradCap() + '<span>' + (bundlePrice <= 0 ? 'ثبت‌نام رایگان' : 'ثبت‌نام در دوره') + '</span>' +
             '</button>' +
@@ -320,6 +317,18 @@
             '<a href="contact.html" class="support-btn">دریافت مشاوره رایگان ←</a>' +
           '</div>' +
         '</aside>' +
+      '</div>' +
+      '<div class="cd-sticky-bar" id="cdStickyBar">' +
+        '<div class="cd-sticky-price">' +
+          '<span>هزینه دوره</span>' +
+          '<div class="cd-sticky-nums">' +
+            '<strong>' + (bundlePrice <= 0 ? 'رایگان' : money(bundlePrice)) + '</strong>' +
+            (saveAmount > 0 ? '<del class="cd-sticky-old">' + money(oldPrice) + '</del>' : '') +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="cd-sticky-btn" id="cdStickyBtn">' +
+          svgGradCap() + '<span>' + (bundlePrice <= 0 ? 'ثبت‌نام رایگان' : 'ثبت‌نام در دوره') + '</span>' +
+        '</button>' +
       '</div>';
 
     // آکاردئون‌ها
@@ -348,6 +357,10 @@
 
     // ثبت‌نام کل دوره
     var addBtn = document.getElementById('cdAdd');
+    var stickyBtn = document.getElementById('cdStickyBtn');
+    if (stickyBtn && addBtn) {
+      stickyBtn.addEventListener('click', function () { addBtn.click(); });
+    }
     if (addBtn) {
       addBtn.addEventListener('click', function () {
         var payload = {
@@ -490,8 +503,10 @@
       lightbox.hidden = false;
       document.body.style.overflow = 'hidden';
       requestAnimationFrame(function () { lightbox.classList.add('open'); });
+      if (window.tnBack) window.tnBack.push('courseLightbox', function () { closeLightbox(true); });
     }
-    function closeLightbox() {
+    function closeLightbox(fromBack) {
+      if (fromBack !== true && window.tnBack) window.tnBack.pop('courseLightbox');
       lightbox.classList.remove('open');
       document.body.style.overflow = '';
       setTimeout(function () { lightbox.hidden = true; }, 250);

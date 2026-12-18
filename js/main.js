@@ -426,7 +426,11 @@ function tootiStart() {
         (camp.desc ? '<p class="tn-gift-desc">' + camp.desc + '</p>' : '') +
       '</div>';
       document.body.appendChild(ov);
-      const close = () => ov.remove();
+      const close = (fromBack) => {
+        if (fromBack !== true && window.tnBack) window.tnBack.pop('giftPopup');
+        ov.remove();
+      };
+      if (window.tnBack) window.tnBack.push('giftPopup', () => close(true));
       ov.querySelector('.tn-gift-close').addEventListener('click', close);
       ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
       const popAct = ov.querySelector('.tn-gift-action');
@@ -511,8 +515,9 @@ function tootiStart() {
   const drawerClose = $('#drawerClose');
   const drawer = $('#mobileMenu');
   const overlay = $('#drawerOverlay');
-  function closeDrawer() {
+  function closeDrawer(fromBack) {
     if (!drawer || !overlay || !burgerBtn) return;
+    if (fromBack !== true && window.tnBack) window.tnBack.pop('drawer');
     drawer.classList.remove('open');
     overlay.classList.remove('open');
     burgerBtn.setAttribute('aria-expanded', 'false');
@@ -535,6 +540,7 @@ function tootiStart() {
     });
     burgerBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    if (window.tnBack) window.tnBack.push('drawer', function () { closeDrawer(true); });
   }
 
   burgerBtn.addEventListener('click', () => {
@@ -690,7 +696,7 @@ function tootiStart() {
   const searchForm = $('#searchForm');
 
   let searchAnimTimer = null;
-  function toggleSearch(forceOpen) {
+  function toggleSearch(forceOpen, fromBack) {
     if (!searchPanel || !searchBtn) return;
     const isOpen = searchPanel.classList.contains('is-open');
     const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !isOpen;
@@ -704,7 +710,9 @@ function tootiStart() {
         });
       });
       setTimeout(() => { if (searchInput) searchInput.focus(); }, 180);
+      if (window.tnBack) window.tnBack.push('search', function () { toggleSearch(false, true); });
     } else {
+      if (fromBack !== true && window.tnBack) window.tnBack.pop('search');
       searchPanel.classList.remove('is-open');
       searchAnimTimer = setTimeout(function () {
         searchPanel.hidden = true;
@@ -1112,6 +1120,48 @@ function tootiStart() {
             (p.old > p.price ? '<del>' + money(p.old) + '</del>' : '') + '</div>' +
             '<button class="btn btn-primary btn-block add-to-cart" type="button">افزودن به سبد</button></div></article>';
         }).join('');
+      }
+    }
+    if (L.socials) {
+      const sec = document.getElementById('socials');
+      if (sec) {
+        const h2 = sec.querySelector('.socials-intro h2');
+        const p = sec.querySelector('.socials-intro p');
+        const cards = sec.querySelector('.social-cards');
+        if (h2 && L.socials.title) h2.textContent = L.socials.title;
+        if (p && L.socials.sub != null) p.textContent = L.socials.sub;
+        if (cards && Array.isArray(L.socials.items)) {
+          const SOC_SVGS = {
+            instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
+            telegram: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+            whatsapp: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+            youtube: '<path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>',
+            aparat: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="8.5" r="1.5"/><circle cx="15.5" cy="12" r="1.5"/><circle cx="12" cy="15.5" r="1.5"/><circle cx="8.5" cy="12" r="1.5"/>',
+            eitaa: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+            bale: '<path d="M4 4h16v12H7l-3 3V4z"/><path d="m9 10 2 2 4-4"/>',
+            rubika: '<polygon points="12 2 19 7 19 17 12 22 5 17 5 7 12 2"/>',
+            x: '<path d="M4 4l16 16M20 4L4 20"/>',
+            linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+            phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+            mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+            globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'
+          };
+          const activeItems = L.socials.items.filter((it) => it && it.enabled !== false);
+          sec.hidden = activeItems.length === 0;
+          cards.innerHTML = activeItems.map((it) => {
+            const ic = it.icon || 'globe';
+            const cls = ic === 'instagram' ? 'insta' : (ic === 'telegram' ? 'tg' : 'insta');
+            const icoHtml = (ic.indexOf('data:') === 0 || ic.indexOf('http') === 0 || ic.indexOf('assets/') === 0)
+              ? '<img src="' + ic.replace(/"/g, '') + '" alt="" style="width:28px;height:28px;object-fit:contain">'
+              : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (SOC_SVGS[ic] || SOC_SVGS.globe) + '</svg>';
+            return '<a class="social-card ' + cls + '" href="' + (it.link || '#').replace(/"/g, '') + '" target="_blank" rel="noopener">' +
+              '<span class="sc-ico" aria-hidden="true">' + icoHtml + '</span>' +
+              '<strong>' + (it.title || '') + '</strong>' +
+              (it.handle ? '<span class="sc-handle">' + it.handle + '</span>' : '') +
+              (it.desc ? '<small>' + it.desc + '</small>' : '') +
+              '</a>';
+          }).join('');
+        }
       }
     }
   })();
@@ -1620,9 +1670,11 @@ function tootiStart() {
       lightbox.hidden = false;
       document.body.style.overflow = 'hidden';
       requestAnimationFrame(() => lightbox.classList.add('open'));
+      if (window.tnBack) window.tnBack.push('lightbox', function () { closeLightbox(true); });
     }
 
-    function closeLightbox() {
+    function closeLightbox(fromBack) {
+      if (fromBack !== true && window.tnBack) window.tnBack.pop('lightbox');
       lightbox.classList.remove('open');
       document.body.style.overflow = '';
       if (lbVideo) { lbVideo.pause(); }
@@ -1827,9 +1879,11 @@ function tootiStart() {
       panel.hidden = false;
       requestAnimationFrame(() => panel.classList.add('open'));
       fab.setAttribute('aria-expanded', 'true');
+      if (window.tnBack) window.tnBack.push('supportChat', function () { closeChat(true); });
     }
 
-    function closeChat() {
+    function closeChat(fromBack) {
+      if (fromBack !== true && window.tnBack) window.tnBack.pop('supportChat');
       panel.classList.remove('open');
       fab.setAttribute('aria-expanded', 'false');
       setTimeout(() => { panel.hidden = true; }, 250);
@@ -2164,6 +2218,7 @@ function tootiStart() {
     cartLayer.classList.add('is-open');
     document.body.classList.add('cart-drawer-open');
     if (cartBtn) cartBtn.setAttribute('aria-expanded', 'true');
+    if (window.tnBack) window.tnBack.push('cartDrawer', function () { hideCartDrop(false, true); });
     if (!wasOpen) {
       clearTimeout(cartFocusTimer);
       cartFocusTimer = setTimeout(function () {
@@ -2172,8 +2227,9 @@ function tootiStart() {
       }, prefersReducedMotion ? 0 : 160);
     }
   }
-  function hideCartDrop(restoreFocus) {
+  function hideCartDrop(restoreFocus, fromBack) {
     clearTimeout(cartFocusTimer);
+    if (fromBack !== true && window.tnBack) window.tnBack.pop('cartDrawer');
     if (!cartWrap || !cartLayer) return;
     var wasOpen = cartLayer.classList.contains('is-open');
     var active = document.activeElement;
@@ -2368,7 +2424,7 @@ function tootiStart() {
       var varHtml = vs.length
         ? '<div class="pd-variants"><span class="pd-var-lbl">انتخاب وزن / بسته‌بندی:</span><div class="pd-var-list">' +
             vs.map(function (v, idx) {
-              return '<button type="button" class="pd-var-btn' + (idx === openVarIdx ? ' is-on' : '') + '" data-pd-var="' + idx + '">' + v.label + '</button>';
+              return '<button type="button" class="pd-var-btn' + (idx === openVarIdx ? ' is-on' : '') + '" data-pd-var="' + idx + '">' + fa(v.label) + '</button>';
             }).join('') +
           '</div></div>'
         : '';
@@ -2452,8 +2508,10 @@ function tootiStart() {
       renderModal(p);
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
+      if (window.tnBack) window.tnBack.push('productModal', function () { closePd(true); });
     }
-    function closePd() {
+    function closePd(fromBack) {
+      if (fromBack !== true && window.tnBack) window.tnBack.pop('productModal');
       if (!modal) return;
       modal.hidden = true;
       openId = '';
@@ -2832,6 +2890,7 @@ function tootiStart() {
     function openAuth() {
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
+      if (window.tnBack) window.tnBack.push('authModal', function () { closeAuth(true); });
       mode = 'otp';
       tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === 'otp'));
       const savedOtp = loadOtpState();
@@ -2847,7 +2906,8 @@ function tootiStart() {
         setTimeout(() => otpPhone.focus(), 80);
       }
     }
-    function closeAuth() {
+    function closeAuth(fromBack) {
+      if (fromBack !== true && window.tnBack) window.tnBack.pop('authModal');
       modal.hidden = true;
       if (!drawer.classList.contains('open')) document.body.style.overflow = '';
       if (timerId) { clearInterval(timerId); timerId = null; }
@@ -3188,6 +3248,27 @@ function tootiStart() {
   (function initBottomNav() {
     var bn = $('#mobileBottomNav');
     if (!bn) return;
+    try {
+      var bnCfg = JSON.parse(localStorage.getItem('tooti-mobile-bottom-nav') || 'null');
+      if (Array.isArray(bnCfg) && bnCfg.length) {
+        var byKey = {};
+        bn.querySelectorAll('[data-bn]').forEach(function (el) {
+          byKey[el.getAttribute('data-bn')] = el;
+        });
+        var visCount = 0;
+        bnCfg.forEach(function (it) {
+          var el = byKey[it.id];
+          if (!el) return;
+          var sp = el.querySelector('span:not(.bn-badge)');
+          if (sp && it.label) sp.textContent = it.label;
+          if (it.href && el.tagName === 'A') el.setAttribute('href', it.href);
+          el.hidden = it.enabled === false;
+          if (it.enabled !== false) visCount++;
+          bn.appendChild(el);
+        });
+        if (visCount > 0) bn.style.gridTemplateColumns = 'repeat(' + visCount + ', 1fr)';
+      }
+    } catch (eBn) {}
     var p = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     var mapKey = (p === '' || p === 'index.html') ? 'home' : (p === 'shop.html' ? 'shop' : (p === 'cart.html' ? 'cart' : (p === 'account.html' ? 'account' : '')));
     if (mapKey) {

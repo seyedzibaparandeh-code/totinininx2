@@ -776,6 +776,32 @@
           { q: 'دوره‌ها آنلاین هستند یا حضوری؟', a: 'همه دوره‌ها آنلاین و ویدیویی هستند؛ بعد از خرید، دسترسی مادام‌العمر دارید و می‌توانید از پشتیبانی و جلسه پرسش‌وپاسخ مدرس استفاده کنید.' },
           { q: 'امکان مرجوعی محصول وجود دارد؟', a: 'بله، تا ۷ روز بعد از دریافت سفارش، در صورت سالم بودن بسته‌بندی و استفاده نشدن از محصول، امکان مرجوعی وجود دارد.' }
         ]
+      },
+      socials: {
+        title: 'با طوطی نی نی در ارتباط باش',
+        sub: 'کانال و پیج رسمی؛ آموزش، تخفیف و اخبار پرنده‌ها همین‌جا منتشر می‌شود.',
+        items: [
+          {
+            id: 'insta',
+            enabled: true,
+            title: 'پیج اینستاگرام',
+            handle: '@tootinini',
+            desc: 'آموزش روزانه و پشت‌صحنه فروشگاه',
+            link: 'https://instagram.com/tootinini',
+            icon: 'instagram',
+            style: 'insta'
+          },
+          {
+            id: 'tg',
+            enabled: true,
+            title: 'کانال تلگرام',
+            handle: 't.me/tootinini',
+            desc: 'مقاله رایگان و خبر تخفیف‌ها',
+            link: 'https://t.me/tootinini',
+            icon: 'telegram',
+            style: 'tg'
+          }
+        ]
       }
     };
   }
@@ -793,7 +819,7 @@
         if (s.deals) Object.assign(d.deals, s.deals);
         if (s.colors) Object.assign(d.colors, s.colors);
         if (Array.isArray(s.layout) && s.layout.length) d.layout = s.layout;
-        ['arts', 'courses', 'shop', 'about', 'reviews', 'faq'].forEach(function (k) {
+        ['arts', 'courses', 'shop', 'about', 'reviews', 'faq', 'socials'].forEach(function (k) {
           if (!s[k]) return;
           d[k].kicker = s[k].kicker || d[k].kicker;
           d[k].title = s[k].title || d[k].title;
@@ -5506,6 +5532,7 @@
       acc('chCats', 'دسته‌بندی', '<div class="q-list">' + catRows + '</div>' +
         '<button type="button" class="btn-ghost" id="chAddCat" style="margin-top:8px">' + ICONS.plus + ' افزودن دسته</button>');
     bindPageBack();
+    bindAccToggles(accK);
     el.stage.querySelectorAll('[data-acc-save]').forEach(function (b) {
       b.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
@@ -5631,6 +5658,7 @@
       acc('shCats', 'دسته‌بندی‌ها', '<div class="q-list">' + catRows + '</div>' +
         '<button type="button" class="btn-ghost" id="shAddCat" style="margin-top:8px">' + ICONS.plus + ' افزودن دسته</button>');
     bindPageBack();
+    bindAccToggles('accShop');
     el.stage.querySelectorAll('[data-acc-save]').forEach(function (b) {
       b.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
@@ -5777,6 +5805,7 @@
         '<input class="form-control" id="ctCemail" value="' + esc(P.channels.email || '') + '"></div>' +
         '<div class="field"><label>ساعت</label><input class="form-control" id="ctChours" value="' + esc(P.channels.hours || '') + '"></div>');
     bindPageBack();
+    bindAccToggles('accContact');
     el.stage.querySelectorAll('[data-acc-save]').forEach(function (b) {
       b.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
@@ -5821,7 +5850,7 @@
     el.sub.textContent = 'هر بخش تا ذخیره اعمال نشود';
     if (!state.landDraft) state.landDraft = loadLanding();
     const L = state.landDraft;
-    if (!state.acc) state.acc = { layout: true, colors: false, hero: false, quick: false, deals: false, arts: false, courses: false, shop: false, about: false, reviews: false, faq: false };
+    if (!state.acc) state.acc = { layout: true, colors: false, hero: false, quick: false, deals: false, arts: false, courses: false, shop: false, about: false, reviews: false, faq: false, socials: false };
     const acc = pageAccShell(state.acc);
     const names = { home: 'هیرو', categories: 'دسترسی سریع', deals: 'شگفت‌انگیز', articles: 'مقالات رایگان', courses: 'دوره‌ها', shop: 'فروشگاه', about: 'درباره', gallerySec: 'گالری نظرات', faq: 'سؤالات', socials: 'شبکه‌ها' };
     const SEC_ICONS = {
@@ -5848,7 +5877,7 @@
     }
     function persistSection(key) {
       const stored = loadLanding();
-      const map = { hero: 'hero', quick: 'quick', deals: 'deals', arts: 'arts', courses: 'courses', shop: 'shop', about: 'about', reviews: 'reviews', faq: 'faq', layout: 'layout', colors: 'colors' };
+      const map = { hero: 'hero', quick: 'quick', deals: 'deals', arts: 'arts', courses: 'courses', shop: 'shop', about: 'about', reviews: 'reviews', faq: 'faq', socials: 'socials', layout: 'layout', colors: 'colors' };
       if (key === 'layout') stored.layout = L.layout.slice();
       else if (map[key]) stored[map[key]] = JSON.parse(JSON.stringify(L[map[key]]));
       if (!saveLanding(stored)) { showToast('ذخیره نشد'); return; }
@@ -5910,6 +5939,57 @@
       return '<div class="q-row"><img src="' + esc(it.img || it.src || '') + '" alt=""><div class="q-fields">آیتم ' + (i + 1) + '</div>' +
         '<button type="button" class="act-btn is-del" data-rv-rm="' + i + '">×</button></div>';
     }).join('');
+    const SOCIAL_ICONS = {
+      instagram: { label: 'اینستاگرام', svg: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>' },
+      telegram: { label: 'تلگرام', svg: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>' },
+      whatsapp: { label: 'واتساپ', svg: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' },
+      youtube: { label: 'یوتیوب', svg: '<path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>' },
+      aparat: { label: 'آپارات', svg: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="8.5" r="1.5"/><circle cx="15.5" cy="12" r="1.5"/><circle cx="12" cy="15.5" r="1.5"/><circle cx="8.5" cy="12" r="1.5"/>' },
+      eitaa: { label: 'ایتا / پیام‌رسان', svg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+      bale: { label: 'بله', svg: '<path d="M4 4h16v12H7l-3 3V4z"/><path d="m9 10 2 2 4-4"/>' },
+      rubika: { label: 'روبیکا', svg: '<polygon points="12 2 19 7 19 17 12 22 5 17 5 7 12 2"/>' },
+      x: { label: 'ایکس / توییتر', svg: '<path d="M4 4l16 16M20 4L4 20"/>' },
+      linkedin: { label: 'لینکدین', svg: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>' },
+      phone: { label: 'تماس تلفنی', svg: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>' },
+      mail: { label: 'ایمیل', svg: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>' },
+      globe: { label: 'وب‌سایت / لینک', svg: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>' }
+    };
+    function socIconPreview(ic) {
+      if (ic && (ic.indexOf('data:') === 0 || ic.indexOf('http') === 0 || ic.indexOf('assets/') === 0)) {
+        return '<img src="' + esc(ic) + '" alt="" style="width:26px;height:26px;object-fit:contain;border-radius:6px">';
+      }
+      const d = (SOCIAL_ICONS[ic] && SOCIAL_ICONS[ic].svg) || SOCIAL_ICONS.globe.svg;
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;color:#2d6a4f">' + d + '</svg>';
+    }
+    if (!L.socials) L.socials = defaultLanding().socials;
+    const socRows = (L.socials.items || []).map(function (it, i) {
+      const curIc = it.icon || 'globe';
+      const isCust = curIc.indexOf('data:') === 0 || curIc.indexOf('http') === 0 || curIc.indexOf('assets/') === 0;
+      const icOpts = Object.keys(SOCIAL_ICONS).map(function (k) {
+        return '<option value="' + k + '"' + (curIc === k ? ' selected' : '') + '>' + SOCIAL_ICONS[k].label + '</option>';
+      }).join('') + (isCust ? '<option value="custom" selected>آیکون آپلودی سفارشی</option>' : '');
+      return '<div class="up-card" style="margin-bottom:10px;padding:12px">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">' +
+          '<label style="display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer"><input type="checkbox" data-soc-on="' + i + '"' + (it.enabled !== false ? ' checked' : '') + '> فعال در سایت</label>' +
+          '<div class="act-group">' +
+            '<button type="button" class="act-btn" data-soc-up="' + i + '">↑</button>' +
+            '<button type="button" class="act-btn" data-soc-dn="' + i + '">↓</button>' +
+            '<button type="button" class="act-btn is-del" data-soc-rm="' + i + '">×</button>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:8px">' +
+          '<input class="form-control" data-soc-t="' + i + '" placeholder="عنوان (مثلاً پیج اینستاگرام)" value="' + esc(it.title || '') + '">' +
+          '<input class="form-control" data-soc-h="' + i + '" dir="ltr" placeholder="آیدی (مثلاً @tootinini)" value="' + esc(it.handle || '') + '">' +
+          '<input class="form-control" data-soc-l="' + i + '" dir="ltr" placeholder="لینک کامل (https://...)" value="' + esc(it.link || '') + '">' +
+        '</div>' +
+        '<input class="form-control" style="margin-bottom:8px" data-soc-d="' + i + '" placeholder="توضیح کوتاه" value="' + esc(it.desc || '') + '">' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+          '<div data-soc-ico-prev="' + i + '" style="width:40px;height:40px;border-radius:10px;background:#e3f0e6;display:grid;place-items:center;flex-shrink:0">' + socIconPreview(curIc) + '</div>' +
+          '<select class="form-control" style="width:auto;min-width:160px" data-soc-ico-sel="' + i + '">' + icOpts + '</select>' +
+          '<label class="btn-ghost" style="cursor:pointer;margin:0">آپلود آیکون<input type="file" accept=".svg,.png,.webp,.jpg,image/*" data-soc-ico-file="' + i + '" hidden></label>' +
+        '</div>' +
+      '</div>';
+    }).join('');
     const cols = L.colors || defaultLanding().colors;
     const colorFields = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:10px">' +
       '<label style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border:1px solid var(--border);border-radius:10px"><span>رنگ اصلی (روشن)</span><input type="color" id="ldColPrimary" value="' + esc(cols.primary || '#2D6A4F') + '"></label>' +
@@ -5938,8 +6018,11 @@
       acc('reviews', 'گالری نظرات', headFields('lr', L.reviews, 'reviews') + '<div class="q-list">' + galRows + '</div>' +
         '<label class="btn-ghost q-file">' + ICONS.plus + ' عکس/ویدیو<input type="file" id="lrAdd" accept="image/*,video/*" hidden></label>') +
       acc('faq', 'سؤالات متداول', headFields('lf', L.faq, 'faq') + faqRows +
-        '<button type="button" class="btn-ghost" id="lfAdd" style="margin-top:8px">' + ICONS.plus + ' سؤال</button>');
+        '<button type="button" class="btn-ghost" id="lfAdd" style="margin-top:8px">' + ICONS.plus + ' سؤال</button>') +
+      acc('socials', 'شبکه‌های اجتماعی', headFields('lsoc', L.socials) + socRows +
+        '<button type="button" class="btn-ghost" id="lsocAdd" style="margin-top:8px">' + ICONS.plus + ' افزودن شبکه اجتماعی</button>');
     bindPageBack();
+    bindAccToggles('acc');
     el.stage.querySelectorAll('[data-acc-save]').forEach(function (b) {
       b.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
@@ -5993,6 +6076,22 @@
           });
           persistSection('faq');
         }
+        if (id === 'socials') {
+          takeHead('lsoc', L.socials);
+          (L.socials.items || []).forEach(function (it, i) {
+            const on = el.stage.querySelector('[data-soc-on="' + i + '"]');
+            const t = el.stage.querySelector('[data-soc-t="' + i + '"]');
+            const h = el.stage.querySelector('[data-soc-h="' + i + '"]');
+            const l = el.stage.querySelector('[data-soc-l="' + i + '"]');
+            const d = el.stage.querySelector('[data-soc-d="' + i + '"]');
+            if (on) it.enabled = !!on.checked;
+            if (t) it.title = t.value;
+            if (h) it.handle = h.value;
+            if (l) it.link = l.value;
+            if (d) it.desc = d.value;
+          });
+          persistSection('socials');
+        }
         if (id === 'layout') persistSection('layout');
         if (id === 'colors') {
           L.colors = {
@@ -6043,6 +6142,50 @@
     });
     document.getElementById('lfAdd') && document.getElementById('lfAdd').addEventListener('click', function () {
       L.faq.items.push({ q: 'سؤال جدید؟', a: 'پاسخ' }); rerender('faq');
+    });
+    el.stage.querySelectorAll('[data-soc-on]').forEach(function (cb) {
+      cb.addEventListener('change', function () { L.socials.items[Number(cb.dataset.socOn)].enabled = !!cb.checked; });
+    });
+    el.stage.querySelectorAll('[data-soc-up]').forEach(function (b) {
+      b.addEventListener('click', function () { swapArr(L.socials.items, Number(b.dataset.socUp), Number(b.dataset.socUp) - 1); rerender('socials'); });
+    });
+    el.stage.querySelectorAll('[data-soc-dn]').forEach(function (b) {
+      b.addEventListener('click', function () { swapArr(L.socials.items, Number(b.dataset.socDn), Number(b.dataset.socDn) + 1); rerender('socials'); });
+    });
+    el.stage.querySelectorAll('[data-soc-rm]').forEach(function (b) {
+      b.addEventListener('click', function () { L.socials.items.splice(Number(b.dataset.socRm), 1); rerender('socials'); });
+    });
+    document.getElementById('lsocAdd') && document.getElementById('lsocAdd').addEventListener('click', function () {
+      L.socials.items.push({ id: 'soc' + Date.now(), enabled: true, title: 'شبکه جدید', handle: '@tootinini', desc: 'توضیح کوتاه', link: 'https://', icon: 'globe' });
+      rerender('socials');
+    });
+    el.stage.querySelectorAll('[data-soc-ico-sel]').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        const idx = Number(sel.getAttribute('data-soc-ico-sel'));
+        if (sel.value === 'custom' || !L.socials.items[idx]) return;
+        L.socials.items[idx].icon = sel.value;
+        const prev = el.stage.querySelector('[data-soc-ico-prev="' + idx + '"]');
+        if (prev) prev.innerHTML = socIconPreview(sel.value);
+      });
+    });
+    el.stage.querySelectorAll('[data-soc-ico-file]').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        const idx = Number(inp.getAttribute('data-soc-ico-file'));
+        const f = inp.files && inp.files[0]; if (!f || !L.socials.items[idx]) return;
+        readFileAsUrl(f, function (src) {
+          L.socials.items[idx].icon = src;
+          const prev = el.stage.querySelector('[data-soc-ico-prev="' + idx + '"]');
+          if (prev) prev.innerHTML = socIconPreview(src);
+          const sel = el.stage.querySelector('[data-soc-ico-sel="' + idx + '"]');
+          if (sel && !sel.querySelector('option[value="custom"]')) {
+            const opt = document.createElement('option');
+            opt.value = 'custom';
+            opt.textContent = 'آیکون آپلودی سفارشی';
+            sel.appendChild(opt);
+          }
+          if (sel) sel.value = 'custom';
+        });
+      });
     });
     el.stage.querySelectorAll('[data-rv-rm]').forEach(function (b) {
       b.addEventListener('click', function () { L.reviews.items.splice(Number(b.dataset.rvRm), 1); rerender('reviews'); });
@@ -8480,6 +8623,104 @@
     draw();
   }
 
+  function getDefaultBottomNav() {
+    return [
+      { id: 'home', label: 'خانه', href: 'index.html', enabled: true },
+      { id: 'shop', label: 'فروشگاه', href: 'shop.html', enabled: true },
+      { id: 'search', label: 'جستجو', href: '', enabled: true },
+      { id: 'cart', label: 'سبد خرید', href: '', enabled: true },
+      { id: 'account', label: 'حساب من', href: '', enabled: true }
+    ];
+  }
+
+  function renderBottomNavSettings() {
+    el.title.textContent = 'تنظیمات منوی اکشن پایین موبایل';
+    var items = getDefaultBottomNav();
+    try {
+      var raw = JSON.parse(localStorage.getItem('tooti-mobile-bottom-nav') || 'null');
+      if (Array.isArray(raw) && raw.length) items = raw;
+    } catch (e) {}
+
+    function draw() {
+      el.stage.innerHTML =
+        '<div class="up-page" style="max-width:760px">' +
+          '<div class="up-card" style="margin-bottom:16px">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">' +
+              '<div>' +
+                '<h3 style="margin:0 0 4px">مدیریت دکمه‌های نوار پایین موبایل و تبلت</h3>' +
+                '<p style="margin:0;font-size:13px;opacity:.72">ترتیب، متن و فعال بودن دکمه‌های نوار اکشن پایین صفحه را تنظیم کنید.</p>' +
+              '</div>' +
+              '<div style="display:flex;gap:8px">' +
+                '<button type="button" class="btn-secondary" id="admBnReset">بازگردانی پیش‌فرض</button>' +
+                '<button type="button" class="btn-primary" id="admBnSave">ذخیره تغییرات</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div id="admBnList" style="display:grid;gap:10px">' +
+            items.map(function (it, idx) {
+              return '<div class="up-card adm-bn-row" data-idx="' + idx + '" style="padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">' +
+                '<span style="display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:rgba(45,106,79,.12);color:#1f8a4c;font-weight:900;font-size:13px">' + (idx + 1) + '</span>' +
+                '<input type="text" class="form-control js-bn-label" value="' + esc(it.label || '') + '" style="flex:1;min-width:140px" placeholder="عنوان دکمه">' +
+                (it.href !== undefined && (it.id === 'home' || it.id === 'shop')
+                  ? '<input type="text" class="form-control js-bn-href" dir="ltr" value="' + esc(it.href || '') + '" style="flex:1;min-width:140px" placeholder="لینک">'
+                  : '<span style="font-size:12px;opacity:.65;min-width:100px">عملکرد سیستمی</span>') +
+                '<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;font-weight:700">' +
+                  '<input type="checkbox" class="js-bn-en"' + (it.enabled !== false ? ' checked' : '') + '><span>فعال</span>' +
+                '</label>' +
+                '<div style="display:flex;gap:6px">' +
+                  '<button type="button" class="btn-secondary js-bn-up" style="padding:6px 10px"' + (idx === 0 ? ' disabled' : '') + '>↑</button>' +
+                  '<button type="button" class="btn-secondary js-bn-dn" style="padding:6px 10px"' + (idx === items.length - 1 ? ' disabled' : '') + '>↓</button>' +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+
+      function sync() {
+        var rows = el.stage.querySelectorAll('.adm-bn-row');
+        items = Array.prototype.map.call(rows, function (r, i) {
+          var prev = items[i];
+          var hrefEl = r.querySelector('.js-bn-href');
+          return {
+            id: prev.id,
+            label: (r.querySelector('.js-bn-label').value || '').trim() || prev.label,
+            href: hrefEl ? hrefEl.value.trim() : prev.href,
+            enabled: !!r.querySelector('.js-bn-en').checked
+          };
+        });
+      }
+
+      el.stage.querySelectorAll('.js-bn-up').forEach(function (b) {
+        b.addEventListener('click', function () {
+          sync();
+          var i = Number(b.closest('.adm-bn-row').dataset.idx);
+          if (i > 0) { var t = items[i - 1]; items[i - 1] = items[i]; items[i] = t; draw(); }
+        });
+      });
+      el.stage.querySelectorAll('.js-bn-dn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          sync();
+          var i = Number(b.closest('.adm-bn-row').dataset.idx);
+          if (i < items.length - 1) { var t = items[i + 1]; items[i + 1] = items[i]; items[i] = t; draw(); }
+        });
+      });
+      var rst = document.getElementById('admBnReset');
+      if (rst) rst.addEventListener('click', function () {
+        items = getDefaultBottomNav();
+        try { localStorage.setItem('tooti-mobile-bottom-nav', JSON.stringify(items)); } catch (e) {}
+        draw();
+        showToast('منوی پایین موبایل به پیش‌فرض بازگردانی شد');
+      });
+      var sav = document.getElementById('admBnSave');
+      if (sav) sav.addEventListener('click', function () {
+        sync();
+        try { localStorage.setItem('tooti-mobile-bottom-nav', JSON.stringify(items)); } catch (e) {}
+        showToast('تنظیمات منوی پایین موبایل ذخیره شد');
+      });
+    }
+    draw();
+  }
+
   function renderSettings() {
     el.title.textContent = 'تنظیمات';
     el.stage.innerHTML = '<div class="up-card"><p>پنل موقت ادمین</p></div>';
@@ -8497,6 +8738,7 @@
     if (v === 'landing') { state.sitePage = ''; return renderSitePages(); }
     if (v === 'sliders' || v === 'discounts') return renderDiscounts();
     if (v === 'menus') return renderMenus();
+    if (v === 'bottomnav') return renderBottomNavSettings();
     if (v === 'header') return renderHeader();
     if (v === 'loader') return renderLoaderSettings();
     if (v === 'sms') return renderSmsSettings();

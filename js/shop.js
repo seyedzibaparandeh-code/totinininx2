@@ -195,8 +195,8 @@
     var ps = vs.map(function (v) { return Number(v.price) || 0; });
     return { min: Math.min.apply(null, ps), max: Math.max.apply(null, ps) };
   }
-  function enNum(n) {
-    try { return Number(n || 0).toLocaleString('en-US'); } catch (e) { return String(n || 0); }
+  function faMoneyNum(n) {
+    try { return Number(n || 0).toLocaleString('fa-IR'); } catch (e) { return fa(n || 0); }
   }
 
   function card(p, index) {
@@ -210,7 +210,7 @@
       : (p.badge ? '<span class="sh-badge' + (sale ? ' sale' : '') + '">' + p.badge + '</span>' : '');
     var priceHtml = rng
       ? (rng.min !== rng.max
-          ? ('<strong class="sh-range">از <span dir="ltr">' + enNum(rng.min) + '</span> - <span dir="ltr">' + enNum(rng.max) + '</span> تومان</strong>')
+          ? ('<strong class="sh-range">از ' + faMoneyNum(rng.min) + ' - ' + faMoneyNum(rng.max) + ' تومان</strong>')
           : ('<strong>' + money(rng.min) + '</strong>'))
       : ('<strong>' + money(p.price) + '</strong>' + (sale ? '<del>' + money(p.old) + '</del>' : ''));
     var action = off
@@ -218,14 +218,13 @@
       : (vs.length
           ? '<div class="sh-actions"><button type="button" class="sh-add sh-choose" data-choose="' + p.id + '">انتخاب گزینه‌ها</button></div>'
           : '<div class="sh-actions">' +
-              '<button type="button" class="sh-add" data-id="' + p.id + '">افزودن به سبد</button>' +
               (inCart
                 ? '<div class="sh-qty" data-id="' + p.id + '">' +
                     '<button type="button" class="sh-minus" aria-label="کم کردن">−</button>' +
                     '<b>' + fa(inCart) + '</b>' +
                     '<button type="button" class="sh-plus" aria-label="زیاد کردن">+</button>' +
                   '</div>'
-                : '') +
+                : '<button type="button" class="sh-add" data-id="' + p.id + '">افزودن به سبد</button>') +
             '</div>');
     return '<article class="sh-card' + (animOn ? '' : ' no-anim') + '" data-id="' + p.id + '" data-name="' + p.name + '" style="animation-delay:' + delay + 's">' +
       '<div class="thumb">' +
@@ -378,7 +377,7 @@
     var varHtml = vs.length
       ? '<div class="pd-variants"><span class="pd-var-lbl">انتخاب وزن / بسته‌بندی:</span><div class="pd-var-list">' +
           vs.map(function (v, idx) {
-            return '<button type="button" class="pd-var-btn' + (idx === openVarIdx ? ' is-on' : '') + '" data-pd-var="' + idx + '">' + v.label + '</button>';
+            return '<button type="button" class="pd-var-btn' + (idx === openVarIdx ? ' is-on' : '') + '" data-pd-var="' + idx + '">' + fa(v.label) + '</button>';
           }).join('') +
         '</div></div>'
       : '';
@@ -462,8 +461,10 @@
     renderModal(p);
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    if (window.tnBack) window.tnBack.push('shopProductModal', function () { closeModal(true); });
   }
-  function closeModal() {
+  function closeModal(fromBack) {
+    if (fromBack !== true && window.tnBack) window.tnBack.pop('shopProductModal');
     if (!modal) return;
     modal.hidden = true;
     openId = '';

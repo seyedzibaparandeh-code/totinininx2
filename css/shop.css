@@ -492,8 +492,8 @@
 .sh-card:hover .thumb img { transform: scale(1.06); }
 .sh-badge {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 6px;
+  right: 6px;
   background: var(--c-emerald);
   color: #fff;
   font-size: .7rem;
@@ -542,7 +542,7 @@
   align-items: baseline;
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: auto;
+  margin-top: 2px;
 }
 .sh-price strong,
 .sh-price del {
@@ -552,16 +552,18 @@
 .sh-price strong { font-size: 1.02rem; color: var(--c-green-rich); font-weight: 900; }
 .sh-price del { font-size: .75rem; color: var(--c-text-muted); }
 .sh-actions {
-  margin-top: 10px;
+  margin-top: auto;
+  padding-top: 8px;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 .sh-add {
   flex: 1;
+  height: 38px;
   border: 0;
   border-radius: 12px;
-  padding: 9px 12px;
+  padding: 0 12px;
   background: linear-gradient(135deg, var(--c-green-bright), var(--c-green-rich));
   color: #fff;
   font: inherit;
@@ -574,12 +576,16 @@
 .sh-qty {
   display: flex;
   align-items: center;
-  gap: 2px;
+  justify-content: space-between;
+  flex: 1;
+  width: 100%;
+  height: 38px;
+  gap: 4px;
   border: 1px solid var(--c-border);
   border-radius: 12px;
   background: var(--c-bg-light);
-  padding: 3px;
-  flex-shrink: 0;
+  padding: 3px 4px;
+  box-sizing: border-box;
 }
 .sh-qty button {
   width: 30px;

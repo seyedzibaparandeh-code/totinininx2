@@ -402,6 +402,7 @@
       '</ol>';
     box.hidden = false;
     requestAnimationFrame(function () { box.classList.add('is-open'); });
+    if (window.tnBack) window.tnBack.push('acModal', function () { closeGuide(true); });
   }
 
   function renderCourses() {
@@ -833,7 +834,8 @@
     location.href = 'index.html';
   });
   var modal = document.getElementById('acModal');
-  function closeGuide() {
+  function closeGuide(fromBack) {
+    if (fromBack !== true && window.tnBack) window.tnBack.pop('acModal');
     modal.classList.remove('is-open');
     setTimeout(function () { modal.hidden = true; }, 220);
   }

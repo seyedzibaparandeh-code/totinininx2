@@ -8,7 +8,7 @@
       if (!document.querySelector('link[href^="' + href + '"]')) {
         var lnk = document.createElement('link');
         lnk.rel = 'stylesheet';
-        lnk.href = href;
+        lnk.href = href + '?v=20261218k';
         document.head.appendChild(lnk);
       }
     });
@@ -155,6 +155,63 @@
     document.dispatchEvent(new Event('layout:ready'));
     hideLoader();
   }
+
+  (function initBackStack() {
+    if (window.tnBack) return;
+    var stack = [];
+    var seq = 0;
+    var ignorePop = 0;
+
+    function push(id, closeFn) {
+      if (!id || typeof closeFn !== 'function') return;
+      for (var i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].id === id) return;
+      }
+      seq += 1;
+      stack.push({ id: id, seq: seq, close: closeFn });
+      try {
+        history.pushState({ __tnBack: seq, id: id }, '', location.href);
+      } catch (e) {}
+    }
+
+    function pop(id) {
+      var idx = -1;
+      for (var i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].id === id) { idx = i; break; }
+      }
+      if (idx === -1) return;
+      var isTop = (idx === stack.length - 1);
+      stack.splice(idx, 1);
+      if (isTop && history.state && history.state.__tnBack) {
+        ignorePop += 1;
+        try {
+          history.back();
+        } catch (e) {
+          ignorePop = Math.max(0, ignorePop - 1);
+        }
+      }
+    }
+
+    window.addEventListener('popstate', function () {
+      if (ignorePop > 0) {
+        ignorePop -= 1;
+        return;
+      }
+      if (!stack.length) return;
+      var top = stack.pop();
+      if (top && typeof top.close === 'function') {
+        try { top.close(true); } catch (e) {}
+      }
+    });
+
+    window.tnBack = {
+      push: push,
+      pop: pop,
+      has: function (id) {
+        return stack.some(function (x) { return x.id === id; });
+      }
+    };
+  })();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', load);
