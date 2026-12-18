@@ -165,15 +165,31 @@
     bottom: calc(156px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
-  /* Keep Goftino launcher above bottom nav without breaking opened fullscreen chat */
+  /* Keep Goftino launcher above bottom nav & below modals/lightboxes; hide when any overlay is open */
   #goftino_w {
     bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
-  /* Hide floating chat/Goftino whenever hamburger drawer is open */
+  body:not(.goftino-is-open) #goftino_w {
+    z-index: 1500 !important;
+  }
+
   body.drawer-open .chat-fab,
   body.drawer-open .chat-panel,
-  body.drawer-open #goftino_w {
+  body.drawer-open #goftino_w,
+  body.cart-drawer-open #goftino_w,
+  body.tn-overlay-open #goftino_w,
+  body.tn-overlay-open .chat-fab,
+  body:has(#pdModal:not([hidden])) #goftino_w,
+  body:has(.pd-overlay:not([hidden])) #goftino_w,
+  body:has(#lightbox:not([hidden])) #goftino_w,
+  body:has(.lightbox.open) #goftino_w,
+  body:has(#agLightbox:not([hidden])) #goftino_w,
+  body:has(.cd-lightbox.active) #goftino_w,
+  body:has(#authModal:not([hidden])) #goftino_w,
+  body:has(#tnGiftOverlay) #goftino_w,
+  body:has(#acModal.is-open) #goftino_w {
+    display: none !important;
     opacity: 0 !important;
     pointer-events: none !important;
     visibility: hidden !important;

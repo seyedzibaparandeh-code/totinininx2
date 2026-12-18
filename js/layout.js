@@ -8,7 +8,7 @@
       if (!document.querySelector('link[href^="' + href + '"]')) {
         var lnk = document.createElement('link');
         lnk.rel = 'stylesheet';
-        lnk.href = href + '?v=20261218s';
+        lnk.href = href + '?v=20261218v';
         document.head.appendChild(lnk);
       }
     });
@@ -162,6 +162,10 @@
     var seq = 0;
     var ignorePop = 0;
 
+    function syncBodyCls() {
+      if (document.body) document.body.classList.toggle('tn-overlay-open', stack.length > 0);
+    }
+
     function push(id, closeFn) {
       if (!id || typeof closeFn !== 'function') return;
       for (var i = stack.length - 1; i >= 0; i--) {
@@ -169,6 +173,7 @@
       }
       seq += 1;
       stack.push({ id: id, seq: seq, close: closeFn });
+      syncBodyCls();
       try {
         history.pushState({ __tnBack: seq, id: id }, '', location.href);
       } catch (e) {}
@@ -182,6 +187,7 @@
       if (idx === -1) return;
       var isTop = (idx === stack.length - 1);
       stack.splice(idx, 1);
+      syncBodyCls();
       if (isTop && history.state && history.state.__tnBack) {
         ignorePop += 1;
         try {
@@ -199,6 +205,7 @@
       }
       if (!stack.length) return;
       var top = stack.pop();
+      syncBodyCls();
       if (top && typeof top.close === 'function') {
         try { top.close(true); } catch (e) {}
       }
