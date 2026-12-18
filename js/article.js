@@ -263,13 +263,28 @@
     window.addEventListener('pointermove', onPanMove);
 
     var tPanning = false, tStartX = 0, tStartY = 0, tMoved = false, lastTap = 0, lastTapX = 0, lastTapY = 0;
+    var pinching = false, pinchDist = 0, pinchZoom = 1;
+    function touchDist(ts) {
+      return Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+    }
     wrap.addEventListener('touchstart', function (e) {
-      if (e.touches.length !== 1) { tPanning = false; return; }
+      if (e.touches.length === 2) {
+        pinching = true; tPanning = false; tMoved = true;
+        pinchDist = touchDist(e.touches); pinchZoom = zoom;
+        return;
+      }
+      if (e.touches.length !== 1 || pinching) { tPanning = false; return; }
       var t = e.touches[0];
       tStartX = t.clientX; tStartY = t.clientY; tMoved = false;
       if (zoom > 1.01) { tPanning = true; wrap.classList.add('is-panning'); }
     }, { passive: true });
     wrap.addEventListener('touchmove', function (e) {
+      if (pinching && e.touches.length === 2) {
+        e.preventDefault();
+        var d = touchDist(e.touches);
+        if (pinchDist > 8) { tMoved = true; setZoom(pinchZoom * (d / pinchDist)); }
+        return;
+      }
       if (!tPanning || e.touches.length !== 1 || zoom <= 1.01) return;
       e.preventDefault();
       var t = e.touches[0], dx = t.clientX - tStartX, dy = t.clientY - tStartY;
@@ -278,6 +293,10 @@
       applyZoom();
     }, { passive: false });
     wrap.addEventListener('touchend', function (e) {
+      if (pinching) {
+        if (e.touches.length < 2) { pinching = false; noCloseUntil = Date.now() + 350; }
+        return;
+      }
       if (tPanning) {
         tPanning = false;
         wrap.classList.remove('is-panning');

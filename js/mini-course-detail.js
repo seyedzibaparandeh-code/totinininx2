@@ -460,13 +460,13 @@
 
     var panning = false, lastX = 0, lastY = 0;
     lbWrap.addEventListener('pointerdown', function (e) {
-      if (zoom <= 1.01) return;
+      if (e.pointerType === 'touch' || zoom <= 1.01) return;
       panning = true; lastX = e.clientX; lastY = e.clientY;
       lbImg.classList.add('panning');
-      lbWrap.setPointerCapture(e.pointerId);
+      try { lbWrap.setPointerCapture(e.pointerId); } catch (_) {}
     });
     lbWrap.addEventListener('pointermove', function (e) {
-      if (!panning) return;
+      if (e.pointerType === 'touch' || !panning) return;
       pan.x += e.clientX - lastX; pan.y += e.clientY - lastY;
       lastX = e.clientX; lastY = e.clientY; clampPan();
     });
@@ -474,6 +474,57 @@
       if (panning) noCloseUntil = Date.now() + 350; panning = false; lbImg.classList.remove('panning'); }
     lbWrap.addEventListener('pointerup', endPan);
     lbWrap.addEventListener('pointercancel', endPan);
+    var tPanning = false, tStartX = 0, tStartY = 0, tMoved = false, lastTap = 0, lastTapX = 0, lastTapY = 0;
+    var pinching = false, pinchDist = 0, pinchZoom = 1;
+    function touchDist(ts) {
+      return Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+    }
+    lbWrap.addEventListener('touchstart', function (e) {
+      if (lbImg.hidden) { tPanning = false; pinching = false; return; }
+      if (e.touches.length === 2) {
+        pinching = true; tPanning = false; tMoved = true;
+        pinchDist = touchDist(e.touches); pinchZoom = zoom;
+        return;
+      }
+      if (e.touches.length !== 1 || pinching) { tPanning = false; return; }
+      var t = e.touches[0];
+      tStartX = t.clientX; tStartY = t.clientY; tMoved = false;
+      if (zoom > 1.01) { tPanning = true; lbImg.classList.add('panning'); }
+    }, { passive: true });
+    lbWrap.addEventListener('touchmove', function (e) {
+      if (lbImg.hidden) return;
+      if (pinching && e.touches.length === 2) {
+        e.preventDefault();
+        var d = touchDist(e.touches);
+        if (pinchDist > 8) { tMoved = true; setZoom(pinchZoom * (d / pinchDist)); }
+        return;
+      }
+      if (!tPanning || e.touches.length !== 1 || zoom <= 1.01) return;
+      e.preventDefault();
+      var t = e.touches[0], dx = t.clientX - tStartX, dy = t.clientY - tStartY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) tMoved = true;
+      pan.x += dx; pan.y += dy; tStartX = t.clientX; tStartY = t.clientY;
+      clampPan();
+    }, { passive: false });
+    lbWrap.addEventListener('touchend', function (e) {
+      if (pinching) {
+        if (e.touches.length < 2) { pinching = false; noCloseUntil = Date.now() + 350; }
+        return;
+      }
+      if (tPanning) {
+        if (tMoved) noCloseUntil = Date.now() + 350;
+        tPanning = false; lbImg.classList.remove('panning');
+      }
+      if (lbImg.hidden || tMoved || e.changedTouches.length !== 1) return;
+      var t = e.changedTouches[0], now = Date.now();
+      if (now - lastTap < 320 && Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY) < 36) {
+        e.preventDefault(); lastTap = 0; noCloseUntil = now + 350;
+        setZoom(zoom > 1.05 ? 1 : 2);
+      } else { lastTap = now; lastTapX = t.clientX; lastTapY = t.clientY; }
+    }, { passive: false });
+    lbWrap.addEventListener('touchcancel', function () {
+      tPanning = false; pinching = false; lbImg.classList.remove('panning');
+    });
     lbImg.addEventListener('dragstart', function (e) { e.preventDefault(); });
     document.addEventListener('keydown', function (e) {
       if (lightbox.hidden) return;

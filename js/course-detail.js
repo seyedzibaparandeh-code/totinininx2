@@ -577,14 +577,31 @@
     lbWrap.addEventListener('pointercancel', endPan);
 
     var tPanning = false, tStartX = 0, tStartY = 0, tMoved = false, lastTap = 0, lastTapX = 0, lastTapY = 0;
+    var pinching = false, pinchDist = 0, pinchZoom = 1;
+    function touchDist(ts) {
+      return Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+    }
     lbWrap.addEventListener('touchstart', function (e) {
-      if (lbImg.hidden || e.touches.length !== 1) { tPanning = false; return; }
+      if (lbImg.hidden) { tPanning = false; pinching = false; return; }
+      if (e.touches.length === 2) {
+        pinching = true; tPanning = false; tMoved = true;
+        pinchDist = touchDist(e.touches); pinchZoom = zoom;
+        return;
+      }
+      if (e.touches.length !== 1 || pinching) { tPanning = false; return; }
       var t = e.touches[0];
       tStartX = t.clientX; tStartY = t.clientY; tMoved = false;
       if (zoom > 1.01) { tPanning = true; lbImg.classList.add('panning'); }
     }, { passive: true });
     lbWrap.addEventListener('touchmove', function (e) {
-      if (!tPanning || lbImg.hidden || e.touches.length !== 1 || zoom <= 1.01) return;
+      if (lbImg.hidden) return;
+      if (pinching && e.touches.length === 2) {
+        e.preventDefault();
+        var d = touchDist(e.touches);
+        if (pinchDist > 8) { tMoved = true; setZoom(pinchZoom * (d / pinchDist)); }
+        return;
+      }
+      if (!tPanning || e.touches.length !== 1 || zoom <= 1.01) return;
       e.preventDefault();
       var t = e.touches[0], dx = t.clientX - tStartX, dy = t.clientY - tStartY;
       if (Math.abs(dx) > 3 || Math.abs(dy) > 3) tMoved = true;
@@ -592,6 +609,10 @@
       clampPan();
     }, { passive: false });
     lbWrap.addEventListener('touchend', function (e) {
+      if (pinching) {
+        if (e.touches.length < 2) { pinching = false; noCloseUntil = Date.now() + 350; }
+        return;
+      }
       if (tPanning) {
         if (tMoved) noCloseUntil = Date.now() + 350;
         tPanning = false; lbImg.classList.remove('panning');

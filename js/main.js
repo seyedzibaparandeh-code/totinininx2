@@ -1753,7 +1753,7 @@ function tootiStart() {
     lbWrap.addEventListener('pointerup', endPan);
     lbWrap.addEventListener('pointercancel', endPan);
 
-    // پشتیبانی لمسی موبایل و تبلت: دو بار ضربه برای زوم و کشیدن برای جابه‌جایی
+    // پشتیبانی لمسی موبایل و تبلت: دو انگشت زوم، دو بار ضربه زوم و کشیدن برای جابه‌جایی
     let tPanning = false;
     let tStartX = 0;
     let tStartY = 0;
@@ -1761,9 +1761,24 @@ function tootiStart() {
     let lastTap = 0;
     let lastTapX = 0;
     let lastTapY = 0;
+    let pinching = false;
+    let pinchDist = 0;
+    let pinchZoom = 1;
+    function touchDist(ts) {
+      return Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+    }
 
     lbWrap.addEventListener('touchstart', (e) => {
-      if (lbImg.hidden || e.touches.length !== 1) { tPanning = false; return; }
+      if (lbImg.hidden) { tPanning = false; pinching = false; return; }
+      if (e.touches.length === 2) {
+        pinching = true;
+        tPanning = false;
+        tMoved = true;
+        pinchDist = touchDist(e.touches);
+        pinchZoom = zoom;
+        return;
+      }
+      if (e.touches.length !== 1 || pinching) { tPanning = false; return; }
       const t = e.touches[0];
       tStartX = t.clientX;
       tStartY = t.clientY;
@@ -1775,7 +1790,17 @@ function tootiStart() {
     }, { passive: true });
 
     lbWrap.addEventListener('touchmove', (e) => {
-      if (!tPanning || lbImg.hidden || e.touches.length !== 1 || zoom <= 1.01) return;
+      if (lbImg.hidden) return;
+      if (pinching && e.touches.length === 2) {
+        e.preventDefault();
+        const d = touchDist(e.touches);
+        if (pinchDist > 8) {
+          tMoved = true;
+          setZoom(pinchZoom * (d / pinchDist));
+        }
+        return;
+      }
+      if (!tPanning || e.touches.length !== 1 || zoom <= 1.01) return;
       e.preventDefault();
       const t = e.touches[0];
       const dx = t.clientX - tStartX;
@@ -1789,6 +1814,13 @@ function tootiStart() {
     }, { passive: false });
 
     lbWrap.addEventListener('touchend', (e) => {
+      if (pinching) {
+        if (e.touches.length < 2) {
+          pinching = false;
+          noCloseUntil = Date.now() + 350;
+        }
+        return;
+      }
       if (tPanning) {
         if (tMoved) noCloseUntil = Date.now() + 350;
         tPanning = false;
