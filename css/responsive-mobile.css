@@ -1038,7 +1038,9 @@
   }
 
   /* Single-line toast on mobile/tablet */
-  .toast {
+  .toast,
+  .tooti-toast {
+    z-index: 100005 !important;
     max-width: calc(100vw - 24px) !important;
     white-space: nowrap !important;
     overflow: hidden !important;

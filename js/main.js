@@ -2543,8 +2543,12 @@ function tootiStart() {
         var p = products.find(function (x) { return String(x.id) === String(add.getAttribute('data-pd-add')); }) || findOpen();
         if (p && window.tootiCartAdd) {
           var eff = activeProdForModal(p);
-          window.tootiCartAdd({ id: eff.id, name: eff.name, price: eff.price, old: eff.old, img: p.img, kind: 'product' });
-          renderModal(p, (document.getElementById('pdMainImg') || {}).src);
+          if (qtyOf(eff.name) > 0) {
+            showToast('✓ محصول شما در سبد خرید موجود است');
+          } else {
+            window.tootiCartAdd({ id: eff.id, name: eff.name, price: eff.price, old: eff.old, img: p.img, kind: 'product' });
+            renderModal(p, (document.getElementById('pdMainImg') || {}).src);
+          }
         }
         return;
       }

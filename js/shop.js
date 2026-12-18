@@ -508,7 +508,14 @@
       var add = e.target.closest('[data-pd-add]');
       if (add) {
         var p = DATA.products.find(function (x) { return x.id === add.getAttribute('data-pd-add'); });
-        if (p) addCart(activeProdForModal(p));
+        if (p) {
+          var effAdd = activeProdForModal(p);
+          if (qtyOf(effAdd.name) > 0) {
+            toast('✓ محصول شما در سبد خرید موجود است');
+          } else {
+            addCart(effAdd);
+          }
+        }
         return;
       }
       var box = e.target.closest('[data-pd-qty]');

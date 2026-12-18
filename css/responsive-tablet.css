@@ -503,6 +503,10 @@
   }
 
   /* Product Detail Modal: sticky price/discount/CTA at bottom, scrollable description above */
+  .pd-kicker {
+    display: none !important;
+  }
+
   .pd-overlay {
     z-index: 99999 !important;
   }

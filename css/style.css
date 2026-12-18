@@ -3177,7 +3177,7 @@ body.cart-drawer-open { overflow: hidden; }
   top: 22px;
   left: 50%;
   transform: translate(-50%, -16px);
-  z-index: 2700;
+  z-index: 100005;
   background: var(--btn-green-hover);
   color: #fff;
   font-size: .9rem;
