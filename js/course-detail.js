@@ -245,8 +245,11 @@
                 return '<div class="cd-acc-item' + (isOpen ? ' active' : '') + '">' +
                   '<div class="cd-acc-head">' +
                     '<button type="button" class="cd-acc-toggle" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
-                      '<span class="cd-acc-title">' + ch.title + ' <small class="cd-acc-count">(' + fa(ch.lessons.length) + ' جلسه)</small></span>' +
-                      '<span class="cd-acc-chevron">' + svgChevron() + '</span>' +
+                      '<span class="cd-acc-title">' + ch.title + '</span>' +
+                      '<span class="cd-acc-side">' +
+                        '<small class="cd-acc-count">' + fa(ch.lessons.length) + ' جلسه</small>' +
+                        '<span class="cd-acc-chevron">' + svgChevron() + '</span>' +
+                      '</span>' +
                     '</button>' +
                   '</div>' +
                   '<div class="cd-acc-collapse"' + (isOpen ? '' : ' style="max-height: 0px;"') + '>' +
