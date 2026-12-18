@@ -2544,9 +2544,10 @@ function tootiStart() {
         if (p && window.tootiCartAdd) {
           var eff = activeProdForModal(p);
           if (qtyOf(eff.name) > 0) {
-            showToast('✓ محصول شما در سبد خرید موجود است');
+            showToast('✓ محصول شما به سبد خرید اضافه شد');
           } else {
             window.tootiCartAdd({ id: eff.id, name: eff.name, price: eff.price, old: eff.old, img: p.img, kind: 'product' });
+            showToast('✓ محصول شما به سبد خرید اضافه شد');
             renderModal(p, (document.getElementById('pdMainImg') || {}).src);
           }
         }

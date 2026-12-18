@@ -511,9 +511,10 @@
         if (p) {
           var effAdd = activeProdForModal(p);
           if (qtyOf(effAdd.name) > 0) {
-            toast('✓ محصول شما در سبد خرید موجود است');
+            toast('✓ محصول شما به سبد خرید اضافه شد');
           } else {
             addCart(effAdd);
+            toast('✓ محصول شما به سبد خرید اضافه شد');
           }
         }
         return;
