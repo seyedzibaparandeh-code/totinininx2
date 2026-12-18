@@ -61,6 +61,8 @@
     return p.stock === false ? 0 : 99;
   }
   function inStock(p) {
+    var vs = varsOf(p);
+    if (vs.length) return !p.oos && vs.some(function (v) { return v.stock == null || Number(v.stock) > 0; });
     return avail(p) > 0;
   }
   function filtered() {
@@ -316,11 +318,14 @@
     var vs = varsOf(p);
     if (!vs.length) return p;
     var v = vs[openVarIdx] || vs[0];
+    var vStock = v.stock != null ? Math.max(0, Number(v.stock) || 0) : avail(p);
     return Object.assign({}, p, {
       id: p.id + ':' + (openVarIdx || 0),
       name: p.name + ' (' + v.label + ')',
       price: Number(v.price) || 0,
-      old: 0
+      old: 0,
+      qty: vStock,
+      oos: p.oos || vStock <= 0
     });
   }
 
@@ -354,7 +359,7 @@
   function modalAction(p) {
     var eff = activeProdForModal(p);
     var n = qtyOf(eff.name);
-    if (!inStock(p)) return '<button type="button" class="sh-add" disabled>ناموجود</button>';
+    if (avail(eff) <= 0) return '<button type="button" class="sh-add" disabled>ناموجود</button>';
     return '<button type="button" class="sh-add" data-pd-add="' + p.id + '">افزودن به سبد</button>' +
       (n ? '<div class="sh-qty" data-pd-qty="' + p.id + '">' +
         '<button type="button" class="sh-minus" aria-label="کم کردن">−</button>' +
@@ -377,7 +382,8 @@
     var varHtml = vs.length
       ? '<div class="pd-variants"><span class="pd-var-lbl">انتخاب وزن / بسته‌بندی:</span><div class="pd-var-list">' +
           vs.map(function (v, idx) {
-            return '<button type="button" class="pd-var-btn' + (idx === openVarIdx ? ' is-on' : '') + '" data-pd-var="' + idx + '">' + fa(v.label) + '</button>';
+            var vOff = v.stock != null && Number(v.stock) <= 0;
+            return '<button type="button" class="pd-var-btn' + (idx === openVarIdx ? ' is-on' : '') + (vOff ? ' is-oos' : '') + '" data-pd-var="' + idx + '">' + fa(v.label) + (vOff ? ' (ناموجود)' : '') + '</button>';
           }).join('') +
         '</div></div>'
       : '';
@@ -416,7 +422,6 @@
               (sale ? '<span class="pd-off">٪' + fa(Math.round((p.old - p.price) / p.old * 100)) + ' تخفیف</span>' : '') +
               '<div class="pd-price"><strong>' + money(eff.price) + '</strong>' + (sale ? '<del>' + money(p.old) + '</del>' : '') + '</div>' +
             '</div>' +
-            (sale ? '<div class="pd-save">صرفه‌جویی شما: ' + money(p.old - p.price) + '</div>' : '') +
           '</div>' +
           '<div class="pd-actions">' + modalAction(p) + '</div>' +
         '</div>' +

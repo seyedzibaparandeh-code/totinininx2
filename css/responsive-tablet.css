@@ -441,7 +441,7 @@
   .product-card .price-row {
     margin-top: 4px !important;
     margin-bottom: 8px !important;
-    min-height: 36px !important;
+    min-height: 42px !important;
     width: 100%;
     display: flex !important;
     flex-direction: column !important;
@@ -454,13 +454,14 @@
 
   .sh-card .sh-price del,
   .product-card .price-row del {
-    font-size: .72rem !important;
+    font-size: .75rem !important;
     line-height: 1.1;
   }
 
   .sh-card .sh-price strong,
   .product-card .price-row .price {
-    font-size: .88rem !important;
+    font-size: 1.04rem !important;
+    font-weight: 900 !important;
     line-height: 1.25;
   }
 
@@ -691,13 +692,40 @@
   }
 
   .pd-sticky-bar .pd-price strong {
-    font-size: 1rem !important;
+    font-size: 1.22rem !important;
+    font-weight: 900 !important;
     white-space: nowrap;
   }
 
   .pd-sticky-bar .pd-price del {
-    font-size: .76rem !important;
+    font-size: .84rem !important;
     white-space: nowrap;
+  }
+
+  .pd-sticky-bar .pd-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .pd-sticky-bar .sh-add {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 44px !important;
+    padding: 0 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    font-size: .92rem !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    box-sizing: border-box !important;
   }
 
   .pd-sticky-bar .pd-save {
@@ -886,7 +914,8 @@
 
   .tn-gift-corner {
     bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
-    right: 16px !important;
+    left: 16px !important;
+    right: auto !important;
     width: min(290px, calc(100vw - 32px)) !important;
     padding: 14px 14px 12px !important;
     border-radius: 18px !important;

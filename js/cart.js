@@ -341,8 +341,8 @@
     if ($('ckPrev')) {
       $('ckPrev').hidden = false;
       var pTxt = $('ckPrevTxt');
-      if (pTxt) pTxt.textContent = name === 'cart' ? 'بازگشت به فروشگاه' : 'مرحله قبل';
-      else $('ckPrev').textContent = name === 'cart' ? 'بازگشت به فروشگاه' : 'مرحله قبل';
+      if (pTxt) pTxt.textContent = name === 'cart' ? 'بازگشت' : 'مرحله قبل';
+      else $('ckPrev').textContent = name === 'cart' ? 'بازگشت' : 'مرحله قبل';
     }
   }
 

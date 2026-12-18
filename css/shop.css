@@ -940,11 +940,23 @@
 }
 .pd-actions .sh-add {
   flex: 1;
-  padding: 14px 16px;
+  height: auto;
+  min-height: 48px;
+  padding: 12px 18px;
   font-size: .98rem;
   border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.4;
 }
-.pd-actions .sh-qty { padding: 4px; }
+.pd-actions .sh-qty {
+  flex: 0 0 auto;
+  width: auto;
+  height: 48px;
+  padding: 4px 6px;
+}
 .pd-actions .sh-qty button { width: 36px; height: 36px; }
 .sh-card { cursor: pointer; }
 

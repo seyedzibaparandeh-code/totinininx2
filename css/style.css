@@ -2651,16 +2651,17 @@ body.cart-drawer-open { overflow: hidden; }
 .social-row svg { width: 19px; height: 19px; }
 
 .footer-bottom {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
   border-top: 1px solid rgba(255, 255, 255, .1);
   padding-block: 22px;
   font-size: .82rem;
   opacity: .8;
 }
+.footer-bottom p:first-child { grid-column: 1; justify-self: start; margin: 0; }
+.footer-bottom p:last-child { grid-column: 2; justify-self: center; text-align: center; margin: 0; }
 
 /* ---------- ۱۶.۵) چت پشتیبانی ---------- */
 .chat-fab {
@@ -3529,6 +3530,7 @@ body.cart-drawer-open { overflow: hidden; }
 .tn-gift-corner-code { font-weight: 900; font-size: .96rem; direction: ltr; color: var(--gift-code, #FFFFFF); }
 .tn-gift-corner .tn-gift-action { padding: 6px 12px; font-size: .78rem; border-radius: 9px; }
 .tn-gift-corner-desc { margin: 0; font-size: .76rem; opacity: .85; line-height: 1.6; }
+.footer-soc-cap { display: none; }
 
 /* افکت انفجار ذرات هنگام دریافت هدیه کیف پول */
 .tn-burst-layer {

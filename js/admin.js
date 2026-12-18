@@ -2340,7 +2340,7 @@
     const gallery = isEdit ? [...(item.gallery && item.gallery.length ? item.gallery : [item.thumb].filter(Boolean))] : [];
     const feats = isEdit && item.feats && item.feats.length ? item.feats.slice() : [''];
     const variants = (isEdit && Array.isArray(item.variants))
-      ? item.variants.map((v) => Object.assign({ amount: '', unit: 'گرم', customUnit: '', price: 0 }, v))
+      ? item.variants.map((v) => Object.assign({ amount: '', unit: 'گرم', customUnit: '', price: 0, stock: Number(item.qty != null ? item.qty : 10) }, v))
       : [];
     let cover = isEdit ? (item.thumb || gallery[0] || '') : '';
     const orig = isEdit ? (item.old > item.price ? item.old : item.price) : 0;
@@ -2553,9 +2553,9 @@
       if (!wrap || !listEl || !chk) return;
       wrap.hidden = !chk.checked;
       if (!chk.checked) return;
-      if (!variants.length) variants.push({ amount: '', unit: 'گرم', customUnit: '', price: 0 });
+      if (!variants.length) variants.push({ amount: '', unit: 'گرم', customUnit: '', price: 0, stock: 10 });
       listEl.innerHTML = variants.map((v, i) => `
-        <div class="adm-var-row" data-vidx="${i}" style="display:grid;grid-template-columns:1fr 1fr ${v.unit === 'دلخواه' ? '1fr ' : ''}1.1fr auto;gap:8px;align-items:center">
+        <div class="adm-var-row" data-vidx="${i}" style="display:grid;grid-template-columns:1fr 1fr ${v.unit === 'دلخواه' ? '1fr ' : ''}1fr 0.8fr auto;gap:8px;align-items:center">
           <input type="text" class="form-control js-v-amt" value="${esc(v.amount || '')}" placeholder="مقدار (مثلاً ۲۰۰)">
           <select class="form-control js-v-unit">
             <option value="گرم" ${v.unit === 'گرم' ? 'selected' : ''}>گرم</option>
@@ -2565,6 +2565,7 @@
           </select>
           ${v.unit === 'دلخواه' ? `<input type="text" class="form-control js-v-cust" value="${esc(v.customUnit || '')}" placeholder="نام واحد...">` : ''}
           <input type="number" min="0" class="form-control js-v-price" value="${Number(v.price) || 0}" placeholder="قیمت (تومان)">
+          <input type="number" min="0" class="form-control js-v-stock" value="${v.stock != null ? Number(v.stock) : 10}" placeholder="موجودی" title="موجودی این گزینه">
           <button type="button" class="act-btn is-del js-v-del" title="حذف">×</button>
         </div>
       `).join('');
@@ -2574,11 +2575,13 @@
         const unit = row.querySelector('.js-v-unit');
         const cust = row.querySelector('.js-v-cust');
         const price = row.querySelector('.js-v-price');
+        const stockInp = row.querySelector('.js-v-stock');
         const del = row.querySelector('.js-v-del');
         if (amt) amt.addEventListener('input', () => { variants[idx].amount = amt.value; });
         if (unit) unit.addEventListener('change', () => { variants[idx].unit = unit.value; paintVars(); });
         if (cust) cust.addEventListener('input', () => { variants[idx].customUnit = cust.value; });
         if (price) price.addEventListener('input', () => { variants[idx].price = Math.max(0, Number(price.value) || 0); });
+        if (stockInp) stockInp.addEventListener('input', () => { variants[idx].stock = Math.max(0, Math.floor(Number(stockInp.value) || 0)); });
         if (del) del.addEventListener('click', () => {
           variants.splice(idx, 1);
           paintVars();
@@ -2589,7 +2592,7 @@
     if (multiChk) multiChk.addEventListener('change', paintVars);
     const varAddBtn = document.getElementById('varAdd');
     if (varAddBtn) varAddBtn.addEventListener('click', () => {
-      variants.push({ amount: '', unit: 'گرم', customUnit: '', price: 0 });
+      variants.push({ amount: '', unit: 'گرم', customUnit: '', price: 0, stock: 10 });
       paintVars();
     });
     paintVars();
@@ -2642,17 +2645,19 @@
               unit: v.unit || 'گرم',
               customUnit: v.customUnit || '',
               label: [a, u].filter(Boolean).join(' ') || 'گزینه',
-              price: pVal
+              price: pVal,
+              stock: Math.max(0, Math.floor(Number(v.stock != null ? v.stock : 10) || 0))
             };
           }).filter((v) => v.price > 0)
         : [];
       const minVarPrice = cleanVars.length ? Math.min.apply(null, cleanVars.map((v) => v.price)) : pr.price;
+      const sumVarStock = cleanVars.length ? cleanVars.reduce((s, v) => s + (Number(v.stock) || 0), 0) : 0;
       const data = {
         title: String(fd.get('title') || '').trim(),
         desc: String(fd.get('desc') || '').trim(),
         feats: feats.map((t) => String(t || '').trim()).filter(Boolean),
-        oos: document.getElementById('prodOos').checked,
-        qty: document.getElementById('prodOos').checked ? 0 : Math.max(0, Math.floor(Number(document.querySelector('[data-qinp="edit"]').value) || 0)),
+        oos: document.getElementById('prodOos').checked || (cleanVars.length > 0 && sumVarStock <= 0),
+        qty: document.getElementById('prodOos').checked ? 0 : (cleanVars.length ? sumVarStock : Math.max(0, Math.floor(Number(document.querySelector('[data-qinp="edit"]').value) || 0))),
         cats: cats.slice(),
         cat: cats[0] || 'food',
         price: cleanVars.length ? minVarPrice : pr.price,
@@ -2905,6 +2910,14 @@
       if (g('ceRating')) C.rating = Number(g('ceRating').value) || 0;
       if (g('ceLessons')) C.lessons = Number(g('ceLessons').value) || 0;
       if (g('ceHours')) C.hours = Number(g('ceHours').value) || 0;
+      if (Array.isArray(C.metaSpecs)) {
+        C.metaSpecs.forEach(function (sp, i) {
+          const on = el.stage.querySelector('[data-ms-on="' + i + '"]');
+          const t = el.stage.querySelector('[data-ms-t="' + i + '"]');
+          if (on) sp.enabled = !!on.checked;
+          if (t) sp.text = t.value;
+        });
+      }
       if (g('ceOrig')) C.old = Number(g('ceOrig').value) || 0;
       if (g('ceFinal')) C.price = Number(g('ceFinal').value) || 0;
       if (g('ceDiscType')) C.discType = g('ceDiscType').value;
@@ -3139,11 +3152,58 @@
         '<p class="disc-hint" id="cePriceHint">با تغییر قیمت اصلی یا نهایی، طرف دیگر از روی تخفیف حساب می‌شود.</p>') +
       acc('feat', 'ویژگی‌های دوره', '<div class="q-list">' + featHtml + '</div>' +
         '<button type="button" class="btn-primary" id="ceAddFeat" style="margin-top:12px">' + ICONS.plus + ' افزودن ویژگی</button>') +
-      acc('meta', 'مشخصات ریز', '<div class="modal-grid-2">' +
+      acc('meta', 'مشخصات ریز و آیکون‌های بالای دوره', '<div class="modal-grid-2">' +
         '<div class="field"><label>تعداد هنرجو</label><input class="form-control" id="ceStudents" type="number" value="' + esc(String(C.students || 0)) + '"></div>' +
-        '<div class="field"><label>امتیاز</label><input class="form-control" id="ceRating" type="number" step="0.1" min="0" max="5" value="' + esc(String(C.rating || 0)) + '"></div>' +
         '<div class="field"><label>تعداد جلسه</label><input class="form-control" id="ceLessons" type="number" value="' + esc(String(C.lessons || 0)) + '"></div>' +
-        '<div class="field"><label>ساعت</label><input class="form-control" id="ceHours" type="number" value="' + esc(String(C.hours || 0)) + '"></div></div>') +
+        '<div class="field"><label>ساعت</label><input class="form-control" id="ceHours" type="number" value="' + esc(String(C.hours || 0)) + '"></div></div>' +
+        (function () {
+          const META_ICONS = {
+            user: { label: 'هنرجو / کاربر', svg: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>' },
+            book: { label: 'جلسه / کتاب', svg: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+            clock: { label: 'ساعت / زمان', svg: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>' },
+            shield: { label: 'ضمانت / پشتیبانی', svg: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>' },
+            award: { label: 'مدرک / گواهینامه', svg: '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>' },
+            video: { label: 'ویدئو', svg: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>' },
+            chat: { label: 'پرسش و پاسخ', svg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+            check: { label: 'تیک', svg: '<polyline points="20 6 9 17 4 12"/>' },
+            star: { label: 'ستاره', svg: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' }
+          };
+          if (!Array.isArray(C.metaSpecs)) {
+            C.metaSpecs = [
+              { enabled: true, icon: 'user', text: toFaNum(C.students || 0) + ' هنرجو' },
+              { enabled: true, icon: 'book', text: toFaNum(C.lessons || 0) + ' جلسه' },
+              { enabled: true, icon: 'clock', text: toFaNum(C.hours || 0) + ' ساعت' },
+              { enabled: true, icon: 'shield', text: 'پشتیبانی دائمی' }
+            ];
+          }
+          function msPrev(ic) {
+            if (ic && (ic.indexOf('data:') === 0 || ic.indexOf('http') === 0 || ic.indexOf('assets/') === 0)) {
+              return '<img src="' + esc(ic) + '" alt="" style="width:22px;height:22px;object-fit:contain">';
+            }
+            const d = (META_ICONS[ic] && META_ICONS[ic].svg) || META_ICONS.book.svg;
+            return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;color:#2d6a4f">' + d + '</svg>';
+          }
+          const rows = C.metaSpecs.map(function (sp, i) {
+            const ic = sp.icon || 'book';
+            const isCust = ic.indexOf('data:') === 0 || ic.indexOf('http') === 0 || ic.indexOf('assets/') === 0;
+            const opts = Object.keys(META_ICONS).map(function (k) {
+              return '<option value="' + k + '"' + (ic === k ? ' selected' : '') + '>' + META_ICONS[k].label + '</option>';
+            }).join('') + (isCust ? '<option value="custom" selected>آیکون آپلودی</option>' : '');
+            return '<div class="q-row" style="grid-template-columns:auto 1fr auto auto auto auto;gap:8px;align-items:center">' +
+              '<label style="display:inline-flex;align-items:center;gap:4px;font-weight:700;cursor:pointer"><input type="checkbox" data-ms-on="' + i + '"' + (sp.enabled !== false ? ' checked' : '') + '> فعال</label>' +
+              '<input class="form-control" data-ms-t="' + i + '" value="' + esc(sp.text || '') + '" placeholder="مثلاً ۲۴ جلسه">' +
+              '<span data-ms-ico-prev="' + i + '" style="width:36px;height:36px;border-radius:10px;background:#e3f0e6;display:grid;place-items:center">' + msPrev(ic) + '</span>' +
+              '<select class="form-control" style="width:auto" data-ms-ico-sel="' + i + '">' + opts + '</select>' +
+              '<label class="btn-ghost q-file" style="margin:0">آپلود<input type="file" accept="image/*,.svg" data-ms-ico-file="' + i + '" hidden></label>' +
+              '<button type="button" class="act-btn is-del" data-ms-rm="' + i + '">×</button>' +
+            '</div>';
+          }).join('');
+          return '<div style="margin-top:14px;border-top:1px dashed var(--border);padding-top:12px">' +
+            '<label style="display:block;font-weight:800;margin-bottom:8px">آیکون‌ها و مشخصات بالای صفحه دوره</label>' +
+            '<div class="q-list">' + rows + '</div>' +
+            '<button type="button" class="btn-ghost" id="ceAddSpec" style="margin-top:10px">' + ICONS.plus + ' افزودن مشخصه</button>' +
+          '</div>';
+        })()) +
       '</div>';
 
     document.getElementById('ceBack').addEventListener('click', function () { harvest(); persistCourses(); state.courseEditId = null; renderCourses(); });
@@ -3401,6 +3461,32 @@
         const f = inp.files && inp.files[0]; if (!f) return;
         harvest(); keepY();
         readFileAsUrl(f, function (src) { C.feats[Number(inp.getAttribute('data-ft-ico'))].icon = src; rerender(); });
+      });
+    });
+    document.getElementById('ceAddSpec') && document.getElementById('ceAddSpec').addEventListener('click', function () {
+      harvest(); keepY();
+      if (!Array.isArray(C.metaSpecs)) C.metaSpecs = [];
+      C.metaSpecs.push({ enabled: true, icon: 'book', text: 'مشخصه جدید' });
+      rerender();
+    });
+    el.stage.querySelectorAll('[data-ms-rm]').forEach(function (b) {
+      b.addEventListener('click', function () { harvest(); keepY(); C.metaSpecs.splice(Number(b.dataset.msRm), 1); rerender(); });
+    });
+    el.stage.querySelectorAll('[data-ms-ico-sel]').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        const idx = Number(sel.getAttribute('data-ms-ico-sel'));
+        if (sel.value === 'custom' || !C.metaSpecs[idx]) return;
+        harvest(); keepY();
+        C.metaSpecs[idx].icon = sel.value;
+        rerender();
+      });
+    });
+    el.stage.querySelectorAll('[data-ms-ico-file]').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        const f = inp.files && inp.files[0]; if (!f) return;
+        const idx = Number(inp.getAttribute('data-ms-ico-file'));
+        harvest(); keepY();
+        readFileAsUrl(f, function (src) { C.metaSpecs[idx].icon = src; rerender(); });
       });
     });
     (function initVoices() {
@@ -6973,21 +7059,29 @@
       const hLogoPrev = H.logoImg
         ? '<img src="' + esc(H.logoImg) + '" alt="" style="width:44px;height:44px;object-fit:contain;border-radius:10px;border:1px solid var(--border)">'
         : '<span style="font-size:12px;color:var(--text-muted)">لوگوی پیش‌فرض</span>';
+      const hFavPrev = H.faviconImg
+        ? '<img src="' + esc(H.faviconImg) + '" alt="" style="width:36px;height:36px;object-fit:contain;border-radius:8px;border:1px solid var(--border)">'
+        : '<span style="font-size:12px;color:var(--text-muted)">آیکون پیش‌فرض</span>';
       bodyHtml = '<div class="up-card" style="margin-bottom:14px">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">' +
-          '<h3 class="ld-h" style="margin:0">برند، لوگو و دکمه‌های هدر</h3>' +
+          '<h3 class="ld-h" style="margin:0">برند، لوگو، فاوآیکون و دکمه‌های هدر</h3>' +
           '<div style="display:flex;gap:8px">' +
             '<button type="button" class="btn-ghost" id="hfReset">بازگردانی پیش‌فرض</button>' +
             '<button type="button" class="btn-primary" id="hfSaveHeader">ذخیره تنظیمات هدر</button>' +
           '</div>' +
         '</div>' +
         '<div class="modal-grid-2">' +
-          '<div class="field"><label>نام برند</label><input class="form-control" id="hBrandName" value="' + esc(H.brandName || '') + '"></div>' +
+          '<div class="field"><label>نام سایت (عنوان تب مرورگر)</label><input class="form-control" id="hSiteTitle" value="' + esc(H.siteTitle || H.brandName || '') + '" placeholder="مثلاً طوطی نی نی"></div>' +
+          '<div class="field"><label>نام برند در هدر</label><input class="form-control" id="hBrandName" value="' + esc(H.brandName || '') + '"></div>' +
           '<div class="field"><label>زیرعنوان برند</label><input class="form-control" id="hBrandSub" value="' + esc(H.brandSub || '') + '"></div>' +
           '<div class="field"><label>متن دکمه ورود/ثبت‌نام</label><input class="form-control" id="hLoginLabel" value="' + esc(H.loginLabel || '') + '"></div>' +
           '<div class="field"><label>لوگوی هدر</label><div style="display:flex;align-items:center;gap:10px">' + hLogoPrev +
             '<label class="btn-ghost q-file" style="margin:0">آپلود لوگو<input type="file" id="hLogoFile" accept="image/*,.svg" hidden></label>' +
             (H.logoImg ? '<button type="button" class="btn-ghost" style="color:#c1121f" id="hLogoRm">حذف</button>' : '') +
+          '</div></div>' +
+          '<div class="field"><label>فاوآیکون سایت (آیکون تب مرورگر)</label><div style="display:flex;align-items:center;gap:10px">' + hFavPrev +
+            '<label class="btn-ghost q-file" style="margin:0">آپلود فاوآیکون<input type="file" id="hFavFile" accept="image/*,.svg,.ico" hidden></label>' +
+            (H.faviconImg ? '<button type="button" class="btn-ghost" style="color:#c1121f" id="hFavRm">حذف</button>' : '') +
           '</div></div>' +
         '</div>' +
         '<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:10px">' +
@@ -7034,10 +7128,10 @@
         '</div></div>' +
         '<div class="field"><label>متن معرفی کوتاه</label><textarea class="form-control" id="fAboutText" rows="2">' + esc(F.aboutText || '') + '</textarea></div>' +
         '<div class="modal-grid-2">' +
-          '<div class="field"><label>لینک اینستاگرام</label><input class="form-control" dir="ltr" id="fSocIg" value="' + esc(F.socialIg || '') + '"></div>' +
-          '<div class="field"><label>لینک تلگرام</label><input class="form-control" dir="ltr" id="fSocTg" value="' + esc(F.socialTg || '') + '"></div>' +
-          '<div class="field"><label>لینک واتساپ</label><input class="form-control" dir="ltr" id="fSocWa" value="' + esc(F.socialWa || '') + '"></div>' +
-          '<div class="field"><label>لینک ایمیل (mailto:)</label><input class="form-control" dir="ltr" id="fSocMail" value="' + esc(F.socialMail || '') + '"></div>' +
+          '<div class="field"><label style="display:flex;justify-content:space-between;align-items:center"><span>لینک اینستاگرام</span><label style="display:inline-flex;align-items:center;gap:5px;font-weight:600;cursor:pointer"><input type="checkbox" id="fSocIgOn"' + (F.socialIgOn !== false ? ' checked' : '') + '> فعال</label></label><input class="form-control" dir="ltr" id="fSocIg" value="' + esc(F.socialIg || '') + '"></div>' +
+          '<div class="field"><label style="display:flex;justify-content:space-between;align-items:center"><span>لینک تلگرام</span><label style="display:inline-flex;align-items:center;gap:5px;font-weight:600;cursor:pointer"><input type="checkbox" id="fSocTgOn"' + (F.socialTgOn !== false ? ' checked' : '') + '> فعال</label></label><input class="form-control" dir="ltr" id="fSocTg" value="' + esc(F.socialTg || '') + '"></div>' +
+          '<div class="field"><label style="display:flex;justify-content:space-between;align-items:center"><span>لینک واتساپ</span><label style="display:inline-flex;align-items:center;gap:5px;font-weight:600;cursor:pointer"><input type="checkbox" id="fSocWaOn"' + (F.socialWaOn !== false ? ' checked' : '') + '> فعال</label></label><input class="form-control" dir="ltr" id="fSocWa" value="' + esc(F.socialWa || '') + '"></div>' +
+          '<div class="field"><label style="display:flex;justify-content:space-between;align-items:center"><span>لینک ایمیل (mailto:)</span><label style="display:inline-flex;align-items:center;gap:5px;font-weight:600;cursor:pointer"><input type="checkbox" id="fSocMailOn"' + (F.socialMailOn !== false ? ' checked' : '') + '> فعال</label></label><input class="form-control" dir="ltr" id="fSocMail" value="' + esc(F.socialMailOn === false ? (F.socialMail || '') : (F.socialMail || '')) + '"></div>' +
         '</div>' +
       '</div>' +
       '<div class="up-card" style="margin-bottom:14px">' +
@@ -7095,6 +7189,7 @@
 
     function harvestHeader() {
       const g = function (i) { return document.getElementById(i); };
+      if (g('hSiteTitle')) H.siteTitle = g('hSiteTitle').value.trim();
       if (g('hBrandName')) H.brandName = g('hBrandName').value.trim();
       if (g('hBrandSub')) H.brandSub = g('hBrandSub').value.trim();
       if (g('hLoginLabel')) H.loginLabel = g('hLoginLabel').value.trim();
@@ -7117,6 +7212,10 @@
       if (g('fSocTg')) F.socialTg = g('fSocTg').value.trim() || '#';
       if (g('fSocWa')) F.socialWa = g('fSocWa').value.trim() || '#';
       if (g('fSocMail')) F.socialMail = g('fSocMail').value.trim() || '#';
+      if (g('fSocIgOn')) F.socialIgOn = !!g('fSocIgOn').checked;
+      if (g('fSocTgOn')) F.socialTgOn = !!g('fSocTgOn').checked;
+      if (g('fSocWaOn')) F.socialWaOn = !!g('fSocWaOn').checked;
+      if (g('fSocMailOn')) F.socialMailOn = !!g('fSocMailOn').checked;
       if (g('fQuickTitle')) F.quickTitle = g('fQuickTitle').value.trim();
       (F.quickLinks || []).forEach(function (it, i) {
         const l = el.stage.querySelector('[data-fqlink-l="' + i + '"]');
@@ -7158,6 +7257,14 @@
       });
       document.getElementById('hLogoRm') && document.getElementById('hLogoRm').addEventListener('click', function () {
         harvestHeader(); H.logoImg = ''; renderHeader();
+      });
+      document.getElementById('hFavFile') && document.getElementById('hFavFile').addEventListener('change', function (e) {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        harvestHeader();
+        readFileAsUrl(f, function (src) { H.faviconImg = src; renderHeader(); });
+      });
+      document.getElementById('hFavRm') && document.getElementById('hFavRm').addEventListener('click', function () {
+        harvestHeader(); H.faviconImg = ''; renderHeader();
       });
       el.stage.querySelectorAll('[data-hnav-up]').forEach(function (b) {
         b.addEventListener('click', function () { harvestHeader(); swapArr(H.nav, Number(b.dataset.hnavUp), Number(b.dataset.hnavUp) - 1); renderHeader(); });

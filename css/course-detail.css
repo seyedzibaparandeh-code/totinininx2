@@ -957,7 +957,7 @@
     font-weight: 700;
   }
   .cd-sticky-price strong {
-    font-size: 14.5px;
+    font-size: 17.5px !important;
     font-weight: 900;
     color: var(--cd-rich);
     white-space: nowrap;
@@ -969,7 +969,7 @@
     flex-wrap: wrap;
   }
   .cd-sticky-old {
-    font-size: 12px;
+    font-size: 13px !important;
     color: var(--cd-muted);
     text-decoration: line-through;
     white-space: nowrap;
@@ -1005,8 +1005,34 @@
   .cd-media-container { border-radius: 16px; margin: 0; }
   .cd-title { font-size: 1.28rem; margin: 2px 0 0; line-height: 1.5; }
   .cd-lead { font-size: 13.5px; line-height: 1.8; margin: 0; }
-  .cd-meta { gap: 8px; margin: 0; }
-  .cd-chip { font-size: 12px; padding: 6px 10px; }
+  .cd-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+    gap: 8px;
+    margin: 0;
+  }
+  .cd-meta .cd-chip {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 5px;
+    padding: 10px 4px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.3;
+    min-width: 0;
+    aspect-ratio: 1 / 0.92;
+  }
+  .cd-meta .cd-chip svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+  .cd-meta .cd-chip:nth-child(n+5) {
+    display: none;
+  }
   .cd-section { padding: 16px 14px; border-radius: 16px; margin: 0; }
   .cd-about .cd-rich h2 { font-size: 1.22rem; }
   .cd-about .cd-rich h3 { font-size: 1.08rem; }
@@ -1029,6 +1055,8 @@
   .cd-teacher { gap: 12px; align-items: center; }
   .cd-avatar { width: 56px; height: 56px; flex-shrink: 0; }
   .cd-buy { padding: 16px; border-radius: 18px; }
+  .cd-now { font-size: 1.45rem !important; font-weight: 900 !important; }
+  .cd-old { font-size: .92rem !important; }
   .cd-buy-thumb { height: auto; aspect-ratio: 16 / 9; margin-bottom: 12px; }
   .cd-support-card { padding: 16px; border-radius: 18px; }
 }

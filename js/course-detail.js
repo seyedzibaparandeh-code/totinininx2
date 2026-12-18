@@ -142,12 +142,32 @@
           '<h1 class="cd-title">' + course.name + '</h1>' +
           '<p class="cd-lead">' + (course.desc || '') + '</p>' +
           '<div class="cd-meta">' +
-            '<span class="cd-chip">' + svgStar() + fa(course.rating) + ' امتیاز</span>' +
-            '<span class="cd-chip">' + svgUser() + fa(course.students) + ' هنرجو</span>' +
-            '<span class="cd-chip">' + svgBook() + fa(course.sessions) + ' جلسه</span>' +
-            '<span class="cd-chip">' + svgClock() + fa(course.hours) + ' ساعت</span>' +
-            '<span class="cd-chip">' + catLabel(data.categories, course.cat) + '</span>' +
-            '<span class="cd-chip">' + levelTxt + '</span>' +
+            (Array.isArray(course.metaSpecs) && course.metaSpecs.length
+              ? course.metaSpecs.filter(function (sp) { return sp && sp.enabled !== false; }).map(function (sp) {
+                  var ic = sp.icon || 'book';
+                  var META_SVGS = {
+                    book: svgBook(),
+                    clock: svgClock(),
+                    user: svgUser(),
+                    star: svgStar(),
+                    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+                    award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>',
+                    video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>',
+                    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+                    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>'
+                  };
+                  var icoHtml = (ic.indexOf('data:') === 0 || ic.indexOf('http') === 0 || ic.indexOf('assets/') === 0)
+                    ? '<img src="' + ic + '" alt="" style="width:20px;height:20px;object-fit:contain">'
+                    : (META_SVGS[ic] || svgBook());
+                  return '<span class="cd-chip">' + icoHtml + (sp.text || '') + '</span>';
+                }).join('')
+              : (
+                  '<span class="cd-chip">' + svgUser() + fa(course.students) + ' هنرجو</span>' +
+                  '<span class="cd-chip">' + svgBook() + fa(course.sessions) + ' جلسه</span>' +
+                  '<span class="cd-chip">' + svgClock() + fa(course.hours) + ' ساعت</span>' +
+                  '<span class="cd-chip">' + catLabel(data.categories, course.cat) + '</span>' +
+                  '<span class="cd-chip">' + levelTxt + '</span>'
+                )) +
           '</div>' +
           
           '<section class="cd-section cd-about">' +

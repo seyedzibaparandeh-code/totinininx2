@@ -364,13 +364,14 @@
   }
 
   .deals-box .product-card .price-row {
-    min-height: 34px !important;
+    min-height: 40px !important;
     margin: 4px 0 6px !important;
     justify-content: flex-start !important;
   }
 
   .deals-box .product-card .price {
-    font-size: .83rem !important;
+    font-size: 1.02rem !important;
+    font-weight: 900 !important;
   }
 
   /* 5. Shop Banners (.sh-slider) Compact Mobile Proportions */
@@ -528,12 +529,14 @@
   }
 
   .sh-card .sh-price {
-    min-height: 34px !important;
+    min-height: 42px !important;
     justify-content: flex-start !important;
   }
 
-  .sh-card .sh-price strong {
-    font-size: .84rem !important;
+  .sh-card .sh-price strong,
+  .product-card .price-row .price {
+    font-size: 1.04rem !important;
+    font-weight: 900 !important;
   }
 
   .sh-card .sh-qty {
@@ -764,11 +767,12 @@
   }
 
   .pd-sticky-bar .pd-price strong {
-    font-size: .92rem !important;
+    font-size: 1.22rem !important;
+    font-weight: 900 !important;
   }
 
   .pd-sticky-bar .pd-price del {
-    font-size: .7rem !important;
+    font-size: .84rem !important;
   }
 
   .pd-sticky-bar .pd-save {
@@ -830,9 +834,81 @@
   }
 
   /* Footer */
+  .site-footer .container {
+    padding-inline: 20px !important;
+  }
+
   .footer-grid {
-    grid-template-columns: 1fr !important;
-    gap: 24px !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 18px 14px !important;
+    align-items: start;
+  }
+
+  .footer-about {
+    display: contents !important;
+  }
+
+  .footer-about .footer-brand {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .footer-about > p {
+    grid-column: 1 / -1;
+    order: 2;
+    margin: 0 !important;
+    font-size: .82rem !important;
+    line-height: 1.75 !important;
+  }
+
+  #footerQuickCol {
+    grid-column: 1 / 2;
+    order: 3;
+  }
+
+  #contact {
+    grid-column: 2 / 3;
+    order: 3;
+  }
+
+  .footer-social-wrap {
+    grid-column: 1 / 2;
+    order: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    align-self: center;
+  }
+
+  .footer-social-wrap .social-row {
+    margin: 0 !important;
+    gap: 8px !important;
+    flex-wrap: wrap;
+  }
+
+  .footer-soc-cap {
+    display: block !important;
+    margin: 0 !important;
+    font-size: .78rem !important;
+    font-weight: 700 !important;
+    opacity: .9;
+  }
+
+  .footer-enamad {
+    grid-column: 2 / 3;
+    order: 4;
+    align-self: center;
+    justify-self: end;
+    text-align: left;
+  }
+
+  .footer-enamad h3 {
+    display: none !important;
+  }
+
+  .footer-enamad .enamad-box {
+    justify-content: flex-end;
   }
 
   .footer-bottom {
@@ -1088,7 +1164,8 @@
 
   .tn-gift-corner {
     bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
-    right: 12px !important;
+    left: 12px !important;
+    right: auto !important;
     width: min(264px, calc(100vw - 24px)) !important;
     padding: 12px 12px 10px !important;
     border-radius: 16px !important;

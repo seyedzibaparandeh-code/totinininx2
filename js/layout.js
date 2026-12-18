@@ -8,7 +8,7 @@
       if (!document.querySelector('link[href^="' + href + '"]')) {
         var lnk = document.createElement('link');
         lnk.rel = 'stylesheet';
-        lnk.href = href + '?v=20261218k';
+        lnk.href = href + '?v=20261218p';
         document.head.appendChild(lnk);
       }
     });
@@ -211,6 +211,31 @@
         return stack.some(function (x) { return x.id === id; });
       }
     };
+  })();
+
+  (function applySiteBrandMeta() {
+    try {
+      var hf = JSON.parse(localStorage.getItem('tooti-hf') || 'null');
+      var H = hf && hf.header;
+      if (!H) return;
+      var sName = String(H.siteTitle || H.brandName || '').trim();
+      if (sName && document.title) {
+        if (document.title.indexOf('طوطی نی نی') !== -1) {
+          document.title = document.title.replace(/طوطی نی نی/g, sName);
+        } else if (document.title.indexOf('طوطی نی‌نی') !== -1) {
+          document.title = document.title.replace(/طوطی نی‌نی/g, sName);
+        }
+      }
+      if (H.faviconImg && document.head) {
+        var iconEl = document.querySelector('link[rel="icon"], link[rel="shortcut icon"]');
+        if (!iconEl) {
+          iconEl = document.createElement('link');
+          iconEl.rel = 'icon';
+          document.head.appendChild(iconEl);
+        }
+        iconEl.href = H.faviconImg;
+      }
+    } catch (e) {}
   })();
 
   if (document.readyState === 'loading') {
