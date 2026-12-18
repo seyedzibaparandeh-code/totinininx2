@@ -485,17 +485,69 @@ function tootiStart() {
       });
     }
 
+    function currentPageKey() {
+      const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      return file + (location.search || '');
+    }
+
+    function loadBannerPopups() {
+      try {
+        const arr = JSON.parse(localStorage.getItem('tooti-banner-popups') || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+
+    function showBannerPopup(camp) {
+      if (!camp || !camp.img || document.getElementById('tnBannerOverlay')) return;
+      const pageKey = currentPageKey();
+      const dark = Math.min(95, Math.max(0, Number(camp.backdropDark != null ? camp.backdropDark : 58)));
+      const blur = Math.min(24, Math.max(0, Number(camp.backdropBlur != null ? camp.backdropBlur : 8)));
+      const ov = document.createElement('div');
+      ov.className = 'tn-gift-overlay tn-banner-overlay';
+      ov.id = 'tnBannerOverlay';
+      ov.style.background = 'rgba(8, 22, 16, ' + (dark / 100).toFixed(2) + ')';
+      ov.style.backdropFilter = 'blur(' + blur + 'px)';
+      ov.style.webkitBackdropFilter = 'blur(' + blur + 'px)';
+      const imgHtml = '<img src="' + String(camp.img).replace(/"/g, '') + '" alt="' + String(camp.title || 'بنر پاپ‌آپ').replace(/"/g, '') + '">';
+      const bodyHtml = camp.link
+        ? '<a class="tn-banner-link" href="' + String(camp.link).replace(/"/g, '') + '">' + imgHtml + '</a>'
+        : '<div class="tn-banner-imgwrap">' + imgHtml + '</div>';
+      ov.innerHTML = '<div class="tn-banner-wrap">' +
+        '<div class="tn-banner-modal" role="dialog" aria-modal="true">' +
+          '<button type="button" class="tn-gift-close tn-banner-close" aria-label="بستن">✕</button>' +
+          bodyHtml +
+        '</div>' +
+        '<button type="button" class="tn-banner-close-txt">بستن</button>' +
+      '</div>';
+      document.body.appendChild(ov);
+      const close = (fromBack) => {
+        markSeen('bpop_' + camp.id + '_' + pageKey);
+        if (fromBack !== true && window.tnBack) window.tnBack.pop('bannerPopup');
+        ov.remove();
+      };
+      if (window.tnBack) window.tnBack.push('bannerPopup', () => close(true));
+      ov.querySelector('.tn-banner-close').addEventListener('click', () => close(false));
+      ov.querySelector('.tn-banner-close-txt').addEventListener('click', () => close(false));
+      ov.addEventListener('click', (e) => { if (e.target === ov || e.target.classList.contains('tn-banner-wrap')) close(false); });
+    }
+
     let popTimer = null;
     let corTimer = null;
+    let bPopTimer = null;
     function runDiscounts() {
       const list = loadDiscList();
       applyTopBar(list);
       const popCamp = list.find((c) => c.active !== false && c.modes && c.modes.popup && matchesPage(c) && (c.showFreq === 'always' || !isSeenRecently('pop_' + c.id)));
       const corCamp = list.find((c) => c.active !== false && c.modes && c.modes.corner && matchesPage(c) && (c.showFreq === 'always' || !isSeenRecently('cor_' + c.id)));
+      const pageKey = currentPageKey();
+      const bList = loadBannerPopups();
+      const bPopCamp = bList.find((c) => c.active !== false && c.img && matchesPage(c) && !isSeenRecently('bpop_' + c.id + '_' + pageKey));
       clearTimeout(popTimer);
       clearTimeout(corTimer);
+      clearTimeout(bPopTimer);
       if (popCamp) popTimer = setTimeout(() => showPopup(popCamp), Math.max(0, Number(popCamp.delaySec) || 0) * 1000);
       if (corCamp) corTimer = setTimeout(() => showCorner(corCamp), Math.max(0, Number(corCamp.delaySec) || 0) * 1000);
+      if (bPopCamp) bPopTimer = setTimeout(() => showBannerPopup(bPopCamp), Math.max(0, Number(bPopCamp.delaySec) || 0) * 1000);
     }
 
     runDiscounts();

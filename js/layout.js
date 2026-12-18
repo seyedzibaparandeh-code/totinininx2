@@ -8,7 +8,7 @@
       if (!document.querySelector('link[href^="' + href + '"]')) {
         var lnk = document.createElement('link');
         lnk.rel = 'stylesheet';
-        lnk.href = href + '?v=20261218w';
+        lnk.href = href + '?v=20261218z';
         document.head.appendChild(lnk);
       }
     });

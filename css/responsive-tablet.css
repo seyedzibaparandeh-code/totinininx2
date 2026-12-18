@@ -188,6 +188,7 @@
   body:has(.cd-lightbox.active) #goftino_w,
   body:has(#authModal:not([hidden])) #goftino_w,
   body:has(#tnGiftOverlay) #goftino_w,
+  body:has(#tnBannerOverlay) #goftino_w,
   body:has(#acModal.is-open) #goftino_w {
     display: none !important;
     opacity: 0 !important;

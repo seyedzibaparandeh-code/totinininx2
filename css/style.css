@@ -3531,6 +3531,52 @@ body.cart-drawer-open { overflow: hidden; }
 .tn-gift-corner .tn-gift-action { padding: 6px 12px; font-size: .78rem; border-radius: 9px; }
 .tn-gift-corner-desc { margin: 0; font-size: .76rem; opacity: .85; line-height: 1.6; }
 .footer-soc-cap { display: none; }
+.tn-banner-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+.tn-banner-modal {
+  position: relative;
+  max-width: min(540px, calc(100vw - 28px));
+  max-height: 78vh;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .46);
+  animation: tnGiftPop .32s cubic-bezier(.16, 1, .3, 1);
+}
+.tn-banner-link,
+.tn-banner-imgwrap { display: block; line-height: 0; }
+.tn-banner-modal img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 78vh;
+  object-fit: contain;
+}
+.tn-banner-close {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  background: rgba(15, 23, 42, .68);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .36);
+}
+.tn-banner-close:hover { background: rgba(15, 23, 42, .88); }
+.tn-banner-close-txt {
+  margin-top: 12px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 6px 14px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .45);
+}
 
 /* افکت انفجار ذرات هنگام دریافت هدیه کیف پول */
 .tn-burst-layer {

@@ -6544,6 +6544,20 @@
   }
 
   const DISC_KEY = 'tooti-discounts';
+  const BPOP_KEY = 'tooti-banner-popups';
+  function loadBannerPopups() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(BPOP_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveBannerPopups(arr) {
+    try {
+      localStorage.setItem(BPOP_KEY, JSON.stringify(arr));
+      localStorage.removeItem('tooti-disc-seen');
+      return true;
+    } catch (e) { return false; }
+  }
   function defaultDiscounts() {
     return [{
       id: 'd_tooti15',
@@ -6896,6 +6910,221 @@
       return;
     }
 
+    if (state.discTab === 'banners') {
+      const bList = loadBannerPopups();
+      if (state.bpopEditIdx != null) {
+        const bIdx = state.bpopEditIdx;
+        const B = bIdx === -1 ? {
+          id: 'bp_' + Date.now(),
+          active: true,
+          title: 'بنر پاپ‌آپ جدید',
+          img: '',
+          link: '',
+          delaySec: 2,
+          backdropDark: 58,
+          backdropBlur: 8,
+          pages: ['all']
+        } : JSON.parse(JSON.stringify(bList[bIdx]));
+        const bPages = Array.isArray(B.pages) ? B.pages : ['all'];
+        let prevMode = 'desktop';
+
+        function renderPreviewHtml() {
+          const isMob = prevMode === 'mobile';
+          const dark = Math.min(95, Math.max(0, Number(B.backdropDark != null ? B.backdropDark : 58)));
+          const blur = Math.min(24, Math.max(0, Number(B.backdropBlur != null ? B.backdropBlur : 8)));
+          const frameW = isMob ? '300px' : '100%';
+          const frameH = isMob ? '520px' : '360px';
+          const imgEl = B.img
+            ? '<img src="' + esc(B.img) + '" alt="" style="display:block;width:100%;height:auto;max-height:' + (isMob ? '330px' : '240px') + ';object-fit:contain;border-radius:16px">'
+            : '<div style="width:' + (isMob ? '240px' : '340px') + ';height:160px;border-radius:16px;background:rgba(255,255,255,.14);border:1.5px dashed rgba(255,255,255,.45);display:grid;place-items:center;color:#fff;font-size:13px">تصویر بنر را آپلود کنید</div>';
+          return '<div style="width:' + frameW + ';height:' + frameH + ';margin:0 auto;border-radius:' + (isMob ? '26px' : '16px') + ';overflow:hidden;border:' + (isMob ? '6px solid #1e293b' : '1px solid var(--border)') + ';position:relative;background:linear-gradient(135deg,#f8f5ee 0%,#dbece3 55%,#c2dfd0 100%)">' +
+            '<div style="padding:18px;opacity:.7;pointer-events:none">' +
+              '<div style="height:26px;width:45%;background:#2d6a4f;border-radius:8px;margin-bottom:12px"></div>' +
+              '<div style="display:grid;grid-template-columns:repeat(' + (isMob ? '2' : '3') + ',1fr);gap:10px">' +
+                '<div style="height:90px;background:#fff;border-radius:12px"></div>' +
+                '<div style="height:90px;background:#fff;border-radius:12px"></div>' +
+                (isMob ? '' : '<div style="height:90px;background:#fff;border-radius:12px"></div>') +
+              '</div>' +
+            '</div>' +
+            '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;background:rgba(8,22,16,' + (dark / 100).toFixed(2) + ');backdrop-filter:blur(' + blur + 'px);-webkit-backdrop-filter:blur(' + blur + 'px)">' +
+              '<div style="position:relative;max-width:' + (isMob ? '250px' : '420px') + ';border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)">' +
+                '<span style="position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;background:rgba(15,23,42,.7);color:#fff;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:13px;font-weight:800">✕</span>' +
+                imgEl +
+              '</div>' +
+              '<span style="margin-top:10px;color:#fff;font-size:13px;font-weight:800;cursor:default">بستن</span>' +
+            '</div>' +
+          '</div>';
+        }
+
+        el.stage.innerHTML = '<div class="section-toolbar">' +
+          '<button type="button" class="btn-ghost" id="bpBack">← بازگشت به بنرهای پاپ‌آپی</button>' +
+          '<button type="button" class="btn-primary" id="bpSave">ذخیره بنر پاپ‌آپی</button></div>' +
+          '<div class="up-card" style="margin-bottom:14px">' +
+            '<div class="modal-grid-2">' +
+              '<div class="field"><label>عنوان بنر (فقط برای پنل مدیریت)</label><input class="form-control" id="bpTitle" value="' + esc(B.title || '') + '"></div>' +
+              '<div class="field"><label>وضعیت نمایش</label><label class="bulk-all" style="margin-top:6px"><input type="checkbox" id="bpActive"' + (B.active !== false ? ' checked' : '') + '> بنر فعال باشد</label></div>' +
+              '<div class="field"><label>لینک کلیک روی بنر (اختیاری)</label><input class="form-control" dir="ltr" id="bpLink" value="' + esc(B.link || '') + '" placeholder="https://... یا shop.html"></div>' +
+              '<div class="field"><label>تأخیر نمایش پس از ورود به صفحه (ثانیه)</label><input class="form-control" type="number" min="0" max="60" id="bpDelay" value="' + esc(String(B.delaySec != null ? B.delaySec : 2)) + '"></div>' +
+            '</div>' +
+            '<div class="field"><label>آپلود تصویر بنر (عیناً در پاپ‌آپ نمایش داده می‌شود)</label>' +
+              '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+                '<label class="btn-ghost q-file" style="margin:0">انتخاب تصویر بنر<input type="file" id="bpFile" accept="image/*,.svg" hidden></label>' +
+                '<button type="button" class="btn-ghost" id="bpRm" style="color:#c1121f"' + (!B.img ? ' hidden' : '') + '>حذف تصویر</button>' +
+                '<small class="disc-hint" style="margin:0">اگر کاربر بنر را ببندد، تا ۲۴ ساعت در همان صفحه دوباره نمایش داده نمی‌شود.</small>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="up-card" style="margin-bottom:14px">' +
+            '<h3 class="ld-h" style="margin:0 0 12px">تنظیم افکت پس‌زمینه (تیره شدن و مات شدن)</h3>' +
+            '<div class="modal-grid-2">' +
+              '<div class="field"><label>میزان تیره شدن پس‌زمینه: <strong id="bpDarkVal">' + toFaNum(B.backdropDark != null ? B.backdropDark : 58) + '٪</strong></label>' +
+                '<input type="range" id="bpDark" min="0" max="90" step="2" value="' + esc(String(B.backdropDark != null ? B.backdropDark : 58)) + '" style="width:100%"></div>' +
+              '<div class="field"><label>میزان مات شدن (Blur) پس‌زمینه: <strong id="bpBlurVal">' + toFaNum(B.backdropBlur != null ? B.backdropBlur : 8) + 'px</strong></label>' +
+                '<input type="range" id="bpBlur" min="0" max="24" step="1" value="' + esc(String(B.backdropBlur != null ? B.backdropBlur : 8)) + '" style="width:100%"></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="up-card" style="margin-bottom:14px">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">' +
+              '<h3 class="ld-h" style="margin:0">پیش‌نمایش زنده بنر پاپ‌آپی</h3>' +
+              '<div class="act-group">' +
+                '<button type="button" class="btn-primary" id="bpPrevDesk">دسکتاپ</button>' +
+                '<button type="button" class="btn-ghost" id="bpPrevMob">موبایل</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="bpPreviewStage">' + renderPreviewHtml() + '</div>' +
+          '</div>' +
+          '<div class="up-card">' +
+            '<h3 class="ld-h" style="margin:0 0 10px">صفحات هدف (در کدام صفحات نمایش داده شود؟)</h3>' +
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px">' +
+              TARGET_PAGES.map(function (pg) {
+                return '<label class="bulk-all" style="padding:8px 10px;border:1px solid var(--border);border-radius:10px">' +
+                  '<input type="checkbox" data-bp-pg="' + pg.id + '"' + (bPages.indexOf(pg.id) !== -1 ? ' checked' : '') + '> ' + esc(pg.label) +
+                '</label>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+
+        function refreshPreview() {
+          const st = document.getElementById('bpPreviewStage');
+          if (st) st.innerHTML = renderPreviewHtml();
+        }
+        document.getElementById('bpBack').addEventListener('click', function () { state.bpopEditIdx = null; renderDiscounts(); });
+        document.getElementById('bpPrevDesk').addEventListener('click', function () {
+          prevMode = 'desktop';
+          this.className = 'btn-primary';
+          document.getElementById('bpPrevMob').className = 'btn-ghost';
+          refreshPreview();
+        });
+        document.getElementById('bpPrevMob').addEventListener('click', function () {
+          prevMode = 'mobile';
+          this.className = 'btn-primary';
+          document.getElementById('bpPrevDesk').className = 'btn-ghost';
+          refreshPreview();
+        });
+        document.getElementById('bpDark').addEventListener('input', function () {
+          B.backdropDark = Number(this.value);
+          document.getElementById('bpDarkVal').textContent = toFaNum(B.backdropDark) + '٪';
+          refreshPreview();
+        });
+        document.getElementById('bpBlur').addEventListener('input', function () {
+          B.backdropBlur = Number(this.value);
+          document.getElementById('bpBlurVal').textContent = toFaNum(B.backdropBlur) + 'px';
+          refreshPreview();
+        });
+        document.getElementById('bpFile').addEventListener('change', function (e) {
+          const f = e.target.files && e.target.files[0]; if (!f) return;
+          readFileAsUrl(f, function (src) {
+            B.img = src;
+            document.getElementById('bpRm').hidden = false;
+            refreshPreview();
+          });
+        });
+        document.getElementById('bpRm').addEventListener('click', function () {
+          B.img = '';
+          this.hidden = true;
+          refreshPreview();
+        });
+        document.getElementById('bpSave').addEventListener('click', function () {
+          if (!B.img) { showToast('لطفاً تصویر بنر را آپلود کنید'); return; }
+          const selPages = [];
+          el.stage.querySelectorAll('[data-bp-pg]:checked').forEach(function (cb) { selPages.push(cb.getAttribute('data-bp-pg')); });
+          if (!selPages.length) selPages.push('all');
+          const next = {
+            id: B.id,
+            active: document.getElementById('bpActive').checked,
+            title: document.getElementById('bpTitle').value.trim() || 'بنر پاپ‌آپ',
+            img: B.img,
+            link: (document.getElementById('bpLink').value || '').trim(),
+            delaySec: Math.max(0, Number(document.getElementById('bpDelay').value) || 0),
+            backdropDark: Math.min(90, Math.max(0, Number(document.getElementById('bpDark').value) || 0)),
+            backdropBlur: Math.min(24, Math.max(0, Number(document.getElementById('bpBlur').value) || 0)),
+            pages: selPages
+          };
+          if (bIdx === -1) bList.unshift(next);
+          else bList[bIdx] = next;
+          saveBannerPopups(bList);
+          state.bpopEditIdx = null;
+          showToast('بنر پاپ‌آپی ذخیره شد');
+          renderDiscounts();
+        });
+        return;
+      }
+
+      const bCards = bList.map(function (b, i) {
+        const pLabels = (b.pages || ['all']).map(function (pid) {
+          const found = TARGET_PAGES.find(function (x) { return x.id === pid; });
+          return found ? found.label : pid;
+        }).join('، ');
+        return '<div class="up-card" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">' +
+          '<div style="display:flex;align-items:center;gap:12px">' +
+            (b.img ? '<img src="' + esc(b.img) + '" alt="" style="width:68px;height:46px;object-fit:cover;border-radius:10px;border:1px solid var(--border)">' : '') +
+            '<div>' +
+              '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">' +
+                '<strong>' + esc(b.title || 'بنر پاپ‌آپ') + '</strong>' +
+                '<span class="count-badge" style="' + (b.active !== false ? 'background:#e3f0e6;color:#1b7a54' : 'background:#fee2e2;color:#b91c1c') + '">' + (b.active !== false ? 'فعال' : 'غیرفعال') + '</span>' +
+              '</div>' +
+              '<div style="font-size:12.5px;color:var(--text-muted)">صفحات: ' + esc(pLabels) + ' | تاریکی: ' + toFaNum(b.backdropDark != null ? b.backdropDark : 58) + '٪ | ماتی: ' + toFaNum(b.backdropBlur != null ? b.backdropBlur : 8) + 'px</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="act-group">' +
+            '<button type="button" class="btn-ghost" data-bp-tog="' + i + '">' + (b.active !== false ? 'غیرفعال' : 'فعال') + '</button>' +
+            '<button type="button" class="btn-ghost" data-bp-edit="' + i + '">ویرایش</button>' +
+            '<button type="button" class="act-btn is-del" data-bp-del="' + i + '">×</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      el.stage.innerHTML = '<div class="section-toolbar">' +
+        '<div class="act-group">' +
+          '<button type="button" class="btn-ghost" id="dcTabCodes">کدهای تخفیف و هدایا</button>' +
+          '<button type="button" class="btn-primary" id="dcTabBanners">بنر پاپ‌آپی</button>' +
+        '</div>' +
+        '<button type="button" class="btn-primary" id="bpAdd">' + ICONS.plus + ' بنر پاپ‌آپی جدید</button></div>' +
+        (bCards || '<div class="placeholder-box"><h2>بنر پاپ‌آپی ثبت نشده است</h2><p>با دکمه «بنر پاپ‌آپی جدید» بنر دلخواه خود را اضافه کنید.</p></div>');
+
+      document.getElementById('dcTabCodes').addEventListener('click', function () { state.discTab = 'codes'; state.bpopEditIdx = null; renderDiscounts(); });
+      document.getElementById('bpAdd').addEventListener('click', function () { state.bpopEditIdx = -1; renderDiscounts(); });
+      el.stage.querySelectorAll('[data-bp-edit]').forEach(function (b) {
+        b.addEventListener('click', function () { state.bpopEditIdx = Number(b.getAttribute('data-bp-edit')); renderDiscounts(); });
+      });
+      el.stage.querySelectorAll('[data-bp-tog]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const idx = Number(b.getAttribute('data-bp-tog'));
+          bList[idx].active = bList[idx].active === false;
+          saveBannerPopups(bList);
+          renderDiscounts();
+        });
+      });
+      el.stage.querySelectorAll('[data-bp-del]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          bList.splice(Number(b.getAttribute('data-bp-del')), 1);
+          saveBannerPopups(bList);
+          renderDiscounts();
+        });
+      });
+      return;
+    }
+
     const cards = list.map(function (d, i) {
       const m = d.modes || {};
       const modeBadges = [
@@ -6922,9 +7151,15 @@
       '</div>';
     }).join('');
 
-    el.stage.innerHTML = '<div class="section-toolbar"><span class="count-badge">تعداد: ' + toFaNum(list.length) + '</span>' +
+    el.stage.innerHTML = '<div class="section-toolbar">' +
+      '<div class="act-group">' +
+        '<button type="button" class="btn-primary" id="dcTabCodes">کدهای تخفیف و هدایا</button>' +
+        '<button type="button" class="btn-ghost" id="dcTabBanners">بنر پاپ‌آپی</button>' +
+      '</div>' +
       '<button type="button" class="btn-primary" id="dcAdd">' + ICONS.plus + ' کد تخفیف / هدیه جدید</button></div>' +
       (cards || '<div class="placeholder-box"><h2>کد تخفیفی ثبت نشده است</h2></div>');
+
+    document.getElementById('dcTabBanners').addEventListener('click', function () { state.discTab = 'banners'; state.bpopEditIdx = null; renderDiscounts(); });
 
     document.getElementById('dcAdd').addEventListener('click', function () { state.discEditIdx = -1; renderDiscounts(); });
     el.stage.querySelectorAll('[data-dc-edit]').forEach(function (b) {
